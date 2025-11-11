@@ -5,7 +5,7 @@ permalink: /personal-projects/
 description: Independent projects I've worked on in my spare time.
 nav: false
 nav_order: 5
-display_categories: [personal]
+display_categories: [personal-project]
 horizontal: false
 ---
 
