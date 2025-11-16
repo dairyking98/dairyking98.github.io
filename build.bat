@@ -1,8 +1,15 @@
 @echo off
 REM Jekyll build script for al-folio
-REM Builds the site to _site/ directory
+REM Builds the site to _site/ directory (FULL BUILD - includes all features)
 
-echo Building Jekyll site...
+echo Building Jekyll site (FULL BUILD - Production mode)...
+echo.
+echo This build includes all features:
+echo   - External source fetching
+echo   - ImageMagick image processing
+echo   - All plugins enabled
+echo.
+echo For faster development builds, use: build-fast.bat
 echo.
 
 REM Check if Ruby is installed
@@ -33,6 +40,7 @@ if not exist "Gemfile.lock" (
 )
 
 echo Building site...
+set JEKYLL_ENV=production
 bundle exec bin/jekyll build
 
 if %ERRORLEVEL% EQU 0 (
