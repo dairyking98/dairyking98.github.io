@@ -71,16 +71,19 @@ jobs:
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v4
+      
       - name: Setup Ruby 💎
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3.5"
           bundler-cache: true
+      
       - name: Setup Python 🐍
         uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-          cache: "pip" # caching pip dependencies
+          cache: "pip"
+      
       - name: Update _config.yml ⚙️
         uses: fjogeleit/yaml-update-action@main
         with:
@@ -88,16 +91,45 @@ jobs:
           valueFile: "_config.yml"
           propertyPath: "giscus.repo"
           value: ${{ github.repository }}
-      - name: Install and Build 🔧
+      
+      - name: Install ImageMagick (cached) 📦
+        uses: awalsh128/cache-apt-pkgs-action@latest
+        with:
+          packages: imagemagick
+          version: 1.0
+      
+      - name: Install Python dependencies 🐍
         run: |
-          sudo apt-get update && sudo apt-get install -y imagemagick
-          pip3 install --upgrade nbconvert
-          export JEKYLL_ENV=production
+          pip3 install --upgrade nbconvert --quiet
+      
+      - name: Disable slow features for fast build ⚡
+        run: |
+          # Save original config
+          cp _config.yml _config.yml.bak
+          # Disable external sources (removes network calls) using simple sed
+          sed -i '/^external_sources:/a\# DISABLED FOR FAST BUILD' _config.yml
+          sed -i '/^  - name: medium.com/s/^/#/' _config.yml
+          sed -i '/^  - name: Google Blog/s/^/#/' _config.yml
+          sed -i '/^    rss_url:/s/^/#/' _config.yml
+          sed -i '/^    posts:/s/^/#/' _config.yml
+          sed -i '/^      - url:/s/^/#/' _config.yml
+          sed -i '/^        published_date:/s/^/#/' _config.yml
+          echo "Fast build optimizations applied - external sources disabled"
+      
+      - name: Build Jekyll site 🔧
+        env:
+          JEKYLL_ENV: production
+        run: |
+          echo "Building with optimizations (external sources disabled)..."
           bundle exec jekyll build
+          # Restore original config
+          mv _config.yml.bak _config.yml || true
+      
       - name: Purge unused CSS 🧹
         run: |
-          npm install -g purgecss
+          npm install -g purgecss --quiet
           purgecss -c purgecss.config.js
+      
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
