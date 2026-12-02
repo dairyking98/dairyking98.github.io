@@ -29,6 +29,9 @@
     have: 16
     of: 16
     missing: ''
+  thin:
+    style: Thin
+    weight: 250
 - name: AverageMono Bold
   slug: averagemono-bold
   credit: null
@@ -59,6 +62,9 @@
     have: 16
     of: 16
     missing: ''
+  thin:
+    style: Regular
+    weight: 400
 - name: Blick Script
   slug: blick-script
   credit: null
@@ -89,6 +95,7 @@
     have: 0
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
+  thin: null
 - name: Blick Script (alternate capitals)
   slug: blick-script-alternate-capitals
   credit: null
@@ -119,6 +126,7 @@
     have: 0
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
+  thin: null
 - name: Blick Script (Swedish characters)
   slug: blick-script-swedish-characters
   credit: null
@@ -149,6 +157,7 @@
     have: 0
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
+  thin: null
 - name: Blick Script Leo (Swedish characters, new ampersand)
   slug: blick-script-leo-swedish-characters-new-ampersand
   credit: null
@@ -179,6 +188,7 @@
     have: 0
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
+  thin: null
 - name: CAT Professor Krause Fraktur
   slug: cat-professor-krause-fraktur
   credit: null
@@ -209,6 +219,7 @@
     have: 16
     of: 16
     missing: ''
+  thin: null
 - name: CMU Typewriter Text Light
   slug: cmu-typewriter-text-light
   credit: null
@@ -239,6 +250,7 @@
     have: 16
     of: 16
     missing: ''
+  thin: null
 - name: Comic Mono
   slug: comic-mono
   credit: null
@@ -269,6 +281,7 @@
     have: 0
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
+  thin: null
 - name: Compagnon
   slug: compagnon
   credit: null
@@ -299,6 +312,7 @@
     have: 16
     of: 16
     missing: ''
+  thin: null
 - name: Courier Prime
   slug: courier-prime
   credit: null
@@ -329,6 +343,7 @@
     have: 16
     of: 16
     missing: ''
+  thin: null
 - name: Drugulin CLM, modified
   slug: drugulin-clm-modified
   credit: null
@@ -359,6 +374,7 @@
     have: 0
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
+  thin: null
 - name: Glass Antiqua
   slug: glass-antiqua
   credit: null
@@ -389,6 +405,7 @@
     have: 16
     of: 16
     missing: ''
+  thin: null
 - name: IBM Oriental (GP)
   slug: ibm-oriental-gp
   credit: null
@@ -419,6 +436,7 @@
     have: 0
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
+  thin: null
 - name: Iosevka
   slug: iosevka
   credit: null
@@ -449,6 +467,9 @@
     have: 16
     of: 16
     missing: ''
+  thin:
+    style: Thin
+    weight: 100
 - name: Iosevka Etoile
   slug: iosevka-etoile
   credit: null
@@ -479,6 +500,9 @@
     have: 16
     of: 16
     missing: ''
+  thin:
+    style: Thin
+    weight: 100
 - name: Iosevka Slab
   slug: iosevka-slab
   credit: null
@@ -509,6 +533,9 @@
     have: 16
     of: 16
     missing: ''
+  thin:
+    style: Thin
+    weight: 100
 - name: Iosevka Term
   slug: iosevka-term
   credit: null
@@ -539,6 +566,9 @@
     have: 16
     of: 16
     missing: ''
+  thin:
+    style: Thin
+    weight: 100
 - name: Iosevka Term Slab
   slug: iosevka-term-slab
   credit: null
@@ -569,6 +599,9 @@
     have: 16
     of: 16
     missing: ''
+  thin:
+    style: Thin
+    weight: 100
 - name: Libertinus Mono
   slug: libertinus-mono
   credit: null
@@ -599,6 +632,7 @@
     have: 16
     of: 16
     missing: ''
+  thin: null
 - name: LTC Remington Typewriter Italic
   slug: ltc-remington-typewriter-italic
   credit: null
@@ -629,6 +663,7 @@
     have: 16
     of: 16
     missing: ''
+  thin: null
 - name: Lucida Typewriter Std
   slug: lucida-typewriter-std
   credit: null
@@ -659,6 +694,7 @@
     have: 16
     of: 16
     missing: ''
+  thin: null
 - name: Monaco
   slug: monaco
   credit: null
@@ -689,6 +725,7 @@
     have: 16
     of: 16
     missing: ''
+  thin: null
 - name: Monaspace Krypton Frozen
   slug: monaspace-krypton-frozen
   credit: null
@@ -719,6 +756,9 @@
     have: 16
     of: 16
     missing: ''
+  thin:
+    style: ExtraLight
+    weight: 200
 - name: Monaspace Neon Frozen
   slug: monaspace-neon-frozen
   credit: null
@@ -749,6 +789,9 @@
     have: 16
     of: 16
     missing: ''
+  thin:
+    style: ExtraLight
+    weight: 200
 - name: Monaspace Radon Frozen
   slug: monaspace-radon-frozen
   credit: null
@@ -779,6 +822,9 @@
     have: 16
     of: 16
     missing: ''
+  thin:
+    style: ExtraLight
+    weight: 200
 - name: Monaspace Xenon Frozen
   slug: monaspace-xenon-frozen
   credit: null
@@ -809,6 +855,9 @@
     have: 16
     of: 16
     missing: ''
+  thin:
+    style: ExtraLight
+    weight: 200
 - name: monofur
   slug: monofur
   credit: null
@@ -839,6 +888,7 @@
     have: 16
     of: 16
     missing: ''
+  thin: null
 - name: Noto Sans Mono
   slug: noto-sans-mono
   credit: null
@@ -869,6 +919,9 @@
     have: 16
     of: 16
     missing: ''
+  thin:
+    style: Thin
+    weight: 250
 - name: NovaMono
   slug: novamono
   credit: null
@@ -899,6 +952,7 @@
     have: 16
     of: 16
     missing: ''
+  thin: null
 - name: OCR-A II
   slug: ocr-a-ii
   credit: null
@@ -929,6 +983,7 @@
     have: 0
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
+  thin: null
 - name: Olympia Professional Elite
   slug: olympia-professional-elite
   credit: null
@@ -959,6 +1014,7 @@
     have: 0
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
+  thin: null
 - name: Olympia Script
   slug: olympia-script
   credit: null
@@ -989,6 +1045,7 @@
     have: 0
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
+  thin: null
 - name: OpenDyslexicMono
   slug: opendyslexicmono
   credit: null
@@ -1019,6 +1076,7 @@
     have: 16
     of: 16
     missing: ''
+  thin: null
 - name: Recursive Sans Linear Light
   slug: recursive-sans-linear-light
   credit: null
@@ -1049,6 +1107,7 @@
     have: 16
     of: 16
     missing: ''
+  thin: null
 - name: Roman Fixed-width
   slug: roman-fixed-width
   credit: null
@@ -1079,6 +1138,7 @@
     have: 16
     of: 16
     missing: ''
+  thin: null
 - name: Royal Vogue v3
   slug: royal-vogue-v3
   credit: null
@@ -1109,6 +1169,7 @@
     have: 0
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
+  thin: null
 - name: Serious Shanns Light
   slug: serious-shanns-light
   credit: null
@@ -1139,6 +1200,7 @@
     have: 0
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
+  thin: null
 - name: SimSun
   slug: simsun
   credit: null
@@ -1169,6 +1231,7 @@
     have: 16
     of: 16
     missing: ''
+  thin: null
 - name: Smith Premier Clean NF
   slug: smith-premier-clean-nf
   credit: null
@@ -1199,6 +1262,7 @@
     have: 16
     of: 16
     missing: ''
+  thin: null
 - name: Smith Premier Schmutzy NF
   slug: smith-premier-schmutzy-nf
   credit: null
@@ -1229,6 +1293,7 @@
     have: 16
     of: 16
     missing: ''
+  thin: null
 - name: Smooth Papyrus
   slug: smooth-papyrus
   credit: null
@@ -1259,6 +1324,7 @@
     have: 16
     of: 16
     missing: ''
+  thin: null
 - name: Souvenir Mono
   slug: souvenir-mono
   credit: null
@@ -1289,6 +1355,7 @@
     have: 16
     of: 16
     missing: ''
+  thin: null
 - name: Spencerian
   slug: spencerian
   credit: null
@@ -1319,6 +1386,7 @@
     have: 0
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
+  thin: null
 - name: Spencerian Royal
   slug: spencerian-royal
   credit: null
@@ -1349,6 +1417,7 @@
     have: 0
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
+  thin: null
 - name: Steile Zierschrift
   slug: steile-zierschrift
   credit: null
@@ -1379,6 +1448,7 @@
     have: 3
     of: 16
     missing: áíóúñÁÉÍÓÚÑ¿¡
+  thin: null
 - name: Steile Zierschrift (working version)
   slug: steile-zierschrift-working-version
   credit: null
@@ -1409,6 +1479,7 @@
     have: 3
     of: 16
     missing: áíóúñÁÉÍÓÚÑ¿¡
+  thin: null
 - name: Susanne Nouveau
   slug: susanne-nouveau
   credit: null
@@ -1439,6 +1510,7 @@
     have: 16
     of: 16
     missing: ''
+  thin: null
 - name: TeX Gyre Cursor
   slug: tex-gyre-cursor
   credit: null
@@ -1469,6 +1541,7 @@
     have: 16
     of: 16
     missing: ''
+  thin: null
 - name: Tremble 308
   slug: tremble-308
   credit: null
@@ -1499,6 +1572,7 @@
     have: 14
     of: 16
     missing: ¿¡
+  thin: null
 - name: TT2020Base
   slug: tt2020base
   credit: null
@@ -1529,6 +1603,7 @@
     have: 16
     of: 16
     missing: ''
+  thin: null
 - name: Typewriter Elite MT Std
   slug: typewriter-elite-mt-std
   credit: null
@@ -1559,6 +1634,7 @@
     have: 16
     of: 16
     missing: ''
+  thin: null
 - name: Varityper Ornate
   slug: varityper-ornate
   credit: null
@@ -1589,6 +1665,7 @@
     have: 0
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
+  thin: null
 - name: Victor Mono
   slug: victor-mono
   credit: null
@@ -1619,6 +1696,9 @@
     have: 16
     of: 16
     missing: ''
+  thin:
+    style: Thin
+    weight: 100
 - name: Xanh Mono
   slug: xanh-mono
   credit: null
@@ -1649,3 +1729,4 @@
     have: 16
     of: 16
     missing: ''
+  thin: null
