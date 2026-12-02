@@ -1,6 +1,8 @@
 main:
   - title: "Projects"
     url: /projects/
+  - title: "Typefaces"
+    url: /type-elements/typefaces/
   - title: "Blog"
     url: /blog/
   - title: "CV"

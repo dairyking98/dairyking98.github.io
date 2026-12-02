@@ -18,6 +18,11 @@ Since 2022 I've been designing replacement type elements for antique typewriters
   <strong>Try it in your browser:</strong> <a href="https://type-elements.leonardchau.com/app/">the Type Elements app</a> builds any of these elements from a font you choose, previews it in 3D and downloads the STL. Nothing to install, and everything runs on your own computer.
 </div>
 
+<div class="notice--success">
+  <strong>Which typefaces?</strong> <a href="/type-elements/typefaces/">Typefaces for type elements</a>: every face I've checked,
+  shown at its element size, with the characters each one has.
+</div>
+
 <div class="notice--info">
   <strong>Technical documentation:</strong> the full engineering write-up — architecture, the Minkowski draft pipeline, per-machine build history, setup instructions — lives at
   <a href="https://type-elements.leonardchau.com">type-elements.leonardchau.com</a>. What's below is the project story: collaborators, real prints, and the machines themselves.
