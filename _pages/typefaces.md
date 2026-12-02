@@ -44,10 +44,11 @@ custom faces below.
     {% if f.thin %}<div class="tf-var" role="group" aria-label="Weight">
       <button type="button" class="on" data-v="-thin">Thinnest: {{ f.thin.style }}</button><button type="button" data-v="">{{ f.name }}</button>
     </div>{% endif %}
-    <div class="tf-draw" data-slug="{{ f.slug }}" data-size="{{ f.size_mm }}" data-est="{{ f.est_mm }}">
+    <div class="tf-draw" data-slug="{{ f.slug }}" data-size="{{ f.size_mm }}" data-est="{{ f.est_mm }}" data-v="{{ f.v }}"
+         data-extras="{{ f.extras | escape }}">
       <noscript>
-        <img src="{{ '/assets/img/typefaces/' | append: f.slug | append: '.webp' | relative_url }}" alt="{{ f.name }}: specimen of the 88-key typewriter character set">
-        <img class="tf-sample" src="{{ '/assets/img/typefaces/' | append: f.slug | append: '-sample.webp' | relative_url }}" alt="{{ f.name }}: sample sentence">
+        <img src="{{ '/assets/img/typefaces/' | append: f.slug | append: '.webp?v=' | append: f.v | relative_url }}" alt="{{ f.name }}: specimen of the 88-key typewriter character set">
+        <img class="tf-sample" src="{{ '/assets/img/typefaces/' | append: f.slug | append: '-sample.webp?v=' | append: f.v | relative_url }}" alt="{{ f.name }}: sample sentence">
       </noscript>
     </div>
     <div class="tf-size"><label>size <input type="range" min="1" max="6" step="0.05" value="{{ f.size_mm }}" aria-label="Type size for {{ f.name }}"></label>
@@ -97,6 +98,7 @@ type samples with [Digitype](/projects/digitype/).
   .tf-size b { color: #333; min-width: 4.2em; font-variant-numeric: tabular-nums; }
   .tf-size .tf-warn { color: #a86400; }
   .tf-reset { font-size: 1em; padding: .1em .6em; border: 1px solid #ddd; border-radius: 3px; background: #fff; cursor: pointer; }
+  .tf-also { font-size: .68em; color: #777; margin: .5em 0 .2em; }
   .tf-var { display: inline-flex; margin: 0 0 .4em; border: 1px solid #ddd; border-radius: 4px; overflow: hidden; font-size: .7em; }
   .tf-var button { border: 0; background: #fff; padding: .2em .7em; cursor: pointer; color: #555; }
   .tf-var button + button { border-left: 1px solid #ddd; }
@@ -127,7 +129,10 @@ type samples with [Digitype](/projects/digitype/).
   var base = "{{ '/assets/img/typefaces/' | relative_url }}";
   function draw(box, sheet, m, size) {
     var out = [], over = 0, res = {};
-    [[SET, COLS], [SAMPLE, COLS]].forEach(function (job, n) {
+    var jobs = [[SET, COLS], [SAMPLE, COLS]];
+    var ex = Array.from(box.dataset.extras || "").filter(function (c) { return m.g[c]; }).join("");
+    if (ex) jobs.push([ex, COLS]);
+    jobs.forEach(function (job, n) {
       // draw at the card's real pixel size (no stretching): px per mm from the width this canvas will be shown at
       var cols = job[1], PX = Math.max(4, (box.clientWidth || 600) * DPR / (cols * CELL));
       var k = size * TE * PX / m.em, cell = CELL * PX, top = m.top * k, bot = m.bot * k;
@@ -146,6 +151,7 @@ type samples with [Digitype](/projects/digitype/).
         g.strokeStyle = "rgba(0,0,0,.07)"; g.lineWidth = 1; g.strokeRect(x0 + .5, y - top, cell, lineH - 0.5 * PX);
         if (!ch.trim()) return;
         var t = m.g[ch];
+        if (!t && n === 2) return;
         if (!t) { g.save(); g.setLineDash([3, 3]); g.strokeStyle = "rgba(200,40,40,.8)"; g.strokeRect(x0 + cell * .15, y - CAP * PX, cell * .7, CAP * PX); g.restore(); return; }
         var ox = x0 + cell / 2 - t[6] * k / 2, l = ox + t[4] * k, r = l + t[2] * k;
         if (n === 0 && (l < x0 - 1 || r > x0 + cell + 1)) { over++; g.fillStyle = "rgba(201,133,0,.16)";
@@ -155,6 +161,8 @@ type samples with [Digitype](/projects/digitype/).
       for (var r = 0; r < rows; r++) { var yb = r * lineH + top + 0.25 * PX; g.fillStyle = "rgba(0,0,0,.12)"; g.fillRect(0, yb, cv.width, 1); }
       out.push(cv);
     });
+    if (ex) { var lab = document.createElement("div"); lab.className = "tf-also"; lab.textContent = "Also has " + Array.from(ex).length + " more characters:";
+              out.splice(2, 0, lab); }
     box.replaceChildren.apply(box, out);
     res.over = over; return res;
   }
@@ -173,9 +181,10 @@ type samples with [Digitype](/projects/digitype/).
     function load(v) {                       // v: "" = the listed face, "-thin" = the family's lightest upright weight
       if (cache[v]) { m = cache[v].m; sheet = cache[v].img; go(); return; }
       var img = new Image();
-      fetch(base + slug + v + "-glyphs.json").then(function (r) { return r.json(); }).then(function (j) {
+      var q = "?v=" + box.dataset.v;
+      fetch(base + slug + v + "-glyphs.json" + q).then(function (r) { return r.json(); }).then(function (j) {
         img.onload = function () { cache[v] = { m: j, img: img }; m = j; sheet = img; go(); };
-        img.src = base + slug + v + "-glyphs.webp"; });
+        img.src = base + slug + v + "-glyphs.webp" + q; });
     }
     card.querySelectorAll(".tf-var button").forEach(function (b) {
       b.addEventListener("click", function () {
