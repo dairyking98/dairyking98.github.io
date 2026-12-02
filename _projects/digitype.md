@@ -34,7 +34,7 @@ is in [How it works](https://leonardchau.com/Digitype/how-it-works.html).
 
 ## In use
 
-**Steile Zierschrift**, a decorative Raro typewriter face, was made with it: 76 characters averaged
-from scans of Raro type catalogues, with the rest drawn in to match. It is on the list of
+**Steile Zierschrift**, a decorative Raro typewriter face, was made with it, starting from scans of Raro type
+catalogues and extended to over 200 characters. It is on the list of
 [typefaces for type elements](/projects/type-elements/typefaces/#steile-zierschrift), and the fonts Digitype makes go straight into
 [Type Elements](/projects/type-elements/) to be cut into typewheels, typeballs and slugs.
