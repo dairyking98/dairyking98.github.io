@@ -1426,86 +1426,24 @@
   mono: true
   size_mm: 2.75
   est_mm: 2.75
-  chars: 99
+  chars: 213
   coverage:
   - set: US typewriter 88
-    have: 85
+    have: 86
     of: 86
-    missing: ¼
+    missing: ''
   - set: German
     have: 8
     of: 8
     missing: ''
   - set: Scandinavian
-    have: 4
+    have: 10
     of: 10
-    missing: ÅÆØåæø
-  - set: French
-    have: 5
-    of: 34
-    missing: àâçêëîïùûÿœæÀÂÇÉÈÊËÎÏÔÙÛŸŒÆ«»
-  - set: Spanish
-    have: 3
-    of: 16
-    missing: áíóúñÁÉÍÓÚÑ¿¡
-  thin: null
-- name: Steile Zierschrift (working version)
-  slug: steile-zierschrift-working-version
-  credit: null
-  note: ''
-  category: Custom
-  mono: true
-  size_mm: 2.5
-  est_mm: 2.5
-  chars: 97
-  coverage:
-  - set: US typewriter 88
-    have: 85
-    of: 86
-    missing: ¼
-  - set: German
-    have: 8
-    of: 8
     missing: ''
-  - set: Scandinavian
-    have: 4
-    of: 10
-    missing: ÅÆØåæø
   - set: French
-    have: 3
+    have: 32
     of: 34
-    missing: àâçèêëîïôùûÿœæÀÂÇÉÈÊËÎÏÔÙÛŸŒÆ«»
-  - set: Spanish
-    have: 3
-    of: 16
-    missing: áíóúñÁÉÍÓÚÑ¿¡
-  thin: null
-- name: Susanne Nouveau
-  slug: susanne-nouveau
-  credit: null
-  note: ''
-  category: Serif Text
-  mono: false
-  size_mm: 2.2
-  est_mm: 2.2
-  chars: 218
-  coverage:
-  - set: US typewriter 88
-    have: 84
-    of: 86
-    missing: ½¼
-  - set: German
-    have: 8
-    of: 8
-    missing: ''
-  - set: Scandinavian
-    have: 9
-    of: 10
-    missing: Æ
-  - set: French
-    have: 31
-    of: 34
-    missing: œŒÆ
+    missing: œŒ
   - set: Spanish
     have: 16
     of: 16
