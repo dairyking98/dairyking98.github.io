@@ -19,7 +19,7 @@ Since 2022 I've been designing replacement type elements for antique typewriters
 </div>
 
 <div class="notice--success">
-  <strong>Which typefaces?</strong> <a href="/type-elements/typefaces/">Typefaces for type elements</a>: every face I've checked,
+  <strong>Which typefaces?</strong> <a href="/projects/type-elements/typefaces/">Typefaces for type elements</a>: every face I've checked,
   shown at its element size, with the characters each one has.
 </div>
 
