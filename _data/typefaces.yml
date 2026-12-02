@@ -59,7 +59,7 @@
     missing: ''
 - name: Blick Script
   slug: blick-script
-  credit: Brent Carter
+  credit: null
   note: ''
   category: Custom
   mono: true
@@ -88,7 +88,7 @@
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
 - name: Blick Script (alternate capitals)
   slug: blick-script-alternate-capitals
-  credit: Brent Carter
+  credit: null
   note: ''
   category: Custom
   mono: true
@@ -117,7 +117,7 @@
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
 - name: Blick Script (Swedish characters)
   slug: blick-script-swedish-characters
-  credit: Brent Carter, Leonard Chau
+  credit: null
   note: ''
   category: Custom
   mono: true
@@ -146,7 +146,7 @@
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
 - name: Blick Script Leo (Swedish characters, new ampersand)
   slug: blick-script-leo-swedish-characters-new-ampersand
-  credit: Leonard Chau
+  credit: null
   note: ''
   category: Custom
   mono: true
@@ -320,7 +320,7 @@
     missing: ''
 - name: Drugulin CLM, modified
   slug: drugulin-clm-modified
-  credit: Leonard Chau
+  credit: null
   note: ''
   category: Custom
   mono: false
@@ -378,7 +378,7 @@
     missing: ''
 - name: IBM Oriental (GP)
   slug: ibm-oriental-gp
-  credit: Brent Carter
+  credit: null
   note: ''
   category: Custom
   mono: true
@@ -1045,7 +1045,7 @@
     missing: ''
 - name: Royal Vogue v3
   slug: royal-vogue-v3
-  credit: Otto Koponen and Roman R.
+  credit: null
   note: ''
   category: Custom
   mono: true
@@ -1248,7 +1248,7 @@
     missing: ''
 - name: Spencerian
   slug: spencerian
-  credit: Brent Carter
+  credit: null
   note: ''
   category: Custom
   mono: true
@@ -1306,7 +1306,7 @@
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
 - name: Steile Zierschrift
   slug: steile-zierschrift
-  credit: Leonard Chau, digitized from Raro type samples with Digitype
+  credit: null
   note: ''
   category: Digitized
   mono: true
@@ -1335,7 +1335,7 @@
     missing: áíóúñÁÉÍÓÚÑ¿¡
 - name: Steile Zierschrift (working version)
   slug: steile-zierschrift-working-version
-  credit: Bonkers
+  credit: null
   note: ''
   category: Custom
   mono: true
@@ -1422,7 +1422,7 @@
     missing: ''
 - name: Tremble 308
   slug: tremble-308
-  credit: Julia Green
+  credit: null
   note: ''
   category: Custom
   mono: false
