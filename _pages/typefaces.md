@@ -11,7 +11,8 @@ header:
 
 These are the typefaces I've checked and can cut into a [type element](/projects/type-elements/): a Blickensderfer
 typewheel, a Selectric ball, a Hammond shuttle or a type slug. Each specimen is drawn the way the element is made,
-one character per 10-pitch cell at the size the font would print. A <span class="tf-miss-key"></span> red box means the
+one character per 10-pitch cell, starting at the size I'd use; drag a card's slider to try it bigger or smaller.
+Amber marks a character that grows wider than its cell. A <span class="tf-miss-key"></span> red box means the
 typeface has no glyph for that character. Missing characters can often be drawn in, as I did for several of the
 custom faces below.
 
@@ -40,8 +41,14 @@ custom faces below.
       <span class="tf-meta">{{ f.category }}{% if f.mono %} · monospaced{% endif %}{% if f.credit %} · by {{ f.credit }}{% endif %}
         · {{ f.chars }} characters · {{ f.size_mm }} mm</span>
     </header>
-    <img src="{{ '/assets/img/typefaces/' | append: f.slug | append: '.webp' | relative_url }}" alt="{{ f.name }}: specimen of the 88-key typewriter character set" loading="lazy">
-    <img class="tf-sample" src="{{ '/assets/img/typefaces/' | append: f.slug | append: '-sample.webp' | relative_url }}" alt="{{ f.name }}: sample sentence" loading="lazy">
+    <div class="tf-draw" data-slug="{{ f.slug }}" data-size="{{ f.size_mm }}" data-est="{{ f.est_mm }}">
+      <noscript>
+        <img src="{{ '/assets/img/typefaces/' | append: f.slug | append: '.webp' | relative_url }}" alt="{{ f.name }}: specimen of the 88-key typewriter character set">
+        <img class="tf-sample" src="{{ '/assets/img/typefaces/' | append: f.slug | append: '-sample.webp' | relative_url }}" alt="{{ f.name }}: sample sentence">
+      </noscript>
+    </div>
+    <div class="tf-size"><label>size <input type="range" min="1" max="6" step="0.05" value="{{ f.size_mm }}" aria-label="Type size for {{ f.name }}"></label>
+      <b></b><span class="tf-read"></span><button type="button" class="tf-reset" title="Back to the size I'd use">reset</button></div>
     <ul class="tf-cov">
     {% for c in f.coverage %}
       <li class="{% if c.have == c.of %}tf-ok{% elsif c.have > 0 %}tf-some{% else %}tf-no{% endif %}"
@@ -79,6 +86,14 @@ type samples with [Digitype](/projects/digitype/).
   .tf-cov li.tf-ok { background: #e3f3ea; color: #1d6b43; }
   .tf-cov li.tf-some { background: #fbf0dc; color: #8a5a00; }
   .tf-note { font-size: .75em; color: #555; margin: .5em 0 0; }
+  .tf-draw canvas { display: block; width: 100%; height: auto; background: #fbf9f4; border-radius: 3px; }
+  .tf-draw canvas + canvas { margin-top: .4em; }
+  .tf-size { display: flex; flex-wrap: wrap; align-items: center; gap: .2em .7em; font-size: .72em; color: #666; margin-top: .5em; }
+  .tf-size label { display: flex; align-items: center; gap: .5em; margin: 0; flex: 1; min-width: 180px; font-weight: normal; }
+  .tf-size input[type=range] { flex: 1; margin: 0; padding: 0; }
+  .tf-size b { color: #333; min-width: 4.2em; font-variant-numeric: tabular-nums; }
+  .tf-size .tf-warn { color: #a86400; }
+  .tf-reset { font-size: 1em; padding: .1em .6em; border: 1px solid #ddd; border-radius: 3px; background: #fff; cursor: pointer; }
   .tf-miss-key { display: inline-block; width: .7em; height: .9em; border: 1px dashed #c82828; vertical-align: -.1em; }
 </style>
 <script>
@@ -96,5 +111,53 @@ type samples with [Digitype](/projects/digitype/).
   }
   [q, cat].concat(need).forEach(function (el) { el.addEventListener("input", apply); el.addEventListener("change", apply); });
   apply();
+
+  // Specimens drawn like a type element (Type-Elements scale and centring): one 10-pitch cell per character, each glyph
+  // centred on its advance, at the slider's size. Glyphs come from a picture of each one (no font files).
+  var TE = 100 / 72, CELL = 2.54, CAP = 2.4, COLS = 22, PX = 12 * (window.devicePixelRatio > 1 ? 2 : 1);   // px per mm
+  var SET = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!\"#$%&'()*+,-./:;=?@_¢½¼";
+  var SAMPLE = "The quick brown fox jumps over the lazy dog.";
+  var base = "{{ '/assets/img/typefaces/' | relative_url }}";
+  function draw(box, sheet, m, size) {
+    var k = size * TE * PX / m.em, cell = CELL * PX, top = m.top * k, bot = m.bot * k, out = [], over = 0;
+    [[SET, COLS], [SAMPLE, 44]].forEach(function (job) {
+      var chs = Array.from(job[0]), cols = job[1], rows = Math.ceil(chs.length / cols), lineH = top - bot + 0.5 * PX;
+      var cv = document.createElement("canvas"); cv.width = Math.round(cols * cell); cv.height = Math.round(rows * lineH + 0.3 * PX);
+      var g = cv.getContext("2d");
+      chs.forEach(function (ch, i) {
+        var x0 = (i % cols) * cell, y = Math.floor(i / cols) * lineH + top + 0.25 * PX;
+        g.strokeStyle = "rgba(0,0,0,.07)"; g.lineWidth = 1; g.strokeRect(x0 + .5, y - top, cell, lineH - 0.5 * PX);
+        if (!ch.trim()) return;
+        var t = m.g[ch];
+        if (!t) { g.save(); g.setLineDash([3, 3]); g.strokeStyle = "rgba(200,40,40,.8)"; g.strokeRect(x0 + cell * .15, y - CAP * PX, cell * .7, CAP * PX); g.restore(); return; }
+        var ox = x0 + cell / 2 - t[6] * k / 2, l = ox + t[4] * k, r = l + t[2] * k;
+        if (job[1] === COLS && (l < x0 - 1 || r > x0 + cell + 1)) { over++; g.fillStyle = "rgba(201,133,0,.16)";
+          g.fillRect(Math.min(l, x0), y + t[5] * k, Math.max(r, x0 + cell) - Math.min(l, x0), t[3] * k); }
+        g.drawImage(sheet, t[0], t[1], t[2], t[3], l, y + t[5] * k, t[2] * k, t[3] * k);
+      });
+      for (var r = 0; r < rows; r++) { var yb = r * lineH + top + 0.25 * PX; g.fillStyle = "rgba(0,0,0,.12)"; g.fillRect(0, yb, cv.width, 1); }
+      out.push(cv);
+    });
+    box.replaceChildren.apply(box, out);
+    return { cap: m.cap * k / PX, wide: m.wmax * k / PX, over: over };
+  }
+  function setup(card) {
+    var box = card.querySelector(".tf-draw"), rng = card.querySelector(".tf-size input"), val = card.querySelector(".tf-size b"),
+        read = card.querySelector(".tf-read"), slug = box.dataset.slug, sheet = new Image(), m = null;
+    function go() {
+      if (!m || !sheet.complete) return;
+      var s = +rng.value, r = draw(box, sheet, m, s);
+      val.textContent = s.toFixed(2) + " mm";
+      read.innerHTML = "cap " + r.cap.toFixed(2) + " mm · widest " + r.wide.toFixed(2) + "/" + CELL.toFixed(2) + " mm" +
+        (r.over ? ' · <span class="tf-warn">' + r.over + " wider than the cell</span>" : "");
+    }
+    rng.addEventListener("input", go);
+    card.querySelector(".tf-reset").addEventListener("click", function () { rng.value = box.dataset.size; go(); });
+    sheet.onload = go;
+    fetch(base + slug + "-glyphs.json").then(function (r) { return r.json(); }).then(function (j) { m = j; sheet.src = base + slug + "-glyphs.webp"; });
+  }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); setup(e.target); } }); },
+                                    { rootMargin: "600px" });
+  cards.forEach(function (c) { io.observe(c); });
 })();
 </script>
