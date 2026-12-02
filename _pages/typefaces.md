@@ -42,7 +42,7 @@ custom faces below.
         · {{ f.chars }} characters · {{ f.size_mm }} mm</span>
     </header>
     {% if f.thin %}<div class="tf-var" role="group" aria-label="Weight">
-      <button type="button" class="on" data-v="">As listed</button><button type="button" data-v="-thin">Thinnest: {{ f.thin.style }}</button>
+      <button type="button" class="on" data-v="-thin">Thinnest: {{ f.thin.style }}</button><button type="button" data-v="">{{ f.name }}</button>
     </div>{% endif %}
     <div class="tf-draw" data-slug="{{ f.slug }}" data-size="{{ f.size_mm }}" data-est="{{ f.est_mm }}">
       <noscript>
@@ -89,7 +89,7 @@ type samples with [Digitype](/projects/digitype/).
   .tf-cov li.tf-ok { background: #e3f3ea; color: #1d6b43; }
   .tf-cov li.tf-some { background: #fbf0dc; color: #8a5a00; }
   .tf-note { font-size: .75em; color: #555; margin: .5em 0 0; }
-  .tf-draw canvas { display: block; width: 100%; height: auto; background: #fbf9f4; border-radius: 3px; }
+  .tf-draw canvas { display: block; width: 100%; height: auto; image-rendering: auto; background: #fbf9f4; border-radius: 3px; }
   .tf-draw canvas + canvas { margin-top: .4em; }
   .tf-size { display: flex; flex-wrap: wrap; align-items: center; gap: .2em .7em; font-size: .72em; color: #666; margin-top: .5em; }
   .tf-size label { display: flex; align-items: center; gap: .5em; margin: 0; flex: 1; min-width: 180px; font-weight: normal; }
@@ -121,16 +121,26 @@ type samples with [Digitype](/projects/digitype/).
 
   // Specimens drawn like a type element (Type-Elements scale and centring): one 10-pitch cell per character, each glyph
   // centred on its advance, at the slider's size. Glyphs come from a picture of each one (no font files).
-  var TE = 100 / 72, CELL = 2.54, CAP = 2.4, COLS = 22, PX = 12 * (window.devicePixelRatio > 1 ? 2 : 1);   // px per mm
+  var TE = 100 / 72, CELL = 2.54, CAP = 2.4, COLS = 22, DPR = Math.min(3, window.devicePixelRatio || 1);
   var SET = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!\"#$%&'()*+,-./:;=?@_¢½¼";
   var SAMPLE = "The quick brown fox jumps over the lazy dog.";
   var base = "{{ '/assets/img/typefaces/' | relative_url }}";
   function draw(box, sheet, m, size) {
-    var k = size * TE * PX / m.em, cell = CELL * PX, top = m.top * k, bot = m.bot * k, out = [], over = 0;
-    [[SET, COLS], [SAMPLE, 44]].forEach(function (job) {
-      var chs = Array.from(job[0]), cols = job[1], rows = Math.ceil(chs.length / cols), lineH = top - bot + 0.5 * PX;
+    var out = [], over = 0, res = {};
+    [[SET, COLS], [SAMPLE, COLS]].forEach(function (job, n) {
+      // draw at the card's real pixel size (no stretching): px per mm from the width this canvas will be shown at
+      var cols = job[1], PX = Math.max(4, (box.clientWidth || 600) * DPR / (cols * CELL));
+      var k = size * TE * PX / m.em, cell = CELL * PX, top = m.top * k, bot = m.bot * k;
+      if (n === 0) res = { cap: m.cap * k / PX, wide: m.wmax * k / PX };
+      var chs = Array.from(job[0]);
+      if (n === 1) {                            // the sentence wraps at spaces, padded to full lines
+        var lines = [""]; job[0].split(" ").forEach(function (w) { var L = lines[lines.length - 1];
+          if (!L) lines[lines.length - 1] = w; else if ((L + " " + w).length <= cols) lines[lines.length - 1] = L + " " + w; else lines.push(w); });
+        chs = []; lines.forEach(function (L) { var a = Array.from(L); while (a.length < cols) a.push(" "); chs = chs.concat(a); });
+      }
+      var rows = Math.ceil(chs.length / cols), lineH = top - bot + 0.5 * PX;
       var cv = document.createElement("canvas"); cv.width = Math.round(cols * cell); cv.height = Math.round(rows * lineH + 0.3 * PX);
-      var g = cv.getContext("2d");
+      var g = cv.getContext("2d"); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
       chs.forEach(function (ch, i) {
         var x0 = (i % cols) * cell, y = Math.floor(i / cols) * lineH + top + 0.25 * PX;
         g.strokeStyle = "rgba(0,0,0,.07)"; g.lineWidth = 1; g.strokeRect(x0 + .5, y - top, cell, lineH - 0.5 * PX);
@@ -138,7 +148,7 @@ type samples with [Digitype](/projects/digitype/).
         var t = m.g[ch];
         if (!t) { g.save(); g.setLineDash([3, 3]); g.strokeStyle = "rgba(200,40,40,.8)"; g.strokeRect(x0 + cell * .15, y - CAP * PX, cell * .7, CAP * PX); g.restore(); return; }
         var ox = x0 + cell / 2 - t[6] * k / 2, l = ox + t[4] * k, r = l + t[2] * k;
-        if (job[1] === COLS && (l < x0 - 1 || r > x0 + cell + 1)) { over++; g.fillStyle = "rgba(201,133,0,.16)";
+        if (n === 0 && (l < x0 - 1 || r > x0 + cell + 1)) { over++; g.fillStyle = "rgba(201,133,0,.16)";
           g.fillRect(Math.min(l, x0), y + t[5] * k, Math.max(r, x0 + cell) - Math.min(l, x0), t[3] * k); }
         g.drawImage(sheet, t[0], t[1], t[2], t[3], l, y + t[5] * k, t[2] * k, t[3] * k);
       });
@@ -146,7 +156,7 @@ type samples with [Digitype](/projects/digitype/).
       out.push(cv);
     });
     box.replaceChildren.apply(box, out);
-    return { cap: m.cap * k / PX, wide: m.wmax * k / PX, over: over };
+    res.over = over; return res;
   }
   function setup(card) {
     var box = card.querySelector(".tf-draw"), rng = card.querySelector(".tf-size input"), val = card.querySelector(".tf-size b"),
@@ -172,10 +182,13 @@ type samples with [Digitype](/projects/digitype/).
         card.querySelectorAll(".tf-var button").forEach(function (x) { x.classList.toggle("on", x === b); });
         load(b.dataset.v); });
     });
-    load("");
+    card._redraw = go;
+    load(card.querySelector(".tf-var") ? "-thin" : "");
   }
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); setup(e.target); } }); },
                                     { rootMargin: "600px" });
   cards.forEach(function (c) { io.observe(c); });
+  var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () {
+    cards.forEach(function (c) { if (c._redraw) c._redraw(); }); }, 200); });
 })();
 </script>
