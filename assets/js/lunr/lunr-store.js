@@ -59,6 +59,12 @@ var store = [{
         "url": "/projects/cad-project-self-propelled-wall-leaper/",
         "teaser": "/assets/img/12.jpg"
       },{
+        "title": "Digitype - Typewriter Type Samples to Fonts",
+        "excerpt":"Many typewriter typefaces survive only as printed samples: a few lines in an old catalogue, a page of a type-style book, a letter someone typed in 1930. Digitype turns those samples into fonts. Draw a box around a line of type, say what it reads, and Digitype finds every impression...","categories": ["typewriters"],
+        "tags": [],
+        "url": "/projects/digitype/",
+        "teaser": "https://leonardchau.com/Digitype/assets/results.jpg"
+      },{
         "title": "HPWriter - Silent Digital Typewriter (Concept)",
         "excerpt":"HPWriter is an idea I’m kicking around, not a built project yet — nothing about the design is committed or thought out in detail. This page is a placeholder for the concept so I remember to come back to it. The Idea A distraction-free writing device that behaves like an...","categories": ["personal-project"],
         "tags": [],
@@ -88,6 +94,12 @@ var store = [{
         "tags": [],
         "url": "/projects/type-elements/",
         "teaser": "https://type-elements.leonardchau.com/assets/thumbnails/hammond-split-shuttle.png"
+      },{
+        "title": "Typewriters & Patents - a Patent Library",
+        "excerpt":"A library of the typewriter’s history told through its patents and the machines they became: every typewriter patent I could find from the United States (1829-1951), Germany (1880-1950) and Japan (1888-1949), each with its drawings and a plain-English summary, linked to the machines, inventors, companies and mechanisms involved. Open the...","categories": ["typewriters"],
+        "tags": [],
+        "url": "/projects/typewriters-patents/",
+        "teaser": "https://leonardchau.com/typewriters-patents/assets/social-card.png"
       },{
         "title": "Blickensderfer No. 5",
         "excerpt":"A 1909 Blickensderfer No. 5 on Blickensderfer’s own DHIATENSOR keyboard rather than QWERTY. It is a genuinely different machine rather than a variation on the standard theme, and it has fewer parts than almost anything else of its period. ManufacturerBlickensderferModelno. 5Year1909Serial No.133130SizePortableDriveManualColorBlackPitch10LayoutDHIATENSOR No typebars Instead of a basket of typebars,...","categories": [],
