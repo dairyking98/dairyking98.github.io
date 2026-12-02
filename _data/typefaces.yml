@@ -32,6 +32,8 @@
   thin:
     style: Thin
     weight: 250
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©«¬®¯°±´·¸»¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćČčĎďĐđĒēĘęĚěĞğĪīİıĹĺĽľŁłŃńŇňŌōŐőŒœŔŕŘřŚśŞşŠšŢţŤťŪūŮůŰűŸŹźŻżŽž‘’‚“”„†•…‰‹›€™−
+  v: cc267fef93
 - name: AverageMono Bold
   slug: averagemono-bold
   credit: null
@@ -65,6 +67,8 @@
   thin:
     style: Regular
     weight: 400
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćČčĎďĐđĒēĘęĚěĞğĪīİıĹĺĽľŁłŃńŇňŌōŐőŒœŔŕŘřŚśŞşŠšŢţŤťŪūŮůŰűŸŹźŻżŽž‘’‚“”„†‡•…‰‹›€™−
+  v: 691ec1ebbb
 - name: Blick Script
   slug: blick-script
   credit: null
@@ -96,6 +100,8 @@
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
   thin: null
+  extras: ^
+  v: 8c174f8851
 - name: Blick Script (alternate capitals)
   slug: blick-script-alternate-capitals
   credit: null
@@ -127,6 +133,8 @@
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
   thin: null
+  extras: ^
+  v: 8d3e7926dd
 - name: Blick Script (Swedish characters)
   slug: blick-script-swedish-characters
   credit: null
@@ -158,6 +166,8 @@
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
   thin: null
+  extras: ^ÄÅÖäåö
+  v: b4b26752ba
 - name: Blick Script Leo (Swedish characters, new ampersand)
   slug: blick-script-leo-swedish-characters-new-ampersand
   credit: null
@@ -189,6 +199,8 @@
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
   thin: null
+  extras: ^`ÄÅÖäåö
+  v: bc60184d31
 - name: CAT Professor Krause Fraktur
   slug: cat-professor-krause-fraktur
   credit: null
@@ -220,6 +232,8 @@
     of: 16
     missing: ''
   thin: null
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿıŒœŠšŸŽž‘’‚“”„†‡•…‰‹›€™
+  v: a5f56ede07
 - name: CMU Typewriter Text Light
   slug: cmu-typewriter-text-light
   credit: null
@@ -251,6 +265,8 @@
     of: 16
     missing: ''
   thin: null
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćČčĎďĐđĒēĘęĚěĞğĪīİıĹĺĽľŁłŃńŇňŌōŐőŒœŔŕŘřŚśŞşŠšŢţŤťŪūŮůŰűŸŹźŻżŽž‘’‚“”„†‡•…‰‹›€™−
+  v: ad436c89f4
 - name: Comic Mono
   slug: comic-mono
   credit: null
@@ -282,6 +298,8 @@
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
   thin: null
+  extras: <>[]\^`{|}~‘’‚“”•
+  v: 06dea9f427
 - name: Compagnon
   slug: compagnon
   credit: null
@@ -313,6 +331,8 @@
     of: 16
     missing: ''
   thin: null
+  extras: <>[]\^`{|}~¡£¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿıŁłŒœŠšŸŽž‘’‚“”„†‡•…‰‹›€™−
+  v: f804a594d2
 - name: Courier Prime
   slug: courier-prime
   credit: null
@@ -344,6 +364,8 @@
     of: 16
     missing: ''
   thin: null
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćČčĎďĐđĒēĘęĚěĞğĪīİıĹĺĽľŁłŃńŇňŌōŐőŒœŔŕŘřŚśŞşŠšŢţŤťŪūŮůŰűŸŹźŻżŽž‘’‚“”„†‡•…‰‹›€™−
+  v: 86a5e9fca3
 - name: Drugulin CLM, modified
   slug: drugulin-clm-modified
   credit: null
@@ -375,6 +397,8 @@
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
   thin: null
+  extras: <>[]\^`{|}~
+  v: f89287106c
 - name: Glass Antiqua
   slug: glass-antiqua
   credit: null
@@ -406,6 +430,8 @@
     of: 16
     missing: ''
   thin: null
+  extras: <>[]\^`{|}~¡£¥¦§¨©«®¯°±´·¸»¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćČčĎďĐđĒēĘęĚěĞğĪīİıĹĺĽľŁłŃńŇňŌōŐőŒœŔŕŘřŚśŞşŠšŢţŤťŪūŮůŰűŸŹźŻżŽž‘’‚“”„†‡•…‰‹›€−
+  v: 33acc4110b
 - name: IBM Oriental (GP)
   slug: ibm-oriental-gp
   credit: null
@@ -437,6 +463,8 @@
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
   thin: null
+  extras: '[]^'
+  v: da1d3c13d2
 - name: Iosevka
   slug: iosevka
   credit: null
@@ -470,6 +498,8 @@
   thin:
     style: Thin
     weight: 100
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćČčĎďĐđĒēĘęĚěĞğĪīİıĹĺĽľŁłŃńŇňŌōŐőŒœŔŕŘřŚśŞşŠšŢţŤťŪūŮůŰűŸŹźŻżŽž‘’‚“”„†‡•…‰‹›€™−
+  v: 5a04f32ce2
 - name: Iosevka Etoile
   slug: iosevka-etoile
   credit: null
@@ -503,6 +533,8 @@
   thin:
     style: Thin
     weight: 100
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćČčĎďĐđĒēĘęĚěĞğĪīİıĹĺĽľŁłŃńŇňŌōŐőŒœŔŕŘřŚśŞşŠšŢţŤťŪūŮůŰűŸŹźŻżŽž‘’‚“”„†‡•…‰‹›€™−
+  v: dfe5c2c622
 - name: Iosevka Slab
   slug: iosevka-slab
   credit: null
@@ -536,6 +568,8 @@
   thin:
     style: Thin
     weight: 100
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćČčĎďĐđĒēĘęĚěĞğĪīİıĹĺĽľŁłŃńŇňŌōŐőŒœŔŕŘřŚśŞşŠšŢţŤťŪūŮůŰűŸŹźŻżŽž‘’‚“”„†‡•…‰‹›€™−
+  v: e659b45638
 - name: Iosevka Term
   slug: iosevka-term
   credit: null
@@ -569,6 +603,8 @@
   thin:
     style: Thin
     weight: 100
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćČčĎďĐđĒēĘęĚěĞğĪīİıĹĺĽľŁłŃńŇňŌōŐőŒœŔŕŘřŚśŞşŠšŢţŤťŪūŮůŰűŸŹźŻżŽž‘’‚“”„†‡•…‰‹›€™−
+  v: 089b0e96da
 - name: Iosevka Term Slab
   slug: iosevka-term-slab
   credit: null
@@ -602,6 +638,8 @@
   thin:
     style: Thin
     weight: 100
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćČčĎďĐđĒēĘęĚěĞğĪīİıĹĺĽľŁłŃńŇňŌōŐőŒœŔŕŘřŚśŞşŠšŢţŤťŪūŮůŰűŸŹźŻżŽž‘’‚“”„†‡•…‰‹›€™−
+  v: af30dc2cb8
 - name: Libertinus Mono
   slug: libertinus-mono
   credit: null
@@ -633,6 +671,8 @@
     of: 16
     missing: ''
   thin: null
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćČčĎďĐđĒēĘęĚěĞğĪīİıĹĺĽľŁłŃńŇňŌōŐőŒœŔŕŘřŚśŞşŠšŢţŤťŪūŮůŰűŸŹźŻżŽž‘’‚“”„†‡•…−
+  v: 5d05e9d167
 - name: LTC Remington Typewriter Italic
   slug: ltc-remington-typewriter-italic
   credit: null
@@ -664,6 +704,8 @@
     of: 16
     missing: ''
   thin: null
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿıŁłŒœŠšŸŽž‘’‚“”„†‡•…‰‹›€™−
+  v: 2a5e81b966
 - name: Lucida Typewriter Std
   slug: lucida-typewriter-std
   credit: null
@@ -695,6 +737,8 @@
     of: 16
     missing: ''
   thin: null
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿıŁłŒœŠšŸŽž‘’‚“”„†‡•…‰‹›€™−
+  v: d8c7402fd0
 - name: Monaco
   slug: monaco
   credit: null
@@ -726,6 +770,8 @@
     of: 16
     missing: ''
   thin: null
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćČčĎďĐđĒēĘęĚěĞğĪīİıĹĺĽľŁłŃńŇňŌōŐőŒœŔŕŘřŚśŞşŠšŢţŤťŪūŮůŰűŸŹźŻżŽž‘’‚“”„†‡•…‰‹›€™−
+  v: cc76f64cef
 - name: Monaspace Krypton Frozen
   slug: monaspace-krypton-frozen
   credit: null
@@ -759,6 +805,8 @@
   thin:
     style: ExtraLight
     weight: 200
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćČčĎďĐđĒēĘęĚěĞğĪīİıĹĺĽľŁłŃńŇňŌōŐőŒœŔŕŘřŚśŞşŠšŢţŤťŪūŮůŰűŸŹźŻżŽž‘’‚“”„†‡•…‰‹›€™−
+  v: cb4a52a4f4
 - name: Monaspace Neon Frozen
   slug: monaspace-neon-frozen
   credit: null
@@ -792,6 +840,8 @@
   thin:
     style: ExtraLight
     weight: 200
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćČčĎďĐđĒēĘęĚěĞğĪīİıĹĺĽľŁłŃńŇňŌōŐőŒœŔŕŘřŚśŞşŠšŢţŤťŪūŮůŰűŸŹźŻżŽž‘’‚“”„†‡•…‰‹›€™−
+  v: 57c7f0817f
 - name: Monaspace Radon Frozen
   slug: monaspace-radon-frozen
   credit: null
@@ -825,6 +875,8 @@
   thin:
     style: ExtraLight
     weight: 200
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćČčĎďĐđĒēĘęĚěĞğĪīİıĹĺĽľŁłŃńŇňŌōŐőŒœŔŕŘřŚśŞşŠšŢţŤťŪūŮůŰűŸŹźŻżŽž‘’‚“”„†‡•…‰‹›€™−
+  v: c5852e0936
 - name: Monaspace Xenon Frozen
   slug: monaspace-xenon-frozen
   credit: null
@@ -858,6 +910,8 @@
   thin:
     style: ExtraLight
     weight: 200
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćČčĎďĐđĒēĘęĚěĞğĪīİıĹĺĽľŁłŃńŇňŌōŐőŒœŔŕŘřŚśŞşŠšŢţŤťŪūŮůŰűŸŹźŻżŽž‘’‚“”„†‡•…‰‹›€™−
+  v: c0bc2bb158
 - name: monofur
   slug: monofur
   credit: null
@@ -889,6 +943,8 @@
     of: 16
     missing: ''
   thin: null
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćČčĎďĐđĒēĘęĚěĞğĪīİıĹĺĽľŁłŃńŇňŌōŐőŒœŔŕŘřŚśŞşŠšŢţŤťŪūŮůŰűŸŹźŻżŽž‘’‚“”„†‡•…‰‹›€™−
+  v: a3eb25827f
 - name: Noto Sans Mono
   slug: noto-sans-mono
   credit: null
@@ -922,6 +978,8 @@
   thin:
     style: Thin
     weight: 250
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćČčĎďĐđĒēĘęĚěĞğĪīİıĹĺĽľŁłŃńŇňŌōŐőŒœŔŕŘřŚśŞşŠšŢţŤťŪūŮůŰűŸŹźŻżŽž‘’‚“”„†‡•…‰‹›€™−
+  v: 8003c688fe
 - name: NovaMono
   slug: novamono
   credit: null
@@ -953,6 +1011,8 @@
     of: 16
     missing: ''
   thin: null
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćČčĎďĐđĒēĘęĚěĞğĪīİıĹĺĽľŁłŃńŇňŌōŐőŒœŔŕŘřŚśŞşŠšŢţŤťŪūŮůŰűŸŹźŻżŽž‘’‚“”„†‡•…‰‹›€™−
+  v: f5ed6802ba
 - name: OCR-A II
   slug: ocr-a-ii
   credit: null
@@ -984,6 +1044,8 @@
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
   thin: null
+  extras: <>[]\^{|}£ÈÐÝðýŁłŠš•
+  v: d03dcabc44
 - name: Olympia Professional Elite
   slug: olympia-professional-elite
   credit: null
@@ -1015,6 +1077,8 @@
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
   thin: null
+  extras: ''
+  v: 36ee98b54a
 - name: Olympia Script
   slug: olympia-script
   credit: null
@@ -1046,6 +1110,8 @@
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
   thin: null
+  extras: '`{}¨´¸‘’“”…'
+  v: 7523222b5f
 - name: OpenDyslexicMono
   slug: opendyslexicmono
   credit: null
@@ -1077,6 +1143,8 @@
     of: 16
     missing: ''
   thin: null
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćČčĎďĐđĒēĘęĚěĞğĪīİıĹĺĽľŁłŃńŇňŌōŐőŒœŔŕŘřŚśŞşŠšŢţŤťŪūŮůŰűŸŹźŻżŽž‘’‚“”„†‡•…‰‹›€™−
+  v: 67cacfb55c
 - name: Recursive Sans Linear Light
   slug: recursive-sans-linear-light
   credit: null
@@ -1108,6 +1176,8 @@
     of: 16
     missing: ''
   thin: null
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćČčĎďĐđĒēĘęĚěĞğĪīİıĹĺĽľŁłŃńŇňŌōŐőŒœŔŕŘřŚśŞşŠšŢţŤťŪūŮůŰűŸŹźŻżŽž‘’‚“”„†‡•…‰‹›€™−
+  v: 7d72eb10e8
 - name: Roman Fixed-width
   slug: roman-fixed-width
   credit: null
@@ -1139,6 +1209,8 @@
     of: 16
     missing: ''
   thin: null
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©«¬®°±²³´µ¶·¸¹»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿıŒœŠšŸŽ‘’‚“”„†‡•…‰‹›™
+  v: 1571bf4f4c
 - name: Royal Vogue v3
   slug: royal-vogue-v3
   credit: null
@@ -1170,6 +1242,8 @@
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
   thin: null
+  extras: ^©
+  v: 943ecae0c6
 - name: Serious Shanns Light
   slug: serious-shanns-light
   credit: null
@@ -1201,6 +1275,8 @@
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
   thin: null
+  extras: <>[]\^`{|}~‘’‚“”•
+  v: 46faacc9ab
 - name: SimSun
   slug: simsun
   credit: null
@@ -1232,6 +1308,8 @@
     of: 16
     missing: ''
   thin: null
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿāēěīńňōŒœŠšūŸ‘’‚“”„†‡•…‰‹›€™
+  v: 45c9c4822d
 - name: Smith Premier Clean NF
   slug: smith-premier-clean-nf
   credit: null
@@ -1263,6 +1341,8 @@
     of: 16
     missing: ''
   thin: null
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĂăĄąĆćČčĎďĐđĘęĚěĞğİıĹĺĽľŁłŃńŇňŐőŒœŔŕŘřŚśŞşŠšŢţŤťŮůŰűŸŹźŻżŽž‘’‚“”„†‡•…‰‹›€™−
+  v: 7538a5e105
 - name: Smith Premier Schmutzy NF
   slug: smith-premier-schmutzy-nf
   credit: null
@@ -1294,6 +1374,8 @@
     of: 16
     missing: ''
   thin: null
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĂăĄąĆćČčĎďĐđĘęĚěĞğİıĹĺĽľŁłŃńŇňŐőŒœŔŕŘřŚśŞşŠšŢţŤťŮůŰűŸŹźŻżŽž‘’‚“”„†‡•…‰‹›€™−
+  v: 91b30916e2
 - name: Smooth Papyrus
   slug: smooth-papyrus
   credit: null
@@ -1325,6 +1407,8 @@
     of: 16
     missing: ''
   thin: null
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿıŒœŠšŸ‘’‚“”„†‡•…‰‹›€™
+  v: 0a232e1b31
 - name: Souvenir Mono
   slug: souvenir-mono
   credit: null
@@ -1356,6 +1440,8 @@
     of: 16
     missing: ''
   thin: null
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćČčĎďĐđĒēĘęĚěĞğĪīİıĹĺĽľŁłŃńŇňŌōŐőŒœŔŕŘřŚśŞşŠšŢţŤťŪūŮůŰűŸŹźŻżŽž‘’‚“”„†‡•…‰‹›€™−
+  v: 17164b3802
 - name: Spencerian
   slug: spencerian
   credit: null
@@ -1387,6 +1473,8 @@
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
   thin: null
+  extras: <>~±
+  v: 1011b76ba6
 - name: Spencerian Royal
   slug: spencerian-royal
   credit: null
@@ -1418,6 +1506,8 @@
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
   thin: null
+  extras: <>`~¨±´¸‘’“”…
+  v: 7bc1faf060
 - name: Steile Zierschrift
   slug: steile-zierschrift
   credit: null
@@ -1449,6 +1539,8 @@
     of: 16
     missing: ''
   thin: null
+  extras: <>[]\^`{|}~¡§¨©«®°±´µ·¸»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÑÒÓÔÕÖ×ØÙÚÛÜÝßàáâãäåæçèéêëìíîïñòóôõö÷øùúûüýÿČčĎďĚěıĹĺĽľŇňŔŕŘřŠšŤťŮůŸŽž‘’‚“”„•…€
+  v: e83028a585
 - name: TeX Gyre Cursor
   slug: tex-gyre-cursor
   credit: null
@@ -1480,6 +1572,8 @@
     of: 16
     missing: ''
   thin: null
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćČčĎďĐđĒēĘęĚěĞğĪīİıĹĺĽľŁłŃńŇňŌōŐőŒœŔŕŘřŚśŞşŠšŢţŤťŪūŮůŰűŸŹźŻżŽž‘’‚“”„†‡•…‰‹›€™−
+  v: 8b71abf54c
 - name: Tremble 308
   slug: tremble-308
   credit: null
@@ -1511,6 +1605,8 @@
     of: 16
     missing: ¿¡
   thin: null
+  extras: ^ÀÁÂÃÄÅÇÈÉÊËÌÍÎÏÑÒÓÔÕÖØÙÚÛÜÝàáâãäåçèéêëìíîïñòóôõöøùúûüýÿŸ‘’“”
+  v: 15afedf69c
 - name: TT2020Base
   slug: tt2020base
   credit: null
@@ -1542,6 +1638,8 @@
     of: 16
     missing: ''
   thin: null
+  extras: <>[]\^`{|}~¡£¤¥§¨©ª«¬®¯²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćČčĎďĐđĒēĘęĚěĞğĪīİıĹĺĽľŁłŃńŇňŌōŐőŒœŔŕŘřŚśŞşŠšŢţŤťŪūŮůŰűŸŹźŻżŽž‘’‚“”„†‡•…‰‹›€™−
+  v: b493140f22
 - name: Typewriter Elite MT Std
   slug: typewriter-elite-mt-std
   credit: null
@@ -1573,6 +1671,8 @@
     of: 16
     missing: ''
   thin: null
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿıŁłŒœŠšŸŽž‘’‚“”„†‡•…‰‹›€™−
+  v: cb78c8922b
 - name: Varityper Ornate
   slug: varityper-ornate
   credit: null
@@ -1604,6 +1704,8 @@
     of: 16
     missing: áéíóúñüÁÉÍÓÚÑÜ¿¡
   thin: null
+  extras: '[]‘’‚“”„'
+  v: 7c554ee2e5
 - name: Victor Mono
   slug: victor-mono
   credit: null
@@ -1637,6 +1739,8 @@
   thin:
     style: Thin
     weight: 100
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćČčĎďĐđĒēĘęĚěĞğĪīİıĹĺĽľŁłŃńŇňŌōŐőŒœŔŕŘřŚśŞşŠšŢţŤťŪūŮůŰűŸŹźŻżŽž‘’‚“”„†‡•…‰‹›€™−
+  v: 15290acb13
 - name: Xanh Mono
   slug: xanh-mono
   credit: null
@@ -1668,3 +1772,5 @@
     of: 16
     missing: ''
   thin: null
+  extras: <>[]\^`{|}~¡£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćČčĎďĐđĒēĘęĚěĞğĪīİıĹĺĽľŁłŃńŇňŌōŐőŒœŔŕŘřŚśŞşŠšŢţŤťŪūŮůŰűŸŹźŻżŽž‘’‚“”„†‡•…‰‹›€™−
+  v: a5f10abdcd
