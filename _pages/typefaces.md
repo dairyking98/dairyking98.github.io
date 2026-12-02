@@ -41,6 +41,9 @@ custom faces below.
       <span class="tf-meta">{{ f.category }}{% if f.mono %} · monospaced{% endif %}{% if f.credit %} · by {{ f.credit }}{% endif %}
         · {{ f.chars }} characters · {{ f.size_mm }} mm</span>
     </header>
+    {% if f.thin %}<div class="tf-var" role="group" aria-label="Weight">
+      <button type="button" class="on" data-v="">As listed</button><button type="button" data-v="-thin">Thinnest: {{ f.thin.style }}</button>
+    </div>{% endif %}
     <div class="tf-draw" data-slug="{{ f.slug }}" data-size="{{ f.size_mm }}" data-est="{{ f.est_mm }}">
       <noscript>
         <img src="{{ '/assets/img/typefaces/' | append: f.slug | append: '.webp' | relative_url }}" alt="{{ f.name }}: specimen of the 88-key typewriter character set">
@@ -94,6 +97,10 @@ type samples with [Digitype](/projects/digitype/).
   .tf-size b { color: #333; min-width: 4.2em; font-variant-numeric: tabular-nums; }
   .tf-size .tf-warn { color: #a86400; }
   .tf-reset { font-size: 1em; padding: .1em .6em; border: 1px solid #ddd; border-radius: 3px; background: #fff; cursor: pointer; }
+  .tf-var { display: inline-flex; margin: 0 0 .4em; border: 1px solid #ddd; border-radius: 4px; overflow: hidden; font-size: .7em; }
+  .tf-var button { border: 0; background: #fff; padding: .2em .7em; cursor: pointer; color: #555; }
+  .tf-var button + button { border-left: 1px solid #ddd; }
+  .tf-var button.on { background: #eef3f7; color: #222; font-weight: 600; }
   .tf-miss-key { display: inline-block; width: .7em; height: .9em; border: 1px dashed #c82828; vertical-align: -.1em; }
 </style>
 <script>
@@ -143,7 +150,7 @@ type samples with [Digitype](/projects/digitype/).
   }
   function setup(card) {
     var box = card.querySelector(".tf-draw"), rng = card.querySelector(".tf-size input"), val = card.querySelector(".tf-size b"),
-        read = card.querySelector(".tf-read"), slug = box.dataset.slug, sheet = new Image(), m = null;
+        read = card.querySelector(".tf-read"), slug = box.dataset.slug, sheet = new Image(), m = null, cache = {};
     function go() {
       if (!m || !sheet.complete) return;
       var s = +rng.value, r = draw(box, sheet, m, s);
@@ -153,8 +160,19 @@ type samples with [Digitype](/projects/digitype/).
     }
     rng.addEventListener("input", go);
     card.querySelector(".tf-reset").addEventListener("click", function () { rng.value = box.dataset.size; go(); });
-    sheet.onload = go;
-    fetch(base + slug + "-glyphs.json").then(function (r) { return r.json(); }).then(function (j) { m = j; sheet.src = base + slug + "-glyphs.webp"; });
+    function load(v) {                       // v: "" = the listed face, "-thin" = the family's lightest upright weight
+      if (cache[v]) { m = cache[v].m; sheet = cache[v].img; go(); return; }
+      var img = new Image();
+      fetch(base + slug + v + "-glyphs.json").then(function (r) { return r.json(); }).then(function (j) {
+        img.onload = function () { cache[v] = { m: j, img: img }; m = j; sheet = img; go(); };
+        img.src = base + slug + v + "-glyphs.webp"; });
+    }
+    card.querySelectorAll(".tf-var button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        card.querySelectorAll(".tf-var button").forEach(function (x) { x.classList.toggle("on", x === b); });
+        load(b.dataset.v); });
+    });
+    load("");
   }
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); setup(e.target); } }); },
                                     { rootMargin: "600px" });
