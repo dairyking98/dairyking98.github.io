@@ -206,16 +206,6 @@
   year: '1947'
   typeface: Proportional Modern
   layout: QWERTY
-- manufacturer: Smith Corona
-  model: Clipper
-  body_size: Portable
-  drive: Manual
-  color: Brown
-  serial_number: 5C218668
-  year: '1952'
-  pitch: '6'
-  typeface: Bulletin
-  layout: QWERTY
 - manufacturer: Underwood
   model: Quiet Tab
   body_size: Portable
@@ -340,6 +330,7 @@
   body_size: Portable
   drive: Manual
   color: White
+  serial_number: '2680308'
   typeface: Standard
   layout: QWERTY
 - manufacturer: Royal
@@ -354,6 +345,7 @@
   body_size: Portable
   drive: Manual
   color: Black
+  serial_number: '42502'
   pitch: '12'
   typeface: Standard
   layout: QWERTY
@@ -405,6 +397,7 @@
   body_size: Standard
   drive: Manual
   color: Green
+  serial_number: '36141'
   typeface: Standard
   layout: QWERTY
 - manufacturer: Reliance
@@ -425,6 +418,7 @@
   body_size: Standard
   drive: Manual
   color: Black
+  serial_number: JA40092
   typeface: Standard
   layout: QWERTY
 - manufacturer: Mercedes
@@ -432,6 +426,7 @@
   body_size: Standard
   drive: Manual
   color: Black
+  serial_number: '121699'
   pitch: '9'
   typeface: Steile Zierschrift
   layout: QWERTY
@@ -456,7 +451,6 @@
   body_size: Portable
   drive: Manual
   color: Gray
-  serial_number: '2680308'
   typeface: Italic
   layout: QWERTY
 - manufacturer: Everest
@@ -464,6 +458,7 @@
   body_size: Portable
   drive: Manual
   color: Gray (HEP)
+  serial_number: '546807'
   typeface: Standard
   layout: QWERTY
 - manufacturer: IBM
@@ -486,6 +481,8 @@
   body_size: Portable
   drive: Manual
   color: Black
+  serial_number: '53829'
+  pitch: 10
   typeface: Standard
   layout: QWERTY
 - manufacturer: Smith Corona
@@ -493,6 +490,7 @@
   body_size: Ultra Portable
   drive: Manual
   color: Gray
+  serial_number: 3Y 100841
   typeface: Standard
   layout: QWERTY
 - manufacturer: Hermes
@@ -500,6 +498,7 @@
   body_size: Ultra Portable
   drive: Manual
   color: Green
+  serial_number: '5238645'
   typeface: Standard
   layout: QWERTY
 - manufacturer: Antares
@@ -507,6 +506,7 @@
   body_size: Ultra Portable
   drive: Manual
   color: Gray
+  serial_number: C-094470
   typeface: Standard
   layout: QWERTY
 - manufacturer: Emerson
@@ -529,10 +529,8 @@
   body_size: Portable
   drive: Manual
   color: Black
+  serial_number: ZP-80235
   typeface: Standard
-  layout: QWERTY
-- manufacturer: Olympia
-  model: SM9
   layout: QWERTY
 - manufacturer: Fox
   model: No. 10
@@ -543,7 +541,28 @@
   layout: QWERTY
 - manufacturer: Remington
   model: Torpedo
+  serial_number: '1264458'
   layout: QWERTY
 - manufacturer: Fox
   model: No. 23
+  layout: QWERTY
+- manufacturer: Bennett
+  model: Pocket Typewriter
+  body_size: Portable
+  drive: Manual
+  layout: 3 Bank
+- manufacturer: Remington
+  model: Portable Model 5
+  body_size: Portable
+  drive: Manual
+  color: Black
+  serial_number: V965949
+  year: '1938'
+  pitch: '6'
+  layout: QWERTY
+- manufacturer: Smith Corona
+  model: Coronet
+  body_size: Portable
+  drive: Electric
+  serial_number: 6SE-267476
   layout: QWERTY
