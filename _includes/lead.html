@@ -1,0 +1,3 @@
+{%- if include.post.lead -%}{%- assign l = include.post.lead -%}
+<div class="r"><a href="{{ l.full | default: l.image | relative_url }}"><img src="{{ l.image | relative_url }}" width="{{ include.width }}" alt="{{ l.caption | escape }}"></a><br>{{ l.caption }}</div>
+{%- endif -%}

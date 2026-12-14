@@ -1,0 +1,15 @@
+---
+layout: default
+---
+{%- assign shown = site.posts | where_exp: "p", "p.hidden != true" -%}
+{%- for p in shown -%}{%- if p.url == page.url -%}{%- assign i = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+<div class="pn">
+{%- if i -%}{%- assign o = i | plus: 1 -%}{%- assign older = shown[o] -%}
+{%- if i > 0 -%}{%- assign n = i | minus: 1 -%}{%- assign newer = shown[n] -%}{%- endif -%}{%- endif -%}
+{% if older %}<a href="{{ older.url | relative_url }}">&laquo; {{ older.title }}</a> | {% endif %}<a href="{{ '/' | relative_url }}">Main</a>{% if newer %} | <a href="{{ newer.url | relative_url }}">{{ newer.title }} &raquo;</a>{% endif %}
+</div>
+<div class="date">{{ page.date | date: "%B %-d, %Y" }}</div>
+<h2>{{ page.title }}</h2>
+{% include lead.html post=page width=400 %}
+{{ content }}
+{% include by.html post=page %}

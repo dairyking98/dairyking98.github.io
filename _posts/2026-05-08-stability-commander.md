@@ -1,5 +1,4 @@
 ---
-layout: single
 title: Stability COMmander
 subtitle: Hardware-Validated Stability Control for a Scale Telehandler Prototype
 date: 2026-05-08 12:00:00 -0700
@@ -7,11 +6,16 @@ permalink: /blog/2026/stability-commander/
 description: Real-time telehandler stability control prototype tracking vehicle–load center of mass against the support polygon — STM32 embedded logic, MATLAB/Simulink HIL, Pygame visualization, and a fabricated scale-model boom.
 tags: school-project capstone mechanical-engineering embedded-systems control-systems cad fabrication stm32 matlab simulink python hardware-in-the-loop simulation
 categories: School Projects
-header:
-  teaser: /assets/img/2026/stability-commander/cad-assembly.png
+topic: "Other Projects"
+lead:
+  image: "/assets/img/2026/stability-commander/physical-prototype-small.jpg"
+  full: "/assets/img/2026/stability-commander/physical-prototype.jpeg"
+  caption: "The boom we built"
 ---
 
 **Stability COMmander** is a senior capstone project (Team-o-Matic: Ben Grimes, Mohammed Azam, Samuel Zimmerickers, and me) that tracks a telehandler's vehicle–load center of mass in real time and evaluates it against the machine's support polygon to predict and prevent tip-over, rather than relying on the fixed load charts and static safety margins that traditional systems use.
+
+<!--more-->
 
 ## It didn't start here
 

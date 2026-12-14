@@ -1,0 +1,2 @@
+{%- assign src = include.image_path -%}{%- unless src contains "://" -%}{%- assign src = src | prepend: "/" | replace: "//", "/" | relative_url -%}{%- endunless -%}
+<div class="fig"><a href="{{ src }}"><img src="{{ src }}" alt="{{ include.alt | escape }}"></a>{% if include.caption and include.caption != "" %}<br>{{ include.caption }}{% endif %}</div>

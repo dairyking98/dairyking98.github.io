@@ -1,15 +1,15 @@
 ---
-layout: single
-title: HPWriter - An Idea for a Silent Digital Typewriter
+title: "HPWriter: an idea for a silent typewriter"
 date: 2025-11-20 10:00:00
 description: An early, unbuilt idea for a silent digital typewriter that would print on plain paper, and the problem that inspired it.
 tags: hpwriter typewriter idea
 categories: Projects
-header:
-  teaser: /assets/img/9.jpg
+topic: "Ideas"
 ---
 
 I've been kicking around an idea called **HPWriter** — a silent digital typewriter that would print on plain paper, possibly using an HP45 inkjet cartridge. Nothing here is built, committed, or even fully thought out yet; this is just the problem and the rough idea, written down so I don't lose it.
+
+<!--more-->
 
 ## The Problem That Started It All
 

@@ -1,50 +1,13 @@
 ---
-layout: splash
-permalink: /
-title: "Leonard Chau"
-header:
-  overlay_color: "#1c2b3a"
-  overlay_filter: 0.7
-  overlay_image: /assets/img/2026/stability-commander/cad-assembly.png
-  actions:
-    - label: "View Projects"
-      url: "/projects/"
-    - label: "Download CV"
-      url: "/assets/pdf/leonard-chau-cv.pdf"
-excerpt: "Mechanical engineer and maker building low-cost scientific instruments — at the intersection of hardware, optics, and software."
-
-intro:
-  - excerpt: >
-      I'm a mechanical engineer (B.S. SFSU, May 2026), researcher in Dr. Raymond Esquerra's Bioengineering Lab, and fabricator with hands-on experience in TIG welding, machining, and 3D printing. I build things that bridge precision craftsmanship and modern technology.
-
-feature_row:
-  - image_path: /assets/img/12.jpg
-    # PHOTO NEEDED: real RoboCam hardware hero shot — see PHOTOS_NEEDED.md.
-    # Once assets/img/2026/robocam/hero.jpg exists, point image_path at it.
-    alt: "RoboCam"
-    title: "RoboCam"
-    excerpt: "A 3D-printer-based robotic imaging platform — FluorCam ($500 fluorescence microscope) and StentorCam (automated dark-field imaging) built on top of it. Raw-burst capture, Klipper support, full post-processing pipeline."
-    url: "/projects/robocam/"
-    btn_label: "View Project"
-    btn_class: "btn--primary"
-  - image_path: /assets/img/2026/stability-commander/cad-assembly.png
-    alt: "Stability COMmander CAD assembly"
-    title: "Stability COMmander"
-    excerpt: "Tip-over prevention for a telehandler — capstone team project. My contribution: the boom's structural design, fabrication, and geometry validation."
-    url: "/projects/stability-commander/"
-    btn_label: "View Project"
-    btn_class: "btn--primary"
-  - image_path: https://type-elements.leonardchau.com/assets/thumbnails/hammond-split-shuttle.png
-    alt: "3D-Printed Type Elements"
-    title: "3D-Printed Type Elements"
-    excerpt: "Parametric OpenSCAD type elements, 3D-printed in resin to restore antique typewriters — Blickensderfer, IBM Selectric, Bennett, Hammond, Mignon, and more."
-    url: "/projects/type-elements/"
-    btn_label: "View Project"
-    btn_class: "btn--primary"
+layout: default
+title: Leonard's Workshop
 ---
-
-{% include feature_row id="intro" type="center" %}
-
-<h2 style="text-align:center; margin-bottom: 0.5em;">Featured Projects</h2>
-
-{% include feature_row %}
+{%- assign shown = site.posts | where_exp: "p", "p.hidden != true" -%}
+{% for p in shown limit: 10 %}
+<div class="date">{{ p.date | date: "%B %-d, %Y" }}</div>
+<h2><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h2>
+{% include lead.html post=p width=240 %}
+{{ p.excerpt }}
+<p><a href="{{ p.url | relative_url }}"><b>Read the rest of this entry &raquo;</b></a></p>
+{% include by.html post=p %}
+{% endfor %}

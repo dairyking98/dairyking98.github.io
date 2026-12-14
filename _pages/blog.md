@@ -1,6 +1,8 @@
 ---
-title: "Blog"
-layout: home
+layout: single
+title: "All entries"
 permalink: /blog/
-author_profile: false
+description: Every blog entry, newest first.
 ---
+
+{% assign shown = site.posts | where_exp: "p", "p.hidden != true" %}{% include post-list.html posts=shown %}

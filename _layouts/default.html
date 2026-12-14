@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.url == "/" %}{{ site.title }}{% else %}{{ page.title | strip_html }} - {{ site.title }}{% endif %}</title>
+{%- assign desc = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 200 %}
+<meta name="description" content="{{ desc | escape }}">
+{%- if page.robots %}<meta name="robots" content="{{ page.robots }}">{% endif %}
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:title" content="{{ page.title | default: site.title | strip_html | escape }}">
+<meta property="og:description" content="{{ desc | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ page.lead.image | default: page.machine.photo | default: '/assets/img/site/header.jpg' | absolute_url }}">
+<link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+<div id="hd"><a href="{{ '/' | relative_url }}"><picture><source media="(max-width:640px)" srcset="{{ '/assets/img/site/header-phone.jpg' | relative_url }}"><img src="{{ '/assets/img/site/header.jpg' | relative_url }}" width="1100" height="118" alt="{{ site.title }}: typewriters, parts for them, and whatever is on the bench"></picture></a></div>
+<div id="nav">
+{%- for n in site.data.navigation.main -%}
+{%- if n.url == page.url -%}<b>{{ n.title }}</b>{%- else -%}<a href="{{ n.url | relative_url }}"{% if n.url != "/" and page.url contains n.url and page.url != "/projects/type-elements/typefaces/" %} class="in"{% endif %}>{{ n.title }}</a>{%- endif -%}
+{%- endfor -%}
+</div>
+<table id="lay"><tr><td id="m">
+{{ content }}
+</td>{% unless page.classes == "wide" %}<td id="s">{% include sidebar.html %}</td>{% endunless %}</tr></table>
+<div id="ft">Last updated {{ site.time | date: "%B %-d, %Y" }}</div>
+</body>
+</html>

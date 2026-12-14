@@ -2,7 +2,7 @@
 layout: single
 title: "Collections"
 permalink: /collections/
-description: Antique and vintage mechanical things I collect, restore, and catalogue — typewriters, pocket watches, adding machines, sewing machines, fans, and cameras.
+description: Antique and vintage mechanical things I collect, restore, and catalogue — typewriters, adding machines, sewing machines, fans, and cameras.
 author_profile: false
 ---
 
@@ -14,16 +14,10 @@ Each list below reflects what I've catalogued so far, not the full extent of wha
 
 {{ site.data.typewriters | size }} machines, spanning an 1890 Hammond Model 1 to mid-century portables — the largest and best-documented of the collections. See also [3D-Printed Type Elements](/projects/type-elements/) for the replacement parts I've designed for several of them.
 
-[Browse the typewriters →](/collections/typewriters/){: .btn .btn--primary}
-
-## [Pocket Watches](/collections/pocket-watches/)
-
-American pocket watches — Waltham, Elgin, Hamilton, Illinois — catalogued by movement grade, size, and jewel count, with railroad-grade movements called out.
-
-[Browse the pocket watches →](/collections/pocket-watches/){: .btn .btn--primary}
+[Browse the typewriters →](/collections/typewriters/)
 
 ## [Other Machines](/collections/machines/)
 
 Everything else mechanical: adding machines and calculators, sewing machines, electric fans, and cameras.
 
-[Browse the other machines →](/collections/machines/){: .btn .btn--primary}
+[Browse the other machines →](/collections/machines/)

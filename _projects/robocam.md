@@ -9,10 +9,10 @@ header:
 importance: 1
 category: school-project
 github: https://github.com/dairyking98/RoboCam3.1
-toc: true
-toc_label: "Contents"
-toc_sticky: true
 ---
+
+* toc
+{:toc}
 
 RoboCam is a robotic imaging platform that repurposes a 3D printer as a precision XY(Z) positioning stage for camera hardware, turning it into an automated microscopy/imaging system. **FluorCam** and **StentorCam** are both applications built on top of this same platform, not separate systems — FluorCam adapts it for fluorescence microscopy, and StentorCam adapts it for behavioral dark-field imaging of *Stentor coeruleus*.
 

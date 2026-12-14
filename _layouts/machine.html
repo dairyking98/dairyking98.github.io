@@ -1,0 +1,9 @@
+---
+layout: default
+---
+{% assign m = page.machine %}
+<div class="pn">{% if m.prev_url %}<a href="{{ m.prev_url | relative_url }}">&laquo; {{ m.prev_name }}</a> | {% endif %}<a href="{{ '/collections/typewriters/' | relative_url }}">All typewriters</a>{% if m.next_url %} | <a href="{{ m.next_url | relative_url }}">{{ m.next_name }} &raquo;</a>{% endif %}</div>
+<h2>{{ page.title }}</h2>
+{% if m.photo %}<p><a href="{{ m.photo | relative_url }}"><img class="ph" src="{{ m.photo | relative_url }}" width="500" alt="{{ m.name }} typewriter"></a><small>Click for the full size picture</small></p>{% endif %}
+{% if content contains "machine-spec" %}{{ content }}{% else %}{% include machine-spec.html %}{{ content }}{% endif %}
+{% unless m.photo %}<p><i>No picture yet.</i></p>{% endunless %}

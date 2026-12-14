@@ -1,52 +1,79 @@
 ---
 # Only the main Sass file needs front matter (the dashes are enough)
 ---
-// Overrides a Sass !default variable, so this must come before both
-// imports below. Widens the overall site column site-wide (every page,
-// not just ones with a sidebar) - the theme's stock 1280px cap left
-// toc_sticky pages' actual text column cramped (1280px - 300px sidebar
-// gutter - padding) once the #main .page fix further down correctly
-// stopped zeroing that gutter reservation out for pages that do have one.
-$max-width: 1600px;
+// The whole look of the site: a mid-2000s weblog. No theme underneath.
+body{margin:0;background:#fff;color:#222;font:11px/1.5 Verdana,"DejaVu Sans",Geneva,sans-serif}
+a{color:#003399}
+a:visited{color:#663366}
+a:hover{color:#cc0000}
+a img{border:1px solid #003399}
+#hd{background:#1c0f08;border-bottom:3px solid #b01c1c}
+#hd img{display:block;border:0;max-width:100%;height:auto}
+#hd a{display:block}
+#nav{background:#d9cba0 url(../img/site/bar.gif) repeat-x;border-bottom:1px solid #8c7a45;padding:3px 12px}
+#nav a,#nav b{font-weight:bold;padding:0 9px;border-right:1px solid #8c7a45;color:#3a2410}
+#nav :last-child{border:0}
+#nav b{color:#b01c1c}
+#lay{width:100%;border-collapse:collapse}
+#lay>tbody>tr>td{vertical-align:top}
+#m{padding:10px 22px 20px 20px}
+#s{width:200px;padding:10px 10px 10px 0}
+.date{font-weight:bold;color:#777;border-bottom:1px dotted #999;margin:6px 0 4px}
+h2{font:bold 18px/1.25 Georgia,"Times New Roman",serif;margin:4px 0 6px;color:#b01c1c}
+h2 a,h2 a:visited{color:#b01c1c;text-decoration:none}
+h2 a:hover{text-decoration:underline}
+h4{font-size:12px;margin:14px 0 2px}
+p{margin:6px 0 9px}
+ul{margin:5px 0 9px;padding-left:24px}
+.by{clear:both;color:#666;font-size:10px;margin:10px 0 26px;padding-top:3px;border-top:1px solid #ddd}
+.r{float:right;margin:2px 0 8px 14px;text-align:center;font-size:10px;color:#555;max-width:55%}
+.r img,.ph,.tf{max-width:100%;height:auto}
+.ph{display:block;margin:8px 0;border:1px solid #999}
+.pn{text-align:center;margin-bottom:10px}
+.bar{background:#d9cba0 url(../img/site/bar.gif) repeat-x;border:1px solid #8c7a45;padding:2px 6px;font-weight:bold;color:#3a2410}
+.bx{padding:5px 6px 14px;font-size:10px;line-height:1.6}
+.xml{background:#f60;color:#fff!important;font:bold 9px Verdana,"DejaVu Sans",sans-serif;padding:1px 4px;border:1px solid;border-color:#fc9 #630 #330 #f96;text-decoration:none}
+.g{border-collapse:collapse;margin:8px 0}
+.g td,.g th{border:1px solid #bbb;padding:2px 7px;text-align:left;vertical-align:top}
+.g th{background:#eee3c2}
+.w{width:100%}
+.alt{background:#f6f1e1}
+#ft{border-top:1px solid #8c7a45;text-align:center;font-size:10px;color:#666;padding:8px}
 
-@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}";
-@import "minimal-mistakes";
+#nav a.in{color:#b01c1c}
+h1{font-size:18px}h3{font-size:12px;margin:14px 0 2px}
+.date+h2,h2:first-child{font-size:18px}
+#m h2[id]{font:bold 13px/1.4 Verdana,"DejaVu Sans",Geneva,sans-serif;color:#222;margin:18px 0 2px}
+#m img{max-width:100%;height:auto}
+#m p>img:only-child{display:block;border:1px solid #999}
+#m img[src$="hobbing.gif"]{width:340px}
+table{border-collapse:collapse}
+#m .fig{margin:10px 0;font-size:10px;color:#555}.fig img{max-width:480px!important;width:100%}
+#m td table td,#m td table th{border:1px solid #bbb;padding:2px 7px;text-align:left;vertical-align:top}#m td table th{background:#eee3c2}
+#m table:not([class]):not([id]){display:block;overflow-x:auto;margin:8px 0}
+#m table:not([class]) td,#m table:not([class]) th{border:1px solid #bbb;padding:2px 7px;text-align:left;vertical-align:top}#m th{background:#eee3c2}
+pre{background:#f6f1e1;border:1px solid #bbb;padding:6px 8px;overflow-x:auto;font-size:11px}code{font-size:11px;overflow-wrap:anywhere}pre code{overflow-wrap:normal}
+[class^="notice"]{background:#f6f1e1;border:1px solid #8c7a45;padding:5px 9px;margin:10px 0}
+iframe{max-width:100%;border:1px solid #999}
+.c{text-align:center}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+#markdown-toc{background:#f6f1e1;border:1px solid #bbb;padding:6px 10px 6px 28px;display:inline-block}#markdown-toc ul{margin:0}
 
-// Minimal Mistakes reserves a right-hand gutter on `.page` and `.archive`
-// for the author/nav sidebar (`$right-sidebar-width[-narrow]`)
-// unconditionally, even on pages that render no `.sidebar` (author_profile:
-// false, no page.sidebar) — e.g. single pages/projects and the /blog/
-// listing (archive layout). That leaves them narrower than they need to
-// be. Only reserve the gutter when a `.sidebar` actually precedes the
-// content element in markup.
-//
-// The :not(:has(...)) guard below is load-bearing, not decorative: without
-// it this rule zeroes the gutter on EVERY .page, including ones that do
-// render a sidebar (toc_sticky: true pages like /projects/type-elements/
-// and /projects/robocam/) - which was silently undoing the theme's own
-// space reservation for the sticky TOC, letting it float with nothing
-// stopping it from overlapping body text once scrolled past its original
-// position in the flow.
-#main .page:not(:has(.sidebar__right)),
-#main .archive:not(:has(.sidebar__right)) {
-  float: none;
-  width: 100%;
-  padding-inline-end: 0;
-}
-
-#main .sidebar + .page,
-#main .sidebar + .archive {
-  @include breakpoint($large) {
-    float: inline-end;
-    width: calc(100% - #{$right-sidebar-width-narrow});
-    padding-inline-end: $right-sidebar-width-narrow;
-  }
-
-  @include breakpoint($x-large) {
-    width: calc(100% - #{$right-sidebar-width});
-    padding-inline-end: $right-sidebar-width;
-  }
-}
+@media (max-width:640px){body{font-size:15px}
+  #hd{overflow:hidden}
+  #hd img{width:100%;height:auto}
+  #lay,#lay>tbody,#lay>tbody>tr,#lay>tbody>tr>td{display:block;width:auto!important}
+  #m{padding:8px 12px}
+  #s{padding:0 12px 10px}
+  .bx,.by,.date,.r,#ft{font-size:14px;line-height:1.9}
+  .bar{font-size:14px}
+  h2{font-size:21px}
+  h4{font-size:16px}
+  #nav{padding:4px;background:#e6dbb8}
+  #nav a,#nav b{display:inline-block;padding:8px 9px;line-height:1.2}
+  .x{display:none}
+  .w td{padding:8px 6px}
+  #m ul li{margin-bottom:8px}}
 
 // /collections/ — the inventory tables (see _includes/collection-table.html).
 //
@@ -61,12 +88,10 @@ $max-width: 1600px;
 // to `table` and let .collection-table-wrap own the scrolling instead.
 .collection-table-wrap {
   overflow-x: auto;
-  margin-inline: auto;
-  max-width: 1100px;
+  margin: 8px 0;
 }
 .collection-table {
   display: table;
-  table-layout: fixed;
   width: 100%;
   margin-inline: auto;
 }
@@ -90,20 +115,6 @@ $max-width: 1600px;
   white-space: normal;
   overflow-wrap: break-word;
 }
-// Widths for the typewriter inventory, its widest table. Columns absent from
-// a given table simply don't match, so the watch and machine tables fall back
-// to auto layout without needing their own block.
-.collection-table [data-col="image"]         { width: 6%; }
-.collection-table [data-col="year"]          { width: 7%; }
-.collection-table [data-col="manufacturer"]  { width: 12%; }
-.collection-table [data-col="model"]         { width: 14%; }
-.collection-table [data-col="body_size"]     { width: 9%; }
-.collection-table [data-col="drive"]         { width: 7%; }
-.collection-table [data-col="color"]         { width: 9%; }
-.collection-table [data-col="serial_number"] { width: 11%; }
-.collection-table [data-col="typeface"]      { width: 15%; }
-.collection-table [data-col="pitch"]         { width: 6%; }
-
 // Sortable headers. The <th> keeps the theme's background; the button is a
 // transparent full-width target so the whole header cell is clickable, not
 // just the word. Cursor and arrow only appear once JS has attached, so a
@@ -316,7 +327,7 @@ $max-width: 1600px;
   width: clamp(160px, 34vw, 320px);
   height: clamp(160px, 34vw, 320px);
   margin: 0 auto 1rem;
-  border-radius: 10px;
+  border-radius: 0;
   border: 1px solid rgba(128, 128, 128, 0.4);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
@@ -340,7 +351,7 @@ $wavelength-bar-height: clamp(40px, 7vw, 60px);
   height: 100%;
 }
 #wavelength-gradient-bar {
-  border-radius: 6px;
+  border-radius: 0;
   border: 1px solid rgba(128, 128, 128, 0.4);
 }
 #wavelength-ticks {
@@ -401,7 +412,7 @@ $wavelength-bar-height: clamp(40px, 7vw, 60px);
   margin-top: -5px;
   background: #fff;
   border: 2px solid #000;
-  border-radius: 3px;
+  border-radius: 0;
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
   cursor: pointer;
 }
@@ -410,23 +421,9 @@ $wavelength-bar-height: clamp(40px, 7vw, 60px);
   height: calc(#{$wavelength-bar-height} + 10px);
   background: #fff;
   border: 2px solid #000;
-  border-radius: 3px;
+  border-radius: 0;
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
   cursor: pointer;
-}
-
-// /tools/ — center the intro line and the tool list as a block on the
-// page rather than left-hung against the sidebar; list items stay
-// left-aligned within that centered block so bullets don't scatter
-// across varying line lengths the way text-align: center would.
-#tools-content {
-  max-width: 40rem;
-  margin: 0 auto;
-  text-align: center;
-}
-#tools-content ul {
-  display: inline-block;
-  text-align: left;
 }
 
 // /projects/type-elements/ — pan/rotate/zoom STL viewers (see stl-viewer.js)
@@ -439,7 +436,7 @@ $wavelength-bar-height: clamp(40px, 7vw, 60px);
   width: 100%;
   height: clamp(260px, 45vw, 460px);
   margin: 1.5rem 0 0.25rem;
-  border-radius: 8px;
+  border-radius: 0;
   border: 1px solid rgba(128, 128, 128, 0.4);
   background: #ffffff;
   overflow: hidden;
@@ -476,4 +473,16 @@ $wavelength-bar-height: clamp(40px, 7vw, 60px);
 .video--portrait {
   max-width: 420px;
   margin-inline: auto;
+}
+
+.collection-table th,.collection-table td{border:1px solid #bbb;padding:2px 7px;text-align:left}
+.collection-table th{background:#eee3c2}
+.collection-table tbody tr:nth-child(even){background:#f6f1e1}
+@media (max-width:640px){
+  .collection-table td{padding:8px 6px}
+  .collection-table [data-col="serial_number"],.collection-table [data-col="typeface"]{display:none}
+  .machine-spec td,.machine-spec th{padding:5px 8px}
+  h3,#m h2[id]{font-size:16px}
+  pre,code{font-size:13px}
+  #m .fig{font-size:14px}
 }

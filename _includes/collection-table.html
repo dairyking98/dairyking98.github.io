@@ -21,6 +21,9 @@
   link_doc_key   Front-matter key on the document to match, e.g. "serial"
   link_column    Which column becomes the link, e.g. "model"
 
+  link_url_column  Which column links to the item's own `url`, when the item has
+                   one (typewriters get theirs from _plugins/machine_pages.rb).
+
   Every cell carries data-col="<key>", which is how main.scss targets columns
   for width and wrapping. The previous markup was targeted with
   :nth-last-child(), which silently broke the moment a column was added or the
@@ -92,9 +95,16 @@
       {%- for def in col_defs -%}
         {%- assign key = def | split: ":" | first | strip -%}
         {%- assign value = item[key] -%}
+        {%- assign use_url = false -%}
+        {%- if include.link_url_column and item.url -%}
+          {%- if key == include.link_url_column -%}{%- assign use_url = true -%}{%- endif -%}
+          {%- comment %} no model name: link the maker instead {% endcomment -%}
+          {%- assign lv = item[include.link_url_column] | default: "" -%}
+          {%- if lv == "" and forloop.first -%}{%- assign use_url = true -%}{%- endif -%}
+        {%- endif -%}
         {%- assign is_link_col = false -%}
         {%- if doc and key == include.link_column -%}{%- assign is_link_col = true -%}{%- endif -%}
-        <td data-col="{{ key }}">{% if value and value != "" %}{% if is_link_col %}<a href="{{ doc.url | relative_url }}">{{ value }}</a>{% else %}{{ value }}{% endif %}{% else %}{{ placeholder }}{% endif %}</td>
+        <td data-col="{{ key }}">{% if value and value != "" %}{% if use_url %}<a href="{{ item.url | relative_url }}">{{ value }}</a>{% elsif is_link_col %}<a href="{{ doc.url | relative_url }}">{{ value }}</a>{% else %}{{ value }}{% endif %}{% else %}{{ placeholder }}{% endif %}</td>
       {%- endfor -%}
     </tr>
     {%- endfor -%}

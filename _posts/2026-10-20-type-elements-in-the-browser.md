@@ -1,14 +1,12 @@
 ---
-layout: single
-title: Type Elements, Now in Your Browser
+title: "Type Elements, now in your browser"
 subtitle: Any font, cut into a printable typeball, typewheel or shuttle, with nothing to install
 date: 2026-10-20 00:00:00 -0700
 permalink: /blog/2026/type-elements-in-the-browser/
 description: The Type Elements pipeline now runs entirely in a web browser. Pick a machine and a font, tune the element, preview it in 3D and download a printable STL, with Python and manifold3d compiled to WebAssembly and the slow Minkowski sums spread across every core.
 tags: typewriters type-elements 3d-printing resin python webassembly pyodide manifold3d open-source
 categories: Projects
-header:
-  teaser: https://type-elements.leonardchau.com/assets/og/type-elements-card.png
+topic: "Typewriter Parts"
 ---
 
 [Type Elements](/projects/type-elements/) makes replacement type elements for antique typewriters: Blickensderfer typewheels, IBM Selectric and Composer typeballs, Hammond shuttles and more, generated from any font and printed in resin. As of this week, the whole thing runs in a web browser:
@@ -16,6 +14,8 @@ header:
 <div class="notice--success">
   <strong><a href="https://type-elements.leonardchau.com/app/">type-elements.leonardchau.com/app</a></strong>: pick a machine and a font, arrange the layout, preview the element in 3D and download the STL.
 </div>
+
+<!--more-->
 
 ![Type Elements: any font, cut into a working typeball, wheel or shuttle](https://type-elements.leonardchau.com/assets/og/type-elements-card.png)
 

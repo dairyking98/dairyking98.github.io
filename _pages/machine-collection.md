@@ -4,10 +4,10 @@ title: "Other Machines"
 permalink: /collections/machines/
 description: Adding machines, calculators, sewing machines, electric fans, and cameras — the mechanical odds and ends outside the typewriter and pocket watch collections.
 author_profile: false
-toc: true
-toc_label: "Categories"
-toc_sticky: true
 ---
+
+* toc
+{:toc}
 
 The mechanical things that don't fit under [typewriters](/collections/typewriters/) or [pocket watches](/collections/pocket-watches/) but belong to the same habit: pre-electronic precision mechanisms, bought cheap and broken, and brought back into service.
 

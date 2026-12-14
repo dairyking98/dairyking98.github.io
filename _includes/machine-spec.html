@@ -15,7 +15,9 @@
   silently — a typo'd serial should be obvious, not invisible.
 {% endcomment %}
 {%- assign m = nil -%}
-{%- if page.serial -%}
+{%- if page.machine -%}
+  {%- assign m = page.machine -%}
+{%- elsif page.serial -%}
   {%- assign m = site.data.typewriters | where: "serial_number", page.serial | first -%}
 {%- elsif page.match_model -%}
   {%- assign candidates = site.data.typewriters | where: "model", page.match_model -%}
@@ -26,7 +28,7 @@
   {%- endif -%}
 {%- endif -%}
 {%- if m -%}
-<table class="machine-spec">
+<table class="machine-spec g">
   <tbody>
     {%- assign rows = "manufacturer:Manufacturer,model:Model,year:Year,serial_number:Serial No.,body_size:Size,drive:Drive,color:Color,typeface:Typeface,pitch:Pitch,layout:Layout,status:Status,acquired:Acquired" | split: "," -%}
     {%- for def in rows -%}

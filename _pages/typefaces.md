@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "Typefaces for Type Elements"
+title: "Typewriter fonts"
 permalink: /projects/type-elements/typefaces/
 description: "Typefaces I've checked for 3D-printed typewriter type elements: a specimen of each at its element size, which characters it has, and what it covers in English, German, Scandinavian, French and Spanish."
 classes: wide

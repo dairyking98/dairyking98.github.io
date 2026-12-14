@@ -1,74 +1,27 @@
 # -----------------------------------------------------------------------------
-# Site Settings
+# Site Settings. The design is our own: _layouts, _includes, assets/css/main.scss.
 # -----------------------------------------------------------------------------
-title: Leonard Chau
-description: "Mechanical Engineer, Maker & Researcher — SF Bay Area"
+title: "Leonard's Workshop"
+description: "Old typewriters, new parts for them, and whatever else is on the bench."
 url: "https://leonardchau.com"
 baseurl: ""
 repository: dairyking98/dairyking98.github.io
 
 # -----------------------------------------------------------------------------
-# Theme
-# -----------------------------------------------------------------------------
-remote_theme: "mmistakes/minimal-mistakes@4.26.2"  # used by GitHub Pages
-theme: minimal-mistakes-jekyll                       # used for local serving
-minimal_mistakes_skin: "default"
-
-# -----------------------------------------------------------------------------
 # Build Settings
 # -----------------------------------------------------------------------------
 permalink: /:categories/:title/
-paginate: 6
-paginate_path: /blog/page:num/
 timezone: America/Los_Angeles
 
 # -----------------------------------------------------------------------------
 # Plugins
 # -----------------------------------------------------------------------------
 plugins:
-  - jekyll-paginate
   - jekyll-sitemap
-  - jekyll-gist
   - jekyll-feed
-  - jekyll-include-cache
 
-# -----------------------------------------------------------------------------
-# Author
-# -----------------------------------------------------------------------------
 author:
-  name: "Leonard Chau"
-  avatar: "/assets/img/leonard.jpg"
-  bio: "B.S. Mechanical Engineering (SFSU '26). Maker and researcher building things at the intersection of hardware, optics, and software."
-  location: "San Francisco Bay Area, CA"
-  email: "contact@leonardchau.com"
-  links:
-    - label: "GitHub"
-      icon: "fab fa-fw fa-github"
-      url: "https://github.com/dairyking98"
-    - label: "LinkedIn"
-      icon: "fab fa-fw fa-linkedin"
-      url: "https://linkedin.com/in/leonardchau"
-    - label: "Instagram"
-      icon: "fab fa-fw fa-instagram"
-      url: "https://instagram.com/typemealetter"
-    - label: "YouTube"
-      icon: "fab fa-fw fa-youtube"
-      url: "https://youtube.com/@dairyking98"
-    - label: "Email"
-      icon: "fas fa-fw fa-envelope"
-      url: "mailto:contact@leonardchau.com"
-
-# -----------------------------------------------------------------------------
-# Footer
-# -----------------------------------------------------------------------------
-footer:
-  links:
-    - label: "GitHub"
-      icon: "fab fa-fw fa-github"
-      url: "https://github.com/dairyking98"
-    - label: "LinkedIn"
-      icon: "fab fa-fw fa-linkedin"
-      url: "https://linkedin.com/in/leonardchau"
+  name: "Leonard"
 
 # -----------------------------------------------------------------------------
 # Reading Files
@@ -89,6 +42,10 @@ exclude:
   - Gemfile.lock
   - node_modules
   - README.md
+  - PHOTOS_NEEDED.md
+  - media
+  - serve.sh
+  - build.sh
 
 keep_files:
   - .git
@@ -102,7 +59,7 @@ markdown_ext: "markdown,mkdown,mkdn,mkd,md"
 markdown: kramdown
 highlighter: rouge
 lsi: false
-excerpt_separator: "\n\n"
+excerpt_separator: "<!--more-->"
 incremental: false
 
 kramdown:
@@ -143,39 +100,25 @@ defaults:
       path: ""
       type: posts
     values:
-      layout: single
-      author_profile: true
-      read_time: true
-      show_date: true
-      comments: false
-      share: false
-      related: true
+      layout: post
   # _pages
   - scope:
       path: "_pages"
       type: pages
     values:
       layout: single
-      author_profile: false
   # _projects
   - scope:
       path: ""
       type: projects
     values:
       layout: single
-      author_profile: false
-      share: false
   # _typewriters
   - scope:
       path: ""
       type: typewriters
     values:
       layout: single
-      author_profile: false
-      share: false
-      toc: true
-      toc_label: "On this machine"
-      toc_sticky: true
 
 # -----------------------------------------------------------------------------
 # Sass/SCSS
@@ -183,11 +126,3 @@ defaults:
 sass:
   sass_dir: _sass
   style: compressed
-
-# -----------------------------------------------------------------------------
-# HTML Compression
-# -----------------------------------------------------------------------------
-compress_html:
-  clippings: all
-  ignore:
-    envs: development

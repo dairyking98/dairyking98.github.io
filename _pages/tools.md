@@ -1,17 +1,18 @@
 ---
 layout: single
-title: "Tools"
+title: "Charts and programs"
 permalink: /tools/
-author_profile: true
+description: Shop charts for threads, clearance holes, drill sizes and conversions, and the programs I wrote for typewriter fonts.
 ---
 
-<div id="tools-content" markdown="1">
+#### Shop charts
 
-Reference charts and calculators I built for shop and CAD work.
+- [Thread sizes](/thread-size-chart/), inch and metric, with tap and clearance drills
+- [Clearance holes](/clearance-hole-chart/), with a position tolerance calculator
+- [Fractions, decimals, mm, drill and gauge sizes](/machinist-conversion-chart/)
+- [Wavelength and color](/wavelength-color-chart/)
 
-- **[Machinist Conversion Chart](/machinist-conversion-chart/)** — interactive table converting between fractions, decimal inches, millimeters, letter/number drill sizes, and sheet/wire gauge.
-- **[Thread Size Chart](/thread-size-chart/)** — interactive table of American (Unified) and Metric thread sizes with tap and clearance drill sizes.
-- **[Clearance Hole Chart](/clearance-hole-chart/)** — inch and metric screw clearance holes in close, normal, and loose fits (ASME B18.2.8 / ISO 273), with a GD&T calculator for the positional tolerance a hole allows under fixed and floating fastener conditions.
-- **[Wavelength / Color Chart](/wavelength-color-chart/)** — visible-light wavelength to color slider, built from real CIE 1931 color-matching data rather than an approximated rainbow gradient.
+#### Programs
 
-</div>
+- [Type Elements](https://type-elements.leonardchau.com/app/): pick a machine and a font, print the part
+- [Digitype](https://leonardchau.com/Digitype/app/): make a font from a type sample

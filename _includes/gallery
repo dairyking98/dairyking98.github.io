@@ -1,0 +1,2 @@
+{%- assign g = page[include.id] | default: page.gallery -%}
+{% for p in g %}<a href="{{ p.url | relative_url }}"><img src="{{ p.image_path | relative_url }}" width="200" alt="{{ p.alt | escape }}"></a> {% endfor %}

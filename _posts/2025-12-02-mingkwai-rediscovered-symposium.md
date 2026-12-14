@@ -1,21 +1,23 @@
 ---
-layout: single
-title: MingKwai, Rediscovered - A Symposium on the Revolutionary Chinese Typewriter
+title: "MingKwai, Rediscovered"
 date: 2025-12-02 15:00:00
 description: Reflections on attending the MingKwai symposium at Stanford, exploring the history and impact of Lin Yutang's revolutionary Chinese typewriter prototype.
 tags: typewriter mingkwai lin-yutang chinese-typing stanford history technology
 categories: typewriters history events
-header:
-  teaser: /assets/img/mingkwai-symposium.jpg
+topic: "Typewriters"
+lead:
+  image: "/assets/img/mingkwai-symposium-small.jpg"
+  full: "/assets/img/mingkwai-symposium.jpg"
+  caption: "At Stanford"
 ---
-
-{% include figure image_path="assets/img/mingkwai-symposium.jpg" alt="MingKwai Chinese Typewriter Symposium at Stanford University" caption="" %}
 
 On December 2, 2025, I had the privilege of attending "MingKwai, Rediscovered" at Stanford University—a symposium exploring the origins, history, and lasting impact of one of the most revolutionary (and perhaps underappreciated) inventions in the history of Chinese information technology: the MingKwai Chinese Typewriter.
 
 ## A Remarkable Discovery
 
 The story begins with a discovery in a New York basement. The MingKwai Chinese Typewriter prototype, invented by Chinese-born author, translator, and cultural commentator Lin Yutang in the 1940s, was rediscovered in 2025 and entrusted to the Stanford University Libraries. This extraordinary machine, which represents a milestone in Chinese information technology, will now be used in research, exhibits, and academic programs at Stanford.
+
+<!--more-->
 
 The symposium was organized to celebrate the typewriter's rediscovery and new home at Stanford, bringing together scholars and experts from across multiple disciplines to reintroduce the legendary MingKwai to the world. Dr. Thomas S. Mullaney, Professor of Chinese History at Stanford University, led a team of researchers and students in exploring the MingKwai's historical, technological, and cultural significance.
 

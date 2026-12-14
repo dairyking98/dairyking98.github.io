@@ -1,0 +1,2 @@
+{%- assign tslug = include.post.topic | slugify -%}
+<div class="by">Posted by Leonard{% if include.post.topic %} in <a href="{{ '/topics/' | append: tslug | append: '/' | relative_url }}">{{ include.post.topic }}</a>{% endif %} | <a href="{{ include.post.url | relative_url }}">Permalink</a> | <a href="mailto:contact@leonardchau.com?subject={{ include.post.title | url_encode | replace: '+', '%20' }}">Email me about this</a></div>

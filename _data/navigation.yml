@@ -1,17 +1,8 @@
 main:
-  - title: "Projects"
-    url: /projects/
-  - title: "Typefaces"
-    url: /projects/type-elements/typefaces/
-  - title: "Blog"
-    url: /blog/
-  - title: "CV"
-    url: /cv/
-  - title: "Tools"
-    url: /tools/
-  - title: "Collections"
-    url: /collections/
-  - title: "Photography"
-    url: /photography/
-  - title: "Contact"
-    url: /contact/
+  - {title: "Home", url: /}
+  - {title: "Typewriters", url: /collections/typewriters/}
+  - {title: "Fonts", url: /projects/type-elements/typefaces/}
+  - {title: "Projects", url: /projects/}
+  - {title: "Charts", url: /tools/}
+  - {title: "Resume", url: /resume/}
+  - {title: "About", url: /about/}
