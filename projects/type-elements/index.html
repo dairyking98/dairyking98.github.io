@@ -1,224 +1,39 @@
-
-
-<!doctype html>
-<!--
-  Minimal Mistakes Jekyll Theme 4.28.0 by Michael Rose
-  Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
-  Copyright 2024-2026 iBug - ibugone.com | @iBug
-  Free for personal and commercial use under the MIT license
-  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
--->
-
-<html lang="en" class="no-js">
-  <head>
-    
+<!DOCTYPE html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
-
-
-<!-- begin _includes/seo.html --><title>3D-Printed Type Elements - Leonard Chau</title>
-<meta name="description" content="Parametric type elements, 3D-printed in resin to restore and extend antique typewriters — Blickensderfer, IBM Selectric, Bennett, Helios Klimax, Hammond, Mignon, Postal, and a set of standalone type slug replicas. Originally OpenSCAD, now a Python pipeline covering 10 machines plus the type slugs, with a web app that builds elements right in the browser.">
-
-
-  <meta name="author" content="Leonard Chau">
-  
-  <meta property="article:author" content="Leonard Chau">
-  
-
-
-<meta property="og:type" content="article">
-<meta property="og:locale" content="en_US">
-<meta property="og:site_name" content="Leonard Chau">
-<meta property="og:title" content="3D-Printed Type Elements">
-<meta property="og:url" content="https://leonardchau.com/projects/type-elements/">
-
-
-  <meta property="og:description" content="Parametric type elements, 3D-printed in resin to restore and extend antique typewriters — Blickensderfer, IBM Selectric, Bennett, Helios Klimax, Hammond, Mignon, Postal, and a set of standalone type slug replicas. Originally OpenSCAD, now a Python pipeline covering 10 machines plus the type slugs, with a web app that builds elements right in the browser.">
-
-
-
-  <meta property="og:image" content="https://type-elements.leonardchau.com/assets/thumbnails/hammond-split-shuttle.png">
-  
-
-
-
-
-
-
-
-  <meta property="article:published_time" content="2026-12-05T15:32:06-08:00">
-
-
-
-
-
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D-Printed Type Elements - Leonard's Workshop</title>
+<meta name="description" content="Parametric type elements, 3D-printed in resin to restore and extend antique typewriters — Blickensderfer, IBM Selectric, Bennett, Helios Klimax, Hammond, Mignon, Postal, and a set of standalone typ...">
 <link rel="canonical" href="https://leonardchau.com/projects/type-elements/">
+<meta property="og:title" content="3D-Printed Type Elements">
+<meta property="og:description" content="Parametric type elements, 3D-printed in resin to restore and extend antique typewriters — Blickensderfer, IBM Selectric, Bennett, Helios Klimax, Hammond, Mignon, Postal, and a set of standalone typ...">
+<meta property="og:url" content="https://leonardchau.com/projects/type-elements/">
+<meta property="og:image" content="https://leonardchau.com/assets/img/site/header.jpg">
+<link rel="alternate" type="application/atom+xml" title="Leonard's Workshop" href="/feed.xml">
+<link rel="stylesheet" href="/assets/css/main.css?v=1797237934">
+</head>
+<body>
+<div id="hd"><a href="/"><picture><source media="(max-width:640px)" srcset="/assets/img/site/header-phone.jpg"><img src="/assets/img/site/header.jpg" width="1100" height="118" alt="Leonard's Workshop: typewriters, parts for them, and whatever is on the bench"></picture></a></div>
+<div id="nav"><a href="/">Home</a><a href="/collections/typewriters/">Typewriters</a><a href="/projects/type-elements/typefaces/">Fonts</a><a href="/projects/" class="in">Projects</a><a href="/tools/">Charts</a><a href="/resume/">Resume</a><a href="/about/">About</a></div>
+<table id="lay"><tr><td id="m">
+<h2>3D-Printed Type Elements</h2>
+<ul id="markdown-toc">
+  <li><a href="#blickensderfer" id="markdown-toc-blickensderfer">Blickensderfer Typewheels</a></li>
+  <li><a href="#ibm-selectric" id="markdown-toc-ibm-selectric">IBM Selectric Type Elements</a></li>
+  <li><a href="#bennett" id="markdown-toc-bennett">Bennett Type Elements</a></li>
+  <li><a href="#helios-klimax" id="markdown-toc-helios-klimax">Helios Klimax Type Elements</a></li>
+  <li><a href="#hammond" id="markdown-toc-hammond">Hammond Shuttles &amp; Index</a></li>
+  <li><a href="#mignon" id="markdown-toc-mignon">Mignon Index Elements</a></li>
+  <li><a href="#postal" id="markdown-toc-postal">Postal Type Elements</a></li>
+  <li><a href="#type-slugs" id="markdown-toc-type-slugs">Type Slugs</a></li>
+  <li><a href="#engineering-details" id="markdown-toc-engineering-details">Engineering Details</a></li>
+  <li><a href="#process" id="markdown-toc-process">Process</a></li>
+  <li><a href="#licensing" id="markdown-toc-licensing">Licensing</a></li>
+  <li><a href="#python" id="markdown-toc-python">From OpenSCAD to Python</a></li>
+</ul>
 
-
-
-
-
-
-
-
-
-
-
-
-<!-- end _includes/seo.html -->
-
-
-
-  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="Leonard Chau Feed">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<script>
-  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
-  
-</script>
-
-<!-- For all browsers -->
-<link rel="stylesheet" href="/assets/css/main.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
-
-
-
-    <!-- start custom head snippets -->
-
-<!-- insert favicons. use https://realfavicongenerator.net/ -->
-
-<!-- end custom head snippets -->
-
-  </head>
-
-  <body class="layout--single" dir="ltr">
-    
-<nav class="skip-links" aria-label="Skip links">
-  <ul>
-    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
-    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
-    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
-  </ul>
-</nav>
-
-    
-
-
-<div class="masthead">
-  <div class="masthead__inner-wrap">
-    <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
-        
-        <a class="site-title" href="/">
-          Leonard Chau
-          
-        </a>
-        <ul class="visible-links"><li class="masthead__menu-item">
-              <a
-                href="/projects/"
-                
-                
-              >Projects</a>
-            </li><li class="masthead__menu-item">
-              <a
-                href="/projects/type-elements/typefaces/"
-                
-                
-              >Typefaces</a>
-            </li><li class="masthead__menu-item">
-              <a
-                href="/blog/"
-                
-                
-              >Blog</a>
-            </li><li class="masthead__menu-item">
-              <a
-                href="/cv/"
-                
-                
-              >CV</a>
-            </li><li class="masthead__menu-item">
-              <a
-                href="/tools/"
-                
-                
-              >Tools</a>
-            </li><li class="masthead__menu-item">
-              <a
-                href="/collections/"
-                
-                
-              >Collections</a>
-            </li><li class="masthead__menu-item">
-              <a
-                href="/photography/"
-                
-                
-              >Photography</a>
-            </li><li class="masthead__menu-item">
-              <a
-                href="/contact/"
-                
-                
-              >Contact</a>
-            </li></ul>
-        
-        <button class="greedy-nav__toggle hidden" type="button">
-          <span class="visually-hidden">Toggle menu</span>
-          <div class="navicon"></div>
-        </button>
-        <ul class="hidden-links hidden"></ul>
-      </nav>
-    </div>
-  </div>
-</div>
-
-
-    <div class="initial-content">
-      
-
-
-
-
-
-
-
-<div id="main" role="main">
-  
-
-
-
-  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
-    <meta itemprop="headline" content="3D-Printed Type Elements">
-    <meta itemprop="description" content="Since 2022 I’ve been designing replacement type elements for antique typewriters — the small, precise components (typewheels, spherical “golf balls,” vulcanized rubber elements) that are frequently missing, damaged, or were never available in a given typeface to begin with. Each was originally conceived in OpenSCAD, is now generated by a parametric Python pipeline (more on that switch at the bottom of this page), and is 3D printed in high-precision resin, with per-machine dimensions and calibration values tracked in the Type-Elements repository. Machines below, roughly in the order I tackled them.">
-    <meta itemprop="datePublished" content="2026-12-05T15:32:06-08:00">
-    
-
-    <div class="page__inner-wrap">
-      
-        <header>
-          <h1 id="page-title" class="page__title p-name" itemprop="headline">
-            <a href="https://leonardchau.com/projects/type-elements/" itemprop="url">3D-Printed Type Elements
-</a>
-          </h1>
-          
-
-
-
-        </header>
-      
-
-      <section class="page__content e-content" itemprop="text">
-        
-          <aside class="sidebar__right sticky">
-            <nav class="toc" aria-label="Table of contents">
-              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Machines</h4></header>
-              <ul class="toc__menu"><li><a href="#blickensderfer">Blickensderfer Typewheels</a></li><li><a href="#ibm-selectric">IBM Selectric Type Elements</a></li><li><a href="#bennett">Bennett Type Elements</a></li><li><a href="#helios-klimax">Helios Klimax Type Elements</a></li><li><a href="#hammond">Hammond Shuttles &amp; Index</a></li><li><a href="#mignon">Mignon Index Elements</a></li><li><a href="#postal">Postal Type Elements</a></li><li><a href="#type-slugs">Type Slugs</a></li><li><a href="#engineering-details">Engineering Details</a></li><li><a href="#process">Process</a></li><li><a href="#licensing">Licensing</a></li><li><a href="#python">From OpenSCAD to Python</a></li></ul>
-            </nav>
-          </aside>
-        
-        <p>Since 2022 I’ve been designing replacement type elements for antique typewriters — the small, precise components (typewheels, spherical “golf balls,” vulcanized rubber elements) that are frequently missing, damaged, or were never available in a given typeface to begin with. Each was originally conceived in OpenSCAD, is now generated by a parametric Python pipeline (more on that switch at the bottom of this page), and is 3D printed in high-precision resin, with per-machine dimensions and calibration values tracked in the <a href="https://github.com/dairyking98/Type-Elements">Type-Elements repository</a>. Machines below, roughly in the order I tackled them.</p>
+<p>Since 2022 I’ve been designing replacement type elements for antique typewriters — the small, precise components (typewheels, spherical “golf balls,” vulcanized rubber elements) that are frequently missing, damaged, or were never available in a given typeface to begin with. Each was originally conceived in OpenSCAD, is now generated by a parametric Python pipeline (more on that switch at the bottom of this page), and is 3D printed in high-precision resin, with per-machine dimensions and calibration values tracked in the <a href="https://github.com/dairyking98/Type-Elements">Type-Elements repository</a>. Machines below, roughly in the order I tackled them.</p>
 
 <div class="notice--success">
   <strong>Try it in your browser:</strong> <a href="https://type-elements.leonardchau.com/app/">the Type Elements app</a> builds any of these elements from a font you choose, previews it in 3D and downloads the STL. Nothing to install, and everything runs on your own computer.
@@ -245,15 +60,7 @@
 </div>
 <p class="model-viewer-hint"><em>v4-generated Blickensderfer typewheel — the actual mesh, not a still render. Drag to rotate, scroll/pinch to zoom, right-click or two-finger drag to pan.</em></p>
 
-<!-- PHOTO NEEDED (nice-to-have upgrade): a real printed Blickensderfer typewheel, ideally installed in a machine.
-Save as assets/img/2026/type-elements/blickensderfer-printed.jpg, then uncomment:
-<figure class=""><img src="/assets/img/2026/type-elements/blickensderfer-printed.jpg"
-       alt="Printed Blickensderfer typewheel"><figcaption>
-      Resin-printed Blickensderfer typewheel, installed.
 
-    </figcaption></figure>
-
--->
 
 <p>Related typewriters in my <a href="/collections/typewriters/">collection</a>:</p>
 
@@ -282,15 +89,7 @@ Save as assets/img/2026/type-elements/blickensderfer-printed.jpg, then uncomment
 </div>
 <p class="model-viewer-hint"><em>v4-generated standard Selectric typeball — the same generator, generalized from the Composer to any keyboard layout, font, and key arrangement. Drag to rotate, scroll/pinch to zoom, right-click or two-finger drag to pan.</em></p>
 
-<!-- PHOTO NEEDED (nice-to-have upgrade): a real printed IBM Selectric typeball, ideally installed and typed with.
-Save as assets/img/2026/type-elements/ibm-selectric-printed.jpg, then uncomment:
-<figure class=""><img src="/assets/img/2026/type-elements/ibm-selectric-printed.jpg"
-       alt="Printed IBM Selectric typeball"><figcaption>
-      Resin-printed Selectric typeball, installed and tested.
 
-    </figcaption></figure>
-
--->
 
 <p>Related typewriters in my <a href="/collections/typewriters/">collection</a>:</p>
 
@@ -312,15 +111,7 @@ Save as assets/img/2026/type-elements/ibm-selectric-printed.jpg, then uncomment:
 </div>
 <p class="model-viewer-hint"><em>v4-generated Bennett type element — the actual mesh, not a still render. Drag to rotate, scroll/pinch to zoom, right-click or two-finger drag to pan.</em></p>
 
-<!-- PHOTO NEEDED (nice-to-have upgrade): a printed Bennett rubber-replacement type element, ideally next to a cracked/damaged original for contrast.
-Save as assets/img/2026/type-elements/bennett-printed.jpg, then uncomment:
-<figure class=""><img src="/assets/img/2026/type-elements/bennett-printed.jpg"
-       alt="Printed Bennett type element"><figcaption>
-      Resin-printed Bennett type element, next to an original vulcanized-rubber element for comparison.
 
-    </figcaption></figure>
-
--->
 
 <p>Related typewriters in my <a href="/collections/typewriters/">collection</a>:</p>
 
@@ -345,10 +136,7 @@ Save as assets/img/2026/type-elements/bennett-printed.jpg, then uncomment:
 </div>
 <p class="model-viewer-hint"><em>v4-generated Helios Klimax type element, with the original logo engraved on the top face — a v4-only addition ported from the machine's v1 SVG artwork. Drag to rotate, scroll/pinch to zoom, right-click or two-finger drag to pan.</em></p>
 
-<figure class=""><img src="/assets/img/2026/type-elements/helios-klimax.png" alt="Helios Klimax logo" /><figcaption>
-      The logo from the original element, as source artwork.
-
-    </figcaption></figure>
+<div class="fig"><a href="/assets/img/2026/type-elements/helios-klimax.png"><img src="/assets/img/2026/type-elements/helios-klimax.png" alt="Helios Klimax logo" /></a><br />The logo from the original element, as source artwork.</div>
 
 <h2 id="hammond">Hammond Shuttles &amp; Index</h2>
 
@@ -372,10 +160,7 @@ Save as assets/img/2026/type-elements/bennett-printed.jpg, then uncomment:
 
 <p>Hammond also gets a generated legend (<code class="language-plaintext highlighter-rouge">generate_legend.py</code>), optionally installable on the machine for whenever a shuttle’s own key legends don’t match the characters actually mounted — a mathematical shuttle on a machine with QWERTY-labeled keys, for instance.</p>
 
-<figure class=""><img src="https://type-elements.leonardchau.com/assets/legends/hammond-legend.svg" alt="Generated Hammond legend card" /><figcaption>
-      A generated Hammond legend card, optionally installed on the machine when the shuttle’s characters don’t match its key labels.
-
-    </figcaption></figure>
+<div class="fig"><a href="https://type-elements.leonardchau.com/assets/legends/hammond-legend.svg"><img src="https://type-elements.leonardchau.com/assets/legends/hammond-legend.svg" alt="Generated Hammond legend card" /></a><br />A generated Hammond legend card, optionally installed on the machine when the shuttle's characters don't match its key labels.</div>
 
 <p>Related typewriters in my <a href="/collections/typewriters/">collection</a>:</p>
 
@@ -400,15 +185,7 @@ Save as assets/img/2026/type-elements/bennett-printed.jpg, then uncomment:
 </div>
 <p class="model-viewer-hint"><em>v4-generated Mignon index cylinder — the actual mesh, not a still render. Drag to rotate, scroll/pinch to zoom, right-click or two-finger drag to pan.</em></p>
 
-<!-- PHOTO NEEDED (nice-to-have upgrade): a printed Mignon index cylinder, ideally installed in the machine.
-Save as assets/img/2026/type-elements/mignon-printed.jpg, then uncomment:
-<figure class=""><img src="/assets/img/2026/type-elements/mignon-printed.jpg"
-       alt="Printed Mignon index element"><figcaption>
-      Resin-printed Mignon index cylinder, installed.
 
-    </figcaption></figure>
-
--->
 
 <p>Since the index cylinder alone carries no visible character map once it’s mounted, actually using it also means matching it to a printed legend — a reference card showing which character sits at which drum position, generated by the same toolchain (<code class="language-plaintext highlighter-rouge">generate_legend.py</code>). And since that legend has to live somewhere on the machine, I designed a replacement holder for it rather than disassemble an original just to swap one in — it 3D-prints as its own part, with a slot to slide the legend card into and a mounting profile that pops directly into the machine alongside the element.</p>
 
@@ -417,10 +194,7 @@ Save as assets/img/2026/type-elements/mignon-printed.jpg, then uncomment:
 </div>
 <p class="model-viewer-hint"><em>Mignon index legend holder — a Fusion 360-designed accessory (not part of the parametric pipeline), with a slot for the legend card and a mount that pops into the machine alongside the printed element. Drag to rotate, scroll/pinch to zoom, right-click or two-finger drag to pan.</em></p>
 
-<figure class=""><img src="https://type-elements.leonardchau.com/assets/legends/mignon-legend.svg" alt="Generated Mignon legend card" /><figcaption>
-      A generated Mignon legend card — shows which character sits at which drum position, matched to the printed index element above.
-
-    </figcaption></figure>
+<div class="fig"><a href="https://type-elements.leonardchau.com/assets/legends/mignon-legend.svg"><img src="https://type-elements.leonardchau.com/assets/legends/mignon-legend.svg" alt="Generated Mignon legend card" /></a><br />A generated Mignon legend card — shows which character sits at which drum position, matched to the printed index element above.</div>
 
 <p>Related typewriters in my <a href="/collections/typewriters/">collection</a>:</p>
 
@@ -442,15 +216,7 @@ Save as assets/img/2026/type-elements/mignon-printed.jpg, then uncomment:
 </div>
 <p class="model-viewer-hint"><em>v4-generated Postal No. 3 type element — the actual mesh, not a still render. Drag to rotate, scroll/pinch to zoom, right-click or two-finger drag to pan.</em></p>
 
-<!-- PHOTO NEEDED (nice-to-have upgrade): a printed Postal No. 3 type element, ideally installed in the machine.
-Save as assets/img/2026/type-elements/postal-printed.jpg, then uncomment:
-<figure class=""><img src="/assets/img/2026/type-elements/postal-printed.jpg"
-       alt="Printed Postal No. 3 type element"><figcaption>
-      Resin-printed Postal No. 3 type element, installed.
 
-    </figcaption></figure>
-
--->
 
 <p>Related typewriters in my <a href="/collections/typewriters/">collection</a>:</p>
 
@@ -479,17 +245,9 @@ Save as assets/img/2026/type-elements/postal-printed.jpg, then uncomment:
 </div>
 <p class="model-viewer-hint"><em>v4-generated Oliver Slug — replica of a real Oliver typewriter type slug. Drag to rotate, scroll/pinch to zoom, right-click or two-finger drag to pan.</em></p>
 
-<!-- STL NEEDED: Gauge Slug and Lumi Slug aren't exported yet -- both still described in prose above with no model or image. -->
 
-<!-- PHOTO NEEDED (nice-to-have upgrade): a printed Oliver Slug, ideally next to the real Oliver No. 3's own slug for comparison.
-Save as assets/img/2026/type-elements/oliver-slug-printed.jpg, then uncomment:
-<figure class=""><img src="/assets/img/2026/type-elements/oliver-slug-printed.jpg"
-       alt="Printed Oliver Slug"><figcaption>
-      Resin-printed Oliver Slug, next to an original for comparison.
 
-    </figcaption></figure>
 
--->
 
 <p>Related typewriters in my <a href="/collections/typewriters/">collection</a>:</p>
 
@@ -601,102 +359,15 @@ Save as assets/img/2026/type-elements/oliver-slug-printed.jpg, then uncomment:
 <script type="module" src="/assets/js/stl-viewer.js"></script>
 
 
-        
-      </section>
 
-      <footer class="page__meta">
-        
-        
-
-  
-
-  
-
-
-        
-
-
-  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-published" datetime="2026-12-05T15:32:06-08:00">December 5, 2026</time></p>
-
-
-      </footer>
-
-      
-
-      
-
-  <nav class="pagination" aria-label="Post pagination">
-    
-      <a href="/projects/stability-commander/" class="pagination--pager" title="Stability COMmander">Previous</a>
-    
-    
-      <a href="/projects/typewriters-patents/" class="pagination--pager" title="Typewriters &amp; Patents - a Patent Library">Next</a>
-    
-  </nav>
-
-
-    </div>
-
-    
-  </article>
-
-  
-  
-</div>
-
-      
-    </div>
-
-    
-
-    <div id="footer" class="page__footer">
-      <footer>
-        <!-- start custom footer snippets -->
-
-<!-- end custom footer snippets -->
-        
-
-
-<div class="page__footer-follow">
-  <ul class="social-icons">
-    
-
-    
-      
-        
-          <li><a href="https://github.com/dairyking98" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
-        
-      
-        
-          <li><a href="https://linkedin.com/in/leonardchau" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
-        
-      
-    
-
-    
-      <li><a href="/feed.xml"><i class="fas fa-fw fa-square-rss" aria-hidden="true"></i> Feed</a></li>
-    
-  </ul>
-</div>
-
-
-<div class="page__footer-copyright">&copy; 2026 <a href="https://leonardchau.com">Leonard Chau</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
-
-      </footer>
-    </div>
-
-    
-
-  <script src="/assets/js/main.min.js"></script>
-
-
-
-
-
-
-
-
-
-
-  </body>
+</td><td id="s"><div class="bar">About</div><div class="bx">I'm Leonard, a mechanical engineer. I collect typewriters and make parts for them. <a href="/about/">More</a></div>
+<div class="bar">Recent entries</div><div class="bx"><a href="/blog/2026/hobbing-selectric-pulleys-and-hubs/">Hobbing Selectric pulleys and hubs</a><br><a href="/blog/2026/proton-321/">PROTON 321</a><br><a href="/blog/2026/type-elements-in-the-browser/">Type Elements, now in your browser</a><br><a href="/blog/2026/stability-commander/">Stability COMmander</a><br><a href="/typewriters/history/events/mingkwai-rediscovered-symposium/">MingKwai, Rediscovered</a><br><a href="/projects/hpwriter-project/">HPWriter</a><br></div>
+<div class="bar">From the collection</div><div class="bx c"><a href="/collections/typewriters/harris-visible-no-4-19149/"><img src="/assets/img/2026/typewriters/harris-visible-no-4-19149/small.jpg" width="168" alt="Harris Visible no. 4 typewriter"></a><br><a href="/collections/typewriters/harris-visible-no-4-19149/">Harris Visible no. 4</a><br><a href="/collections/typewriters/">See all 68</a></div>
+<div class="bar">Categories</div><div class="bx"><a href="/topics/typewriter-parts/">Typewriter Parts</a> (2)<br><a href="/topics/electronics/">Electronics</a> (1)<br><a href="/topics/other-projects/">Other Projects</a> (1)<br><a href="/topics/typewriters/">Typewriters</a> (1)<br><a href="/topics/ideas/">Ideas</a> (1)<br></div>
+<div class="bar">Archives</div><div class="bx"><a href="/archive/december-2026/">December 2026</a><br><a href="/archive/october-2026/">October 2026</a><br><a href="/archive/may-2026/">May 2026</a><br><a href="/archive/december-2025/">December 2025</a><br><a href="/archive/november-2025/">November 2025</a><br></div>
+<div class="bar">My other sites</div><div class="bx"><a href="https://type-elements.leonardchau.com/">Type Elements</a><br><a href="https://leonardchau.com/Digitype/">Digitype</a><br><a href="https://leonardchau.com/typewriters-patents/">Typewriters &amp; Patents</a><br><a href="https://github.com/dairyking98">GitHub</a></div>
+<div class="bx"><a class="xml" href="/feed.xml">XML</a> <a href="/feed.xml">RSS feed</a></div>
+</td></tr></table>
+<div id="ft">Last updated December 14, 2026</div>
+</body>
 </html>

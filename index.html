@@ -1,427 +1,116 @@
-
-
-<!doctype html>
-<!--
-  Minimal Mistakes Jekyll Theme 4.28.0 by Michael Rose
-  Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
-  Copyright 2024-2026 iBug - ibugone.com | @iBug
-  Free for personal and commercial use under the MIT license
-  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
--->
-
-<html lang="en" class="no-js">
-  <head>
-    
+<!DOCTYPE html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
-
-
-<!-- begin _includes/seo.html --><title>Leonard Chau</title>
-<meta name="description" content="Mechanical engineer and maker building low-cost scientific instruments — at the intersection of hardware, optics, and software.">
-
-
-  <meta name="author" content="Leonard Chau">
-  
-
-
-<meta property="og:type" content="website">
-<meta property="og:locale" content="en_US">
-<meta property="og:site_name" content="Leonard Chau">
-<meta property="og:title" content="Leonard Chau">
-<meta property="og:url" content="https://leonardchau.com/">
-
-
-  <meta property="og:description" content="Mechanical engineer and maker building low-cost scientific instruments — at the intersection of hardware, optics, and software.">
-
-
-
-  <meta property="og:image" content="https://leonardchau.com/assets/img/2026/stability-commander/cad-assembly.png">
-  
-
-
-
-
-
-
-
-
-
-
-
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leonard's Workshop</title>
+<meta name="description" content="Old typewriters, new parts for them, and whatever else is on the bench.">
 <link rel="canonical" href="https://leonardchau.com/">
+<meta property="og:title" content="Leonard&#39;s Workshop">
+<meta property="og:description" content="Old typewriters, new parts for them, and whatever else is on the bench.">
+<meta property="og:url" content="https://leonardchau.com/">
+<meta property="og:image" content="https://leonardchau.com/assets/img/site/header.jpg">
+<link rel="alternate" type="application/atom+xml" title="Leonard's Workshop" href="/feed.xml">
+<link rel="stylesheet" href="/assets/css/main.css?v=1797237934">
+</head>
+<body>
+<div id="hd"><a href="/"><picture><source media="(max-width:640px)" srcset="/assets/img/site/header-phone.jpg"><img src="/assets/img/site/header.jpg" width="1100" height="118" alt="Leonard's Workshop: typewriters, parts for them, and whatever is on the bench"></picture></a></div>
+<div id="nav"><b>Home</b><a href="/collections/typewriters/">Typewriters</a><a href="/projects/type-elements/typefaces/">Fonts</a><a href="/projects/">Projects</a><a href="/tools/">Charts</a><a href="/resume/">Resume</a><a href="/about/">About</a></div>
+<table id="lay"><tr><td id="m">
+
+<div class="date">December 13, 2026</div>
+<h2><a href="/blog/2026/hobbing-selectric-pulleys-and-hubs/">Hobbing Selectric pulleys and hubs</a></h2>
+
+<p>The IBM Selectric has a small toothed belt inside with a 3/16” pitch. I’m replacing that belt with a standard T5 belt, which has a 5 mm pitch. A different pitch needs different teeth, so I’m also making a new 8-tooth pulley and a new 29-tooth hub to match.</p>
+
+<h2 id="letting-the-belt-cut-the-teeth">Letting the belt cut the teeth</h2>
+
+<p>In a machine shop, a gear tooth can be cut by hobbing: the cutter and the blank turn together, and the tooth shape comes out of that motion. I did the same thing in OpenSCAD, with no metal involved.</p>
+
+<p>The cutter is a straight rack shaped like the belt’s teeth. The code rolls it around a round blank in small steps and subtracts it each time. What’s left is a pulley tooth the belt can roll into and out of. I don’t have to draw the curve, only describe the belt.</p>
+
+<p><img src="/assets/img/2026/hobbing/hobbing.gif" alt="The virtual hob cutting a pulley" /></p>
 
 
+<p><a href="/blog/2026/hobbing-selectric-pulleys-and-hubs/"><b>Read the rest of this entry &raquo;</b></a></p>
+<div class="by">Posted by Leonard in <a href="/topics/typewriter-parts/">Typewriter Parts</a> | <a href="/blog/2026/hobbing-selectric-pulleys-and-hubs/">Permalink</a> | <a href="mailto:contact@leonardchau.com?subject=Hobbing%20Selectric%20pulleys%20and%20hubs">Email me about this</a></div>
 
 
+<div class="date">December 13, 2026</div>
+<h2><a href="/blog/2026/proton-321/">PROTON 321: a hidden network player for a Proton 320 clock radio</a></h2>
+<div class="r"><a href="/assets/img/2026/proton/proton-321-rev-i.jpg"><img src="/assets/img/2026/proton/proton-321-rev-i.jpg" width="240" alt="The bare board. Computer drawing, not a photo"></a><br>The bare board. Computer drawing, not a photo</div>
+<p>I have a Proton 320 clock radio that I like a lot. This week I replaced its old capacitors, and then I got carried away and started on a circuit board to hide inside it. The recap is finished. The board only exists as a design so far.</p>
 
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-    "name": null,
-    "url": "https://leonardchau.com/"
-}
-</script>
+<h2 id="first-the-recap">First, the recap</h2>
 
+<p>On December 12 I replaced all 30 electrolytic capacitors and the dial lamp, in four stages, switching the radio on after each one. I measured the old parts on an LCR meter as they came out. Six were dead or bad, six were worn or borderline, and 18 were still fine.</p>
 
+<p>The display used to be dim on its left side. After the first stage it was even and bright. One of the parts I replaced in that stage, a capacitor in the clock supply, had dropped to less than half its value. I can’t prove it was the cause.</p>
 
-
-
+<p>I also pulled a wrong capacitor once. Now I check the number on the map and the value on the sleeve before I heat anything.</p>
 
 
+<p><a href="/blog/2026/proton-321/"><b>Read the rest of this entry &raquo;</b></a></p>
+<div class="by">Posted by Leonard in <a href="/topics/electronics/">Electronics</a> | <a href="/blog/2026/proton-321/">Permalink</a> | <a href="mailto:contact@leonardchau.com?subject=PROTON%20321%3A%20a%20hidden%20network%20player%20for%20a%20Proton%20320%20clock%20radio">Email me about this</a></div>
 
 
-<!-- end _includes/seo.html -->
+<div class="date">October 20, 2026</div>
+<h2><a href="/blog/2026/type-elements-in-the-browser/">Type Elements, now in your browser</a></h2>
 
+<p><a href="/projects/type-elements/">Type Elements</a> makes replacement type elements for antique typewriters: Blickensderfer typewheels, IBM Selectric and Composer typeballs, Hammond shuttles and more, generated from any font and printed in resin. As of this week, the whole thing runs in a web browser:</p>
 
-
-  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="Leonard Chau Feed">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<script>
-  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
-  
-</script>
-
-<!-- For all browsers -->
-<link rel="stylesheet" href="/assets/css/main.css">
-<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
-
-
-
-    <!-- start custom head snippets -->
-
-<!-- insert favicons. use https://realfavicongenerator.net/ -->
-
-<!-- end custom head snippets -->
-
-  </head>
-
-  <body class="layout--splash" dir="ltr">
-    
-<nav class="skip-links" aria-label="Skip links">
-  <ul>
-    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
-    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
-    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
-  </ul>
-</nav>
-
-    
-
-
-<div class="masthead">
-  <div class="masthead__inner-wrap">
-    <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
-        
-        <a class="site-title" href="/">
-          Leonard Chau
-          
-        </a>
-        <ul class="visible-links"><li class="masthead__menu-item">
-              <a
-                href="/projects/"
-                
-                
-              >Projects</a>
-            </li><li class="masthead__menu-item">
-              <a
-                href="/projects/type-elements/typefaces/"
-                
-                
-              >Typefaces</a>
-            </li><li class="masthead__menu-item">
-              <a
-                href="/blog/"
-                
-                
-              >Blog</a>
-            </li><li class="masthead__menu-item">
-              <a
-                href="/cv/"
-                
-                
-              >CV</a>
-            </li><li class="masthead__menu-item">
-              <a
-                href="/tools/"
-                
-                
-              >Tools</a>
-            </li><li class="masthead__menu-item">
-              <a
-                href="/collections/"
-                
-                
-              >Collections</a>
-            </li><li class="masthead__menu-item">
-              <a
-                href="/photography/"
-                
-                
-              >Photography</a>
-            </li><li class="masthead__menu-item">
-              <a
-                href="/contact/"
-                
-                
-              >Contact</a>
-            </li></ul>
-        
-        <button class="greedy-nav__toggle hidden" type="button">
-          <span class="visually-hidden">Toggle menu</span>
-          <div class="navicon"></div>
-        </button>
-        <ul class="hidden-links hidden"></ul>
-      </nav>
-    </div>
-  </div>
+<div class="notice--success">
+  <strong><a href="https://type-elements.leonardchau.com/app/">type-elements.leonardchau.com/app</a></strong>: pick a machine and a font, arrange the layout, preview the element in 3D and download the STL.
 </div>
 
 
-    <div class="initial-content">
-      
+<p><a href="/blog/2026/type-elements-in-the-browser/"><b>Read the rest of this entry &raquo;</b></a></p>
+<div class="by">Posted by Leonard in <a href="/topics/typewriter-parts/">Typewriter Parts</a> | <a href="/blog/2026/type-elements-in-the-browser/">Permalink</a> | <a href="mailto:contact@leonardchau.com?subject=Type%20Elements%2C%20now%20in%20your%20browser">Email me about this</a></div>
 
 
-  
+<div class="date">May 8, 2026</div>
+<h2><a href="/blog/2026/stability-commander/">Stability COMmander</a></h2>
+<div class="r"><a href="/assets/img/2026/stability-commander/physical-prototype.jpeg"><img src="/assets/img/2026/stability-commander/physical-prototype-small.jpg" width="240" alt="The boom we built"></a><br>The boom we built</div>
+<p><strong>Stability COMmander</strong> is a senior capstone project (Team-o-Matic: Ben Grimes, Mohammed Azam, Samuel Zimmerickers, and me) that tracks a telehandler’s vehicle–load center of mass in real time and evaluates it against the machine’s support polygon to predict and prevent tip-over, rather than relying on the fixed load charts and static safety margins that traditional systems use.</p>
 
 
+<p><a href="/blog/2026/stability-commander/"><b>Read the rest of this entry &raquo;</b></a></p>
+<div class="by">Posted by Leonard in <a href="/topics/other-projects/">Other Projects</a> | <a href="/blog/2026/stability-commander/">Permalink</a> | <a href="mailto:contact@leonardchau.com?subject=Stability%20COMmander">Email me about this</a></div>
 
 
+<div class="date">December 2, 2025</div>
+<h2><a href="/typewriters/history/events/mingkwai-rediscovered-symposium/">MingKwai, Rediscovered</a></h2>
+<div class="r"><a href="/assets/img/mingkwai-symposium.jpg"><img src="/assets/img/mingkwai-symposium-small.jpg" width="240" alt="At Stanford"></a><br>At Stanford</div>
+<p>On December 2, 2025, I had the privilege of attending “MingKwai, Rediscovered” at Stanford University—a symposium exploring the origins, history, and lasting impact of one of the most revolutionary (and perhaps underappreciated) inventions in the history of Chinese information technology: the MingKwai Chinese Typewriter.</p>
 
+<h2 id="a-remarkable-discovery">A Remarkable Discovery</h2>
 
+<p>The story begins with a discovery in a New York basement. The MingKwai Chinese Typewriter prototype, invented by Chinese-born author, translator, and cultural commentator Lin Yutang in the 1940s, was rediscovered in 2025 and entrusted to the Stanford University Libraries. This extraordinary machine, which represents a milestone in Chinese information technology, will now be used in research, exhibits, and academic programs at Stanford.</p>
 
 
-<div class="page__hero--overlay"
-  style="background-color: #1c2b3a; background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('/assets/img/2026/stability-commander/cad-assembly.png');"
->
-  
-    <div class="wrapper">
-      <h1 id="page-title" class="page__title" itemprop="headline">
-        
-          Leonard Chau
+<p><a href="/typewriters/history/events/mingkwai-rediscovered-symposium/"><b>Read the rest of this entry &raquo;</b></a></p>
+<div class="by">Posted by Leonard in <a href="/topics/typewriters/">Typewriters</a> | <a href="/typewriters/history/events/mingkwai-rediscovered-symposium/">Permalink</a> | <a href="mailto:contact@leonardchau.com?subject=MingKwai%2C%20Rediscovered">Email me about this</a></div>
 
-        
-      </h1>
-      
-        <p class="page__lead">Mechanical engineer and maker building low-cost scientific instruments — at the intersection of hardware, optics, and software.
-</p>
-      
-      
 
+<div class="date">November 20, 2025</div>
+<h2><a href="/projects/hpwriter-project/">HPWriter: an idea for a silent typewriter</a></h2>
 
+<p>I’ve been kicking around an idea called <strong>HPWriter</strong> — a silent digital typewriter that would print on plain paper, possibly using an HP45 inkjet cartridge. Nothing here is built, committed, or even fully thought out yet; this is just the problem and the rough idea, written down so I don’t lose it.</p>
 
-      
-        <p>
-        
-          <a href="/projects/" class="btn btn--light-outline btn--large">View Projects</a>
-        
-          <a href="/assets/pdf/leonard-chau-cv.pdf" class="btn btn--light-outline btn--large">Download CV</a>
-        
-        </p>
-      
-    </div>
-  
-  
-</div>
 
+<p><a href="/projects/hpwriter-project/"><b>Read the rest of this entry &raquo;</b></a></p>
+<div class="by">Posted by Leonard in <a href="/topics/ideas/">Ideas</a> | <a href="/projects/hpwriter-project/">Permalink</a> | <a href="mailto:contact@leonardchau.com?subject=HPWriter%3A%20an%20idea%20for%20a%20silent%20typewriter">Email me about this</a></div>
 
 
-<div id="main" role="main">
-  <article class="splash" itemscope itemtype="https://schema.org/CreativeWork">
-    <meta itemprop="headline" content="Leonard Chau">
-    <meta itemprop="description" content="Mechanical engineer and maker building low-cost scientific instruments — at the intersection of hardware, optics, and software.">
-    
-    
 
-    <section class="page__content" itemprop="text">
-      
-
-
-<div class="feature__wrapper">
-
-  
-    <div class="feature__item--center">
-      <div class="archive__item">
-        
-
-        <div class="archive__item-body">
-          
-
-          
-            <div class="archive__item-excerpt">
-              <p>I’m a mechanical engineer (B.S. SFSU, May 2026), researcher in Dr. Raymond Esquerra’s Bioengineering Lab, and fabricator with hands-on experience in TIG welding, machining, and 3D printing. I build things that bridge precision craftsmanship and modern technology.</p>
-
-            </div>
-          
-
-          
-        </div>
-      </div>
-    </div>
-  
-
-</div>
-
-
-<h2 style="text-align:center; margin-bottom: 0.5em;">Featured Projects</h2>
-
-
-
-
-<div class="feature__wrapper">
-
-  
-    <div class="feature__item">
-      <div class="archive__item">
-        
-          <div class="archive__item-teaser">
-            <img src="/assets/img/12.jpg"
-                 alt="RoboCam">
-            
-          </div>
-        
-
-        <div class="archive__item-body">
-          
-            <h2 class="archive__item-title">RoboCam</h2>
-          
-
-          
-            <div class="archive__item-excerpt">
-              <p>A 3D-printer-based robotic imaging platform — FluorCam ($500 fluorescence microscope) and StentorCam (automated dark-field imaging) built on top of it. Raw-burst capture, Klipper support, full post-processing pipeline.</p>
-
-            </div>
-          
-
-          
-            <p><a href="/projects/robocam/" class="btn btn--primary">View Project</a></p>
-          
-        </div>
-      </div>
-    </div>
-  
-    <div class="feature__item">
-      <div class="archive__item">
-        
-          <div class="archive__item-teaser">
-            <img src="/assets/img/2026/stability-commander/cad-assembly.png"
-                 alt="Stability COMmander CAD assembly">
-            
-          </div>
-        
-
-        <div class="archive__item-body">
-          
-            <h2 class="archive__item-title">Stability COMmander</h2>
-          
-
-          
-            <div class="archive__item-excerpt">
-              <p>Tip-over prevention for a telehandler — capstone team project. My contribution: the boom’s structural design, fabrication, and geometry validation.</p>
-
-            </div>
-          
-
-          
-            <p><a href="/projects/stability-commander/" class="btn btn--primary">View Project</a></p>
-          
-        </div>
-      </div>
-    </div>
-  
-    <div class="feature__item">
-      <div class="archive__item">
-        
-          <div class="archive__item-teaser">
-            <img src="https://type-elements.leonardchau.com/assets/thumbnails/hammond-split-shuttle.png"
-                 alt="3D-Printed Type Elements">
-            
-          </div>
-        
-
-        <div class="archive__item-body">
-          
-            <h2 class="archive__item-title">3D-Printed Type Elements</h2>
-          
-
-          
-            <div class="archive__item-excerpt">
-              <p>Parametric OpenSCAD type elements, 3D-printed in resin to restore antique typewriters — Blickensderfer, IBM Selectric, Bennett, Hammond, Mignon, and more.</p>
-
-            </div>
-          
-
-          
-            <p><a href="/projects/type-elements/" class="btn btn--primary">View Project</a></p>
-          
-        </div>
-      </div>
-    </div>
-  
-
-</div>
-
-
-    </section>
-  </article>
-</div>
-
-      
-    </div>
-
-    
-
-    <div id="footer" class="page__footer">
-      <footer>
-        <!-- start custom footer snippets -->
-
-<!-- end custom footer snippets -->
-        
-
-
-<div class="page__footer-follow">
-  <ul class="social-icons">
-    
-
-    
-      
-        
-          <li><a href="https://github.com/dairyking98" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
-        
-      
-        
-          <li><a href="https://linkedin.com/in/leonardchau" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
-        
-      
-    
-
-    
-      <li><a href="/feed.xml"><i class="fas fa-fw fa-square-rss" aria-hidden="true"></i> Feed</a></li>
-    
-  </ul>
-</div>
-
-
-<div class="page__footer-copyright">&copy; 2026 <a href="https://leonardchau.com">Leonard Chau</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
-
-      </footer>
-    </div>
-
-    
-
-  <script src="/assets/js/main.min.js"></script>
-
-
-
-
-
-
-
-
-
-
-  </body>
+</td><td id="s"><div class="bar">About</div><div class="bx">I'm Leonard, a mechanical engineer. I collect typewriters and make parts for them. <a href="/about/">More</a></div>
+<div class="bar">Recent entries</div><div class="bx"><a href="/blog/2026/hobbing-selectric-pulleys-and-hubs/">Hobbing Selectric pulleys and hubs</a><br><a href="/blog/2026/proton-321/">PROTON 321</a><br><a href="/blog/2026/type-elements-in-the-browser/">Type Elements, now in your browser</a><br><a href="/blog/2026/stability-commander/">Stability COMmander</a><br><a href="/typewriters/history/events/mingkwai-rediscovered-symposium/">MingKwai, Rediscovered</a><br><a href="/projects/hpwriter-project/">HPWriter</a><br></div>
+<div class="bar">From the collection</div><div class="bx c"><a href="/collections/typewriters/harris-visible-no-4-19149/"><img src="/assets/img/2026/typewriters/harris-visible-no-4-19149/small.jpg" width="168" alt="Harris Visible no. 4 typewriter"></a><br><a href="/collections/typewriters/harris-visible-no-4-19149/">Harris Visible no. 4</a><br><a href="/collections/typewriters/">See all 68</a></div>
+<div class="bar">Categories</div><div class="bx"><a href="/topics/typewriter-parts/">Typewriter Parts</a> (2)<br><a href="/topics/electronics/">Electronics</a> (1)<br><a href="/topics/other-projects/">Other Projects</a> (1)<br><a href="/topics/typewriters/">Typewriters</a> (1)<br><a href="/topics/ideas/">Ideas</a> (1)<br></div>
+<div class="bar">Archives</div><div class="bx"><a href="/archive/december-2026/">December 2026</a><br><a href="/archive/october-2026/">October 2026</a><br><a href="/archive/may-2026/">May 2026</a><br><a href="/archive/december-2025/">December 2025</a><br><a href="/archive/november-2025/">November 2025</a><br></div>
+<div class="bar">My other sites</div><div class="bx"><a href="https://type-elements.leonardchau.com/">Type Elements</a><br><a href="https://leonardchau.com/Digitype/">Digitype</a><br><a href="https://leonardchau.com/typewriters-patents/">Typewriters &amp; Patents</a><br><a href="https://github.com/dairyking98">GitHub</a></div>
+<div class="bx"><a class="xml" href="/feed.xml">XML</a> <a href="/feed.xml">RSS feed</a></div>
+</td></tr></table>
+<div id="ft">Last updated December 14, 2026</div>
+</body>
 </html>

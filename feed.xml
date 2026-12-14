@@ -1,8 +1,136 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://leonardchau.com/feed.xml" rel="self" type="application/atom+xml" /><link href="https://leonardchau.com/" rel="alternate" type="text/html" /><updated>2026-12-05T15:32:06-08:00</updated><id>https://leonardchau.com/feed.xml</id><title type="html">Leonard Chau</title><subtitle>Mechanical Engineer, Maker &amp; Researcher — SF Bay Area</subtitle><author><name>Leonard Chau</name><email>contact@leonardchau.com</email></author><entry><title type="html">Type Elements, Now in Your Browser</title><link href="https://leonardchau.com/blog/2026/type-elements-in-the-browser/" rel="alternate" type="text/html" title="Type Elements, Now in Your Browser" /><published>2026-10-20T00:00:00-07:00</published><updated>2026-10-20T00:00:00-07:00</updated><id>https://leonardchau.com/blog/2026/type-elements-in-the-browser</id><content type="html" xml:base="https://leonardchau.com/blog/2026/type-elements-in-the-browser/"><![CDATA[<p><a href="/projects/type-elements/">Type Elements</a> makes replacement type elements for antique typewriters: Blickensderfer typewheels, IBM Selectric and Composer typeballs, Hammond shuttles and more, generated from any font and printed in resin. As of this week, the whole thing runs in a web browser:</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://leonardchau.com/feed.xml" rel="self" type="application/atom+xml" /><link href="https://leonardchau.com/" rel="alternate" type="text/html" /><updated>2026-12-14T00:45:34-08:00</updated><id>https://leonardchau.com/feed.xml</id><title type="html">Leonard’s Workshop</title><subtitle>Old typewriters, new parts for them, and whatever else is on the bench.</subtitle><author><name>Leonard</name></author><entry><title type="html">Hobbing Selectric pulleys and hubs</title><link href="https://leonardchau.com/blog/2026/hobbing-selectric-pulleys-and-hubs/" rel="alternate" type="text/html" title="Hobbing Selectric pulleys and hubs" /><published>2026-12-13T13:00:00-08:00</published><updated>2026-12-13T13:00:00-08:00</updated><id>https://leonardchau.com/blog/2026/hobbing-selectric-pulleys-and-hubs</id><content type="html" xml:base="https://leonardchau.com/blog/2026/hobbing-selectric-pulleys-and-hubs/"><![CDATA[<p>The IBM Selectric has a small toothed belt inside with a 3/16” pitch. I’m replacing that belt with a standard T5 belt, which has a 5 mm pitch. A different pitch needs different teeth, so I’m also making a new 8-tooth pulley and a new 29-tooth hub to match.</p>
+
+<h2 id="letting-the-belt-cut-the-teeth">Letting the belt cut the teeth</h2>
+
+<p>In a machine shop, a gear tooth can be cut by hobbing: the cutter and the blank turn together, and the tooth shape comes out of that motion. I did the same thing in OpenSCAD, with no metal involved.</p>
+
+<p>The cutter is a straight rack shaped like the belt’s teeth. The code rolls it around a round blank in small steps and subtracts it each time. What’s left is a pulley tooth the belt can roll into and out of. I don’t have to draw the curve, only describe the belt.</p>
+
+<p><img src="/assets/img/2026/hobbing/hobbing.gif" alt="The virtual hob cutting a pulley" /></p>
+
+<!--more-->
+
+<h2 id="from-a-thousand-tiny-cuts-to-a-clean-curve">From a thousand tiny cuts to a clean curve</h2>
+
+<p>The raw result is made of many short straight lines, which is a poor thing to hand to a machine shop. I used to trace over it by hand in Fusion. Now a script does it: it runs the hob at 256 steps per tooth, then fits one smooth curve to each side of the tooth. The fit is within 0.0015 mm on the pulley and 0.003 mm on the hub, and the pulley trace takes about seven seconds.</p>
+
+<p>Those curves go into SolidCraft, where the rest of the part gets built around them. The small rounding on the tooth tips is added there too.</p>
+
+<h2 id="the-bumpy-one">The bumpy one</h2>
+
+<p>I printed an earlier pulley in carbon fiber PLA and rolled the belt on it. It felt a bit bumpy. The reason turned out to be simple: I had made the cutter exactly the size of the belt tooth, so there was no clearance at all. I made the grooves wider.</p>
+
+<p><img src="/assets/img/2026/hobbing/groove.gif" alt="Old groove and wider groove" /></p>
+
+<h2 id="measuring-the-real-belt">Measuring the real belt</h2>
+
+<p>Up to then I was trusting the textbook T5 shape. So I stood the belt on its edge on an Epson V600 flatbed scanner, put a steel ruler next to it, and scanned it at 1600 dpi. A script straightened out the loop and measured 18 of its 58 teeth.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>T5 standard</th>
+      <th>My belt</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Tooth height</td>
+      <td>1.20 mm</td>
+      <td>about 1.16 mm</td>
+    </tr>
+    <tr>
+      <td>Tooth tip width</td>
+      <td>1.80 mm</td>
+      <td>1.80 mm</td>
+    </tr>
+    <tr>
+      <td>Tooth angle</td>
+      <td>40°</td>
+      <td>about 37°</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The real teeth are slightly slimmer than the book says. The scan also shows the line where the cord runs inside the belt, which is what sets the true pitch diameter.</p>
+
+<p><img src="/assets/img/2026/hobbing/tooth.gif" alt="My belt against the T5 standard" /></p>
+
+<h2 id="where-it-stands">Where it stands</h2>
+
+<p><strong>Pulley:</strong> the current design, Rev F, is meant to be machined in brass. Its grooves are 1.3 mm deep, and the inside corners are round enough for a 1.2 mm end mill. By calculation the belt fits about as loosely as it would on a catalog T5 pulley. <strong>Rev F has not been made or tested.</strong> The bumpy print was an older version.</p>
+
+<p><strong>Hub:</strong> the 29-tooth hub is designed, along with the jigs and drivers that press it on and off. My earlier printed hubs slid on by hand, which is too loose, so I made the bore smaller. <strong>The new bore has not been printed or tested yet.</strong></p>
+
+<p>I also scanned the original belt and pulley. IBM’s fit is snugger than mine: about 0.12 mm of space on each side of a belt tooth, against about 0.27 mm in my design. Its wall between the grooves and the bore is only about 0.36 mm thick.</p>
+
+<p>Next: get the parts made, roll the belt on the brass pulley, and press on a hub.</p>]]></content><author><name>Leonard</name></author><summary type="html"><![CDATA[Cutting pulley and hub teeth for a modern T5 belt in an IBM Selectric, by rolling a virtual belt around the part.]]></summary></entry><entry><title type="html">PROTON 321: a hidden network player for a Proton 320 clock radio</title><link href="https://leonardchau.com/blog/2026/proton-321/" rel="alternate" type="text/html" title="PROTON 321: a hidden network player for a Proton 320 clock radio" /><published>2026-12-13T12:00:00-08:00</published><updated>2026-12-13T12:00:00-08:00</updated><id>https://leonardchau.com/blog/2026/proton-321</id><content type="html" xml:base="https://leonardchau.com/blog/2026/proton-321/"><![CDATA[<p>I have a Proton 320 clock radio that I like a lot. This week I replaced its old capacitors, and then I got carried away and started on a circuit board to hide inside it. The recap is finished. The board only exists as a design so far.</p>
+
+<h2 id="first-the-recap">First, the recap</h2>
+
+<p>On December 12 I replaced all 30 electrolytic capacitors and the dial lamp, in four stages, switching the radio on after each one. I measured the old parts on an LCR meter as they came out. Six were dead or bad, six were worn or borderline, and 18 were still fine.</p>
+
+<p>The display used to be dim on its left side. After the first stage it was even and bright. One of the parts I replaced in that stage, a capacitor in the clock supply, had dropped to less than half its value. I can’t prove it was the cause.</p>
+
+<p>I also pulled a wrong capacitor once. Now I check the number on the map and the value on the sleeve before I heat anything.</p>
+
+<!--more-->
+
+<p>FM sounds very good now. AM is still poor, but I have only tried it in my garage, which may be a noisy place for it. The switches still need cleaning.</p>
+
+<h2 id="what-the-board-should-do">What the board should do</h2>
+
+<p>The PROTON 321 is meant to add a Wi-Fi music player to the AM button, and later a voice assistant that answers to “hey Proton”. FM should stay exactly as it is. Real AM should still be there, two quick taps of the band button away.</p>
+
+<p>My rules:</p>
+
+<ul>
+  <li>No changes to the housing.</li>
+  <li>Solder only to pads that are already on the radio’s board. Nothing gets cut.</li>
+  <li>On FM and on real AM the add-on is switched off completely.</li>
+  <li>It has to work on its own as a web radio, so somebody else could build one too.</li>
+</ul>
+
+<p>It is a 73 x 72 mm board with ordinary through-hole parts, an ESP32-S3, a small audio board and a microphone. Nine wires go to the radio.</p>
+
+<h2 id="from-rev-a-to-rev-i">From rev A to rev I</h2>
+
+<p>I worked on this with Claude, an AI assistant, which did the board drawing and the simulations. That is how it got through nine versions in two days.</p>
+
+<ul>
+  <li><strong>A:</strong> the first layout, with seven wires.</li>
+  <li><strong>B:</strong> all through-hole, with curved copper like old hand-taped boards. An eighth wire let a voice command switch the radio on.</li>
+  <li><strong>C:</strong> power to the add-on fully cut on FM and real AM.</li>
+  <li><strong>D and E:</strong> the same circuit with smoother copper, then slimmer, about 16 mm high on paper.</li>
+  <li><strong>F and G:</strong> cleanup, then a check against the datasheets. That check found a capacitor sitting where the ESP32 board needed to be.</li>
+  <li><strong>H:</strong> the audio board solders straight on. I nearly ordered this one. Then we found that the radio’s OFF button could not switch it off after a voice command had switched it on.</li>
+  <li><strong>I:</strong> the current one. It imitates short presses of the radio’s own ON and OFF buttons, which takes a ninth wire. It is also designed to come back by itself after a power cut.</li>
+</ul>
+
+<p>Rev I got a name too. One more than 320.</p>
+
+<h2 id="where-it-stands">Where it stands</h2>
+
+<p>The layout passes its design checks. In simulation, 300 boards with slightly different part values all worked, though three of them were slow to switch off. A simulation only knows what we told it about the radio, and some of that is read from the service manual or assumed.</p>
+
+<p><strong>Not built or tested yet:</strong></p>
+
+<ul>
+  <li>No board has been ordered, so none has been built.</li>
+  <li>Nothing has been connected to the radio.</li>
+  <li>The player software runs in an emulator, not on a real chip yet.</li>
+  <li>“Hey Proton” and the assistant are not written.</li>
+  <li>I don’t know yet whether it fits in the case, or whether Wi-Fi will add noise to the sound.</li>
+</ul>
+
+<p>Next I will measure a few voltages in the radio, try its ON and OFF lines with a resistor, and close the case around a piece of cardboard the size of the board. If that all works out, I order the board.</p>]]></content><author><name>Leonard</name></author><summary type="html"><![CDATA[A recapped Proton 320 clock radio, and a circuit board designed to hide inside it. Not built yet.]]></summary></entry><entry><title type="html">Type Elements, now in your browser</title><link href="https://leonardchau.com/blog/2026/type-elements-in-the-browser/" rel="alternate" type="text/html" title="Type Elements, now in your browser" /><published>2026-10-20T00:00:00-07:00</published><updated>2026-10-20T00:00:00-07:00</updated><id>https://leonardchau.com/blog/2026/type-elements-in-the-browser</id><content type="html" xml:base="https://leonardchau.com/blog/2026/type-elements-in-the-browser/"><![CDATA[<p><a href="/projects/type-elements/">Type Elements</a> makes replacement type elements for antique typewriters: Blickensderfer typewheels, IBM Selectric and Composer typeballs, Hammond shuttles and more, generated from any font and printed in resin. As of this week, the whole thing runs in a web browser:</p>
 
 <div class="notice--success">
   <strong><a href="https://type-elements.leonardchau.com/app/">type-elements.leonardchau.com/app</a></strong>: pick a machine and a font, arrange the layout, preview the element in 3D and download the STL.
 </div>
+
+<!--more-->
 
 <p><img src="https://type-elements.leonardchau.com/assets/og/type-elements-card.png" alt="Type Elements: any font, cut into a working typeball, wheel or shuttle" /></p>
 
@@ -43,7 +171,9 @@
 
 <p>The defaults are tuned for the printer I’ve been using. A Formlabs Form Studio 1 arrives in January, and I’ll be printing and testing every machine on it and folding what I learn back into the defaults. Several things are still open, listed honestly on the <a href="https://type-elements.leonardchau.com/limitations/">limitations page</a>: the Hammond index legend doesn’t show the math row yet, and the split shuttle has no math version until I can measure a real one.</p>
 
-<p>As always, it’s free to use and the pipeline is <a href="https://github.com/dairyking98/Type-Elements">open source</a>. Print a wheel for your own machine, or for someone in your restoration club. If something breaks, or you have a machine that isn’t covered, <a href="https://github.com/dairyking98/Type-Elements/issues">open an issue</a> or get in touch.</p>]]></content><author><name>Leonard Chau</name><email>contact@leonardchau.com</email></author><category term="Projects" /><category term="typewriters" /><category term="type-elements" /><category term="3d-printing" /><category term="resin" /><category term="python" /><category term="webassembly" /><category term="pyodide" /><category term="manifold3d" /><category term="open-source" /><summary type="html"><![CDATA[The Type Elements pipeline now runs entirely in a web browser. Pick a machine and a font, tune the element, preview it in 3D and download a printable STL, with Python and manifold3d compiled to WebAssembly and the slow Minkowski sums spread across every core.]]></summary></entry><entry><title type="html">Stability COMmander</title><link href="https://leonardchau.com/blog/2026/stability-commander/" rel="alternate" type="text/html" title="Stability COMmander" /><published>2026-05-08T12:00:00-07:00</published><updated>2026-05-08T12:00:00-07:00</updated><id>https://leonardchau.com/blog/2026/stability-commander</id><content type="html" xml:base="https://leonardchau.com/blog/2026/stability-commander/"><![CDATA[<p><strong>Stability COMmander</strong> is a senior capstone project (Team-o-Matic: Ben Grimes, Mohammed Azam, Samuel Zimmerickers, and me) that tracks a telehandler’s vehicle–load center of mass in real time and evaluates it against the machine’s support polygon to predict and prevent tip-over, rather than relying on the fixed load charts and static safety margins that traditional systems use.</p>
+<p>As always, it’s free to use and the pipeline is <a href="https://github.com/dairyking98/Type-Elements">open source</a>. Print a wheel for your own machine, or for someone in your restoration club. If something breaks, or you have a machine that isn’t covered, <a href="https://github.com/dairyking98/Type-Elements/issues">open an issue</a> or get in touch.</p>]]></content><author><name>Leonard</name></author><category term="Projects" /><category term="typewriters" /><category term="type-elements" /><category term="3d-printing" /><category term="resin" /><category term="python" /><category term="webassembly" /><category term="pyodide" /><category term="manifold3d" /><category term="open-source" /><summary type="html"><![CDATA[The Type Elements pipeline now runs entirely in a web browser. Pick a machine and a font, tune the element, preview it in 3D and download a printable STL, with Python and manifold3d compiled to WebAssembly and the slow Minkowski sums spread across every core.]]></summary></entry><entry><title type="html">Stability COMmander</title><link href="https://leonardchau.com/blog/2026/stability-commander/" rel="alternate" type="text/html" title="Stability COMmander" /><published>2026-05-08T12:00:00-07:00</published><updated>2026-05-08T12:00:00-07:00</updated><id>https://leonardchau.com/blog/2026/stability-commander</id><content type="html" xml:base="https://leonardchau.com/blog/2026/stability-commander/"><![CDATA[<p><strong>Stability COMmander</strong> is a senior capstone project (Team-o-Matic: Ben Grimes, Mohammed Azam, Samuel Zimmerickers, and me) that tracks a telehandler’s vehicle–load center of mass in real time and evaluates it against the machine’s support polygon to predict and prevent tip-over, rather than relying on the fixed load charts and static safety margins that traditional systems use.</p>
+
+<!--more-->
 
 <h2 id="it-didnt-start-here">It didn’t start here</h2>
 
@@ -115,31 +245,19 @@
 
 <h3 id="cad-assembly">CAD assembly</h3>
 
-<figure class=""><img src="/assets/img/2026/stability-commander/cad-assembly.png" alt="Full CAD assembly of the Stability COMmander telehandler prototype" /><figcaption>
-      Full CAD assembly used to validate actuator stroke, mounting geometry, and boom range of motion prior to fabrication.
-
-    </figcaption></figure>
+<div class="fig"><a href="/assets/img/2026/stability-commander/cad-assembly.png"><img src="/assets/img/2026/stability-commander/cad-assembly.png" alt="Full CAD assembly of the Stability COMmander telehandler prototype" /></a><br />Full CAD assembly used to validate actuator stroke, mounting geometry, and boom range of motion prior to fabrication.</div>
 
 <h3 id="physical-prototype">Physical prototype</h3>
 
-<figure class=""><img src="/assets/img/2026/stability-commander/physical-prototype.jpeg" alt="Fabricated physical prototype boom and actuator hardware" /><figcaption>
-      Fabricated prototype used to check real linkage motion, actuator placement, and load-holding behavior against the CAD intent.
-
-    </figcaption></figure>
+<div class="fig"><a href="/assets/img/2026/stability-commander/physical-prototype.jpeg"><img src="/assets/img/2026/stability-commander/physical-prototype.jpeg" alt="Fabricated physical prototype boom and actuator hardware" /></a><br />Fabricated prototype used to check real linkage motion, actuator placement, and load-holding behavior against the CAD intent.</div>
 
 <h3 id="hardware-architecture">Hardware architecture</h3>
 
-<figure class=""><img src="/assets/img/2026/stability-commander/hardware-signals-flowchart.jpeg" alt="Flowchart of onboard hardware architecture and signal paths" /><figcaption>
-      Hardware and signal flow between sensors, MCU, actuator drivers, and power paths.
-
-    </figcaption></figure>
+<div class="fig"><a href="/assets/img/2026/stability-commander/hardware-signals-flowchart.jpeg"><img src="/assets/img/2026/stability-commander/hardware-signals-flowchart.jpeg" alt="Flowchart of onboard hardware architecture and signal paths" /></a><br />Hardware and signal flow between sensors, MCU, actuator drivers, and power paths.</div>
 
 <h3 id="visualization">Visualization</h3>
 
-<figure class=""><img src="/assets/img/2026/stability-commander/pygame-visualization.jpeg" alt="Pygame visualization of chassis motion, boom, and stability bounds" /><figcaption>
-      Interactive visualization tying vehicle kinematics and stability diagnostics to operators and debug scenarios.
-
-    </figcaption></figure>
+<div class="fig"><a href="/assets/img/2026/stability-commander/pygame-visualization.jpeg"><img src="/assets/img/2026/stability-commander/pygame-visualization.jpeg" alt="Pygame visualization of chassis motion, boom, and stability bounds" /></a><br />Interactive visualization tying vehicle kinematics and stability diagnostics to operators and debug scenarios.</div>
 
 <h2 id="links">Links</h2>
 
@@ -149,16 +267,13 @@
 
 <hr />
 
-<p><em>Capstone project — hardware focus: boom prototype, structural analysis, and mechanical validation.</em></p>]]></content><author><name>Leonard Chau</name><email>contact@leonardchau.com</email></author><category term="School" /><category term="Projects" /><category term="school-project" /><category term="capstone" /><category term="mechanical-engineering" /><category term="embedded-systems" /><category term="control-systems" /><category term="cad" /><category term="fabrication" /><category term="stm32" /><category term="matlab" /><category term="simulink" /><category term="python" /><category term="hardware-in-the-loop" /><category term="simulation" /><summary type="html"><![CDATA[Real-time telehandler stability control prototype tracking vehicle–load center of mass against the support polygon — STM32 embedded logic, MATLAB/Simulink HIL, Pygame visualization, and a fabricated scale-model boom.]]></summary></entry><entry><title type="html">MingKwai, Rediscovered - A Symposium on the Revolutionary Chinese Typewriter</title><link href="https://leonardchau.com/typewriters/history/events/mingkwai-rediscovered-symposium/" rel="alternate" type="text/html" title="MingKwai, Rediscovered - A Symposium on the Revolutionary Chinese Typewriter" /><published>2025-12-02T07:00:00-08:00</published><updated>2025-12-02T07:00:00-08:00</updated><id>https://leonardchau.com/typewriters/history/events/mingkwai-rediscovered-symposium</id><content type="html" xml:base="https://leonardchau.com/typewriters/history/events/mingkwai-rediscovered-symposium/"><![CDATA[<figure class=""><img src="/assets/img/mingkwai-symposium.jpg" alt="MingKwai Chinese Typewriter Symposium at Stanford University" /><figcaption>
-      
-
-    </figcaption></figure>
-
-<p>On December 2, 2025, I had the privilege of attending “MingKwai, Rediscovered” at Stanford University—a symposium exploring the origins, history, and lasting impact of one of the most revolutionary (and perhaps underappreciated) inventions in the history of Chinese information technology: the MingKwai Chinese Typewriter.</p>
+<p><em>Capstone project — hardware focus: boom prototype, structural analysis, and mechanical validation.</em></p>]]></content><author><name>Leonard</name></author><category term="School" /><category term="Projects" /><category term="school-project" /><category term="capstone" /><category term="mechanical-engineering" /><category term="embedded-systems" /><category term="control-systems" /><category term="cad" /><category term="fabrication" /><category term="stm32" /><category term="matlab" /><category term="simulink" /><category term="python" /><category term="hardware-in-the-loop" /><category term="simulation" /><summary type="html"><![CDATA[Real-time telehandler stability control prototype tracking vehicle–load center of mass against the support polygon — STM32 embedded logic, MATLAB/Simulink HIL, Pygame visualization, and a fabricated scale-model boom.]]></summary></entry><entry><title type="html">MingKwai, Rediscovered</title><link href="https://leonardchau.com/typewriters/history/events/mingkwai-rediscovered-symposium/" rel="alternate" type="text/html" title="MingKwai, Rediscovered" /><published>2025-12-02T07:00:00-08:00</published><updated>2025-12-02T07:00:00-08:00</updated><id>https://leonardchau.com/typewriters/history/events/mingkwai-rediscovered-symposium</id><content type="html" xml:base="https://leonardchau.com/typewriters/history/events/mingkwai-rediscovered-symposium/"><![CDATA[<p>On December 2, 2025, I had the privilege of attending “MingKwai, Rediscovered” at Stanford University—a symposium exploring the origins, history, and lasting impact of one of the most revolutionary (and perhaps underappreciated) inventions in the history of Chinese information technology: the MingKwai Chinese Typewriter.</p>
 
 <h2 id="a-remarkable-discovery">A Remarkable Discovery</h2>
 
 <p>The story begins with a discovery in a New York basement. The MingKwai Chinese Typewriter prototype, invented by Chinese-born author, translator, and cultural commentator Lin Yutang in the 1940s, was rediscovered in 2025 and entrusted to the Stanford University Libraries. This extraordinary machine, which represents a milestone in Chinese information technology, will now be used in research, exhibits, and academic programs at Stanford.</p>
+
+<!--more-->
 
 <p>The symposium was organized to celebrate the typewriter’s rediscovery and new home at Stanford, bringing together scholars and experts from across multiple disciplines to reintroduce the legendary MingKwai to the world. Dr. Thomas S. Mullaney, Professor of Chinese History at Stanford University, led a team of researchers and students in exploring the MingKwai’s historical, technological, and cultural significance.</p>
 
@@ -278,7 +393,7 @@
 
 <p>The fact that this prototype was discovered in a New York basement and is now at Stanford, being studied and celebrated, feels like a fitting next chapter in the story of a machine that was ahead of its time. With ongoing research, document releases, and reproduction efforts on the horizon, we’re witnessing the beginning of a new phase in understanding and appreciating Lin Yutang’s groundbreaking work. His legacy continues to influence how we interact with technology today, even if most people don’t realize it.</p>
 
-<p>I’m grateful to have been able to attend this symposium and learn about this remarkable piece of history. The MingKwai deserves to be remembered not just as a typewriter, but as one of the foundational inventions of modern human-computer interaction. I look forward to seeing how the research, documentation, and reproductions continue to illuminate this important chapter in the history of technology.</p>]]></content><author><name>Leonard Chau</name><email>contact@leonardchau.com</email></author><category term="typewriters" /><category term="history" /><category term="events" /><category term="typewriter" /><category term="mingkwai" /><category term="lin-yutang" /><category term="chinese-typing" /><category term="stanford" /><category term="history" /><category term="technology" /><summary type="html"><![CDATA[Reflections on attending the MingKwai symposium at Stanford, exploring the history and impact of Lin Yutang's revolutionary Chinese typewriter prototype.]]></summary></entry><entry><title type="html">My PhD Application Journey</title><link href="https://leonardchau.com/general/phd-applications/" rel="alternate" type="text/html" title="My PhD Application Journey" /><published>2025-11-24T02:00:00-08:00</published><updated>2025-11-24T02:00:00-08:00</updated><id>https://leonardchau.com/general/phd-applications</id><content type="html" xml:base="https://leonardchau.com/general/phd-applications/"><![CDATA[<p>I’m currently in the midst of applying to PhD programs, and I wanted to share a bit about my experience so far. This process has been both challenging and enlightening, and I thought it might be helpful (or at least interesting) to document what I’ve been going through.</p>
+<p>I’m grateful to have been able to attend this symposium and learn about this remarkable piece of history. The MingKwai deserves to be remembered not just as a typewriter, but as one of the foundational inventions of modern human-computer interaction. I look forward to seeing how the research, documentation, and reproductions continue to illuminate this important chapter in the history of technology.</p>]]></content><author><name>Leonard</name></author><category term="typewriters" /><category term="history" /><category term="events" /><category term="typewriter" /><category term="mingkwai" /><category term="lin-yutang" /><category term="chinese-typing" /><category term="stanford" /><category term="history" /><category term="technology" /><summary type="html"><![CDATA[Reflections on attending the MingKwai symposium at Stanford, exploring the history and impact of Lin Yutang's revolutionary Chinese typewriter prototype.]]></summary></entry><entry><title type="html">My PhD Application Journey</title><link href="https://leonardchau.com/general/phd-applications/" rel="alternate" type="text/html" title="My PhD Application Journey" /><published>2025-11-24T02:00:00-08:00</published><updated>2025-11-24T02:00:00-08:00</updated><id>https://leonardchau.com/general/phd-applications</id><content type="html" xml:base="https://leonardchau.com/general/phd-applications/"><![CDATA[<p>I’m currently in the midst of applying to PhD programs, and I wanted to share a bit about my experience so far. This process has been both challenging and enlightening, and I thought it might be helpful (or at least interesting) to document what I’ve been going through.</p>
 
 <h2 id="where-im-at">Where I’m At</h2>
 
@@ -330,7 +445,9 @@
 
 <p>If you’re also going through this process, know that you’re not alone. It’s stressful, time-consuming, and sometimes frustrating, but it’s also an opportunity to really think about what you want and where you’re going. And it’s okay to not be completely certain—I’m certainly not.</p>
 
-<p>I’ll update this post once I have more to share—whether that’s after submissions, after decisions, or whenever something interesting happens in this journey.</p>]]></content><author><name>Leonard Chau</name><email>contact@leonardchau.com</email></author><category term="General" /><category term="phd" /><category term="applications" /><category term="graduate-school" /><category term="academia" /><category term="personal" /><summary type="html"><![CDATA[An update on my PhD application process and what I've learned along the way.]]></summary></entry><entry><title type="html">HPWriter - An Idea for a Silent Digital Typewriter</title><link href="https://leonardchau.com/projects/hpwriter-project/" rel="alternate" type="text/html" title="HPWriter - An Idea for a Silent Digital Typewriter" /><published>2025-11-20T02:00:00-08:00</published><updated>2025-11-20T02:00:00-08:00</updated><id>https://leonardchau.com/projects/hpwriter-project</id><content type="html" xml:base="https://leonardchau.com/projects/hpwriter-project/"><![CDATA[<p>I’ve been kicking around an idea called <strong>HPWriter</strong> — a silent digital typewriter that would print on plain paper, possibly using an HP45 inkjet cartridge. Nothing here is built, committed, or even fully thought out yet; this is just the problem and the rough idea, written down so I don’t lose it.</p>
+<p>I’ll update this post once I have more to share—whether that’s after submissions, after decisions, or whenever something interesting happens in this journey.</p>]]></content><author><name>Leonard</name></author><category term="General" /><category term="phd" /><category term="applications" /><category term="graduate-school" /><category term="academia" /><category term="personal" /><summary type="html"><![CDATA[An update on my PhD application process and what I've learned along the way.]]></summary></entry><entry><title type="html">HPWriter: an idea for a silent typewriter</title><link href="https://leonardchau.com/projects/hpwriter-project/" rel="alternate" type="text/html" title="HPWriter: an idea for a silent typewriter" /><published>2025-11-20T02:00:00-08:00</published><updated>2025-11-20T02:00:00-08:00</updated><id>https://leonardchau.com/projects/hpwriter-project</id><content type="html" xml:base="https://leonardchau.com/projects/hpwriter-project/"><![CDATA[<p>I’ve been kicking around an idea called <strong>HPWriter</strong> — a silent digital typewriter that would print on plain paper, possibly using an HP45 inkjet cartridge. Nothing here is built, committed, or even fully thought out yet; this is just the problem and the rough idea, written down so I don’t lose it.</p>
+
+<!--more-->
 
 <h2 id="the-problem-that-started-it-all">The Problem That Started It All</h2>
 
@@ -346,7 +463,7 @@
 
 <h2 id="where-this-stands">Where This Stands</h2>
 
-<p>This is idea-stage only — no prototype, no finalized design, no timeline. If it turns into a real build, I’ll post actual progress instead of speculation.</p>]]></content><author><name>Leonard Chau</name><email>contact@leonardchau.com</email></author><category term="Projects" /><category term="hpwriter" /><category term="typewriter" /><category term="idea" /><summary type="html"><![CDATA[An early, unbuilt idea for a silent digital typewriter that would print on plain paper, and the problem that inspired it.]]></summary></entry><entry><title type="html">Welcome to My Engineering Blog</title><link href="https://leonardchau.com/general/welcome/" rel="alternate" type="text/html" title="Welcome to My Engineering Blog" /><published>2025-02-10T02:00:00-08:00</published><updated>2025-02-10T02:00:00-08:00</updated><id>https://leonardchau.com/general/welcome</id><content type="html" xml:base="https://leonardchau.com/general/welcome/"><![CDATA[<p>Welcome to my engineering blog and portfolio!</p>
+<p>This is idea-stage only — no prototype, no finalized design, no timeline. If it turns into a real build, I’ll post actual progress instead of speculation.</p>]]></content><author><name>Leonard</name></author><category term="Projects" /><category term="hpwriter" /><category term="typewriter" /><category term="idea" /><summary type="html"><![CDATA[An early, unbuilt idea for a silent digital typewriter that would print on plain paper, and the problem that inspired it.]]></summary></entry><entry><title type="html">Welcome to My Engineering Blog</title><link href="https://leonardchau.com/general/welcome/" rel="alternate" type="text/html" title="Welcome to My Engineering Blog" /><published>2025-02-10T02:00:00-08:00</published><updated>2025-02-10T02:00:00-08:00</updated><id>https://leonardchau.com/general/welcome</id><content type="html" xml:base="https://leonardchau.com/general/welcome/"><![CDATA[<p>Welcome to my engineering blog and portfolio!</p>
 
 <p>This site is built with <a href="https://jekyllrb.com/">Jekyll</a>, a static site generator. I’ll be using this space to:</p>
 
@@ -373,9 +490,9 @@
 <p>Feel free to explore the site using the navigation menu. You can:</p>
 
 <ul>
-  <li>Browse posts by <a href="/blog/tag/">tags</a></li>
+  <li>Browse posts by <a href="/blog/">tags</a></li>
   <li>View the <a href="/blog/">blog</a> for all posts</li>
   <li>Check out my <a href="/projects/">projects</a> page</li>
 </ul>
 
-<p>Thanks for visiting, and I hope you find something interesting here!</p>]]></content><author><name>Leonard Chau</name><email>contact@leonardchau.com</email></author><category term="General" /><category term="portfolio" /><category term="intro" /><summary type="html"><![CDATA[Welcome to my personal portfolio and engineering blog. This is where I'll share my projects, thoughts, and experiences.]]></summary></entry></feed>
+<p>Thanks for visiting, and I hope you find something interesting here!</p>]]></content><author><name>Leonard</name></author><category term="General" /><category term="portfolio" /><category term="intro" /><summary type="html"><![CDATA[Welcome to my personal portfolio and engineering blog. This is where I'll share my projects, thoughts, and experiences.]]></summary></entry></feed>

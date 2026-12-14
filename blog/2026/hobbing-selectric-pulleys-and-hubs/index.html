@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hobbing Selectric pulleys and hubs - Leonard's Workshop</title>
+<meta name="description" content="Cutting pulley and hub teeth for a modern T5 belt in an IBM Selectric, by rolling a virtual belt around the part.">
+<link rel="canonical" href="https://leonardchau.com/blog/2026/hobbing-selectric-pulleys-and-hubs/">
+<meta property="og:title" content="Hobbing Selectric pulleys and hubs">
+<meta property="og:description" content="Cutting pulley and hub teeth for a modern T5 belt in an IBM Selectric, by rolling a virtual belt around the part.">
+<meta property="og:url" content="https://leonardchau.com/blog/2026/hobbing-selectric-pulleys-and-hubs/">
+<meta property="og:image" content="https://leonardchau.com/assets/img/site/header.jpg">
+<link rel="alternate" type="application/atom+xml" title="Leonard's Workshop" href="/feed.xml">
+<link rel="stylesheet" href="/assets/css/main.css?v=1797237934">
+</head>
+<body>
+<div id="hd"><a href="/"><picture><source media="(max-width:640px)" srcset="/assets/img/site/header-phone.jpg"><img src="/assets/img/site/header.jpg" width="1100" height="118" alt="Leonard's Workshop: typewriters, parts for them, and whatever is on the bench"></picture></a></div>
+<div id="nav"><a href="/">Home</a><a href="/collections/typewriters/">Typewriters</a><a href="/projects/type-elements/typefaces/">Fonts</a><a href="/projects/">Projects</a><a href="/tools/">Charts</a><a href="/resume/">Resume</a><a href="/about/">About</a></div>
+<table id="lay"><tr><td id="m">
+<div class="pn"><a href="/blog/2026/proton-321/">&laquo; PROTON 321: a hidden network player for a Proton 320 clock radio</a> | <a href="/">Main</a>
+</div>
+<div class="date">December 13, 2026</div>
+<h2>Hobbing Selectric pulleys and hubs</h2>
+
+<p>The IBM Selectric has a small toothed belt inside with a 3/16” pitch. I’m replacing that belt with a standard T5 belt, which has a 5 mm pitch. A different pitch needs different teeth, so I’m also making a new 8-tooth pulley and a new 29-tooth hub to match.</p>
+
+<h2 id="letting-the-belt-cut-the-teeth">Letting the belt cut the teeth</h2>
+
+<p>In a machine shop, a gear tooth can be cut by hobbing: the cutter and the blank turn together, and the tooth shape comes out of that motion. I did the same thing in OpenSCAD, with no metal involved.</p>
+
+<p>The cutter is a straight rack shaped like the belt’s teeth. The code rolls it around a round blank in small steps and subtracts it each time. What’s left is a pulley tooth the belt can roll into and out of. I don’t have to draw the curve, only describe the belt.</p>
+
+<p><img src="/assets/img/2026/hobbing/hobbing.gif" alt="The virtual hob cutting a pulley" /></p>
+
+
+
+<h2 id="from-a-thousand-tiny-cuts-to-a-clean-curve">From a thousand tiny cuts to a clean curve</h2>
+
+<p>The raw result is made of many short straight lines, which is a poor thing to hand to a machine shop. I used to trace over it by hand in Fusion. Now a script does it: it runs the hob at 256 steps per tooth, then fits one smooth curve to each side of the tooth. The fit is within 0.0015 mm on the pulley and 0.003 mm on the hub, and the pulley trace takes about seven seconds.</p>
+
+<p>Those curves go into SolidCraft, where the rest of the part gets built around them. The small rounding on the tooth tips is added there too.</p>
+
+<h2 id="the-bumpy-one">The bumpy one</h2>
+
+<p>I printed an earlier pulley in carbon fiber PLA and rolled the belt on it. It felt a bit bumpy. The reason turned out to be simple: I had made the cutter exactly the size of the belt tooth, so there was no clearance at all. I made the grooves wider.</p>
+
+<p><img src="/assets/img/2026/hobbing/groove.gif" alt="Old groove and wider groove" /></p>
+
+<h2 id="measuring-the-real-belt">Measuring the real belt</h2>
+
+<p>Up to then I was trusting the textbook T5 shape. So I stood the belt on its edge on an Epson V600 flatbed scanner, put a steel ruler next to it, and scanned it at 1600 dpi. A script straightened out the loop and measured 18 of its 58 teeth.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>T5 standard</th>
+      <th>My belt</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Tooth height</td>
+      <td>1.20 mm</td>
+      <td>about 1.16 mm</td>
+    </tr>
+    <tr>
+      <td>Tooth tip width</td>
+      <td>1.80 mm</td>
+      <td>1.80 mm</td>
+    </tr>
+    <tr>
+      <td>Tooth angle</td>
+      <td>40°</td>
+      <td>about 37°</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The real teeth are slightly slimmer than the book says. The scan also shows the line where the cord runs inside the belt, which is what sets the true pitch diameter.</p>
+
+<p><img src="/assets/img/2026/hobbing/tooth.gif" alt="My belt against the T5 standard" /></p>
+
+<h2 id="where-it-stands">Where it stands</h2>
+
+<p><strong>Pulley:</strong> the current design, Rev F, is meant to be machined in brass. Its grooves are 1.3 mm deep, and the inside corners are round enough for a 1.2 mm end mill. By calculation the belt fits about as loosely as it would on a catalog T5 pulley. <strong>Rev F has not been made or tested.</strong> The bumpy print was an older version.</p>
+
+<p><strong>Hub:</strong> the 29-tooth hub is designed, along with the jigs and drivers that press it on and off. My earlier printed hubs slid on by hand, which is too loose, so I made the bore smaller. <strong>The new bore has not been printed or tested yet.</strong></p>
+
+<p>I also scanned the original belt and pulley. IBM’s fit is snugger than mine: about 0.12 mm of space on each side of a belt tooth, against about 0.27 mm in my design. Its wall between the grooves and the bore is only about 0.36 mm thick.</p>
+
+<p>Next: get the parts made, roll the belt on the brass pulley, and press on a hub.</p>
+
+<div class="by">Posted by Leonard in <a href="/topics/typewriter-parts/">Typewriter Parts</a> | <a href="/blog/2026/hobbing-selectric-pulleys-and-hubs/">Permalink</a> | <a href="mailto:contact@leonardchau.com?subject=Hobbing%20Selectric%20pulleys%20and%20hubs">Email me about this</a></div>
+
+
+</td><td id="s"><div class="bar">About</div><div class="bx">I'm Leonard, a mechanical engineer. I collect typewriters and make parts for them. <a href="/about/">More</a></div>
+<div class="bar">Recent entries</div><div class="bx"><a href="/blog/2026/hobbing-selectric-pulleys-and-hubs/">Hobbing Selectric pulleys and hubs</a><br><a href="/blog/2026/proton-321/">PROTON 321</a><br><a href="/blog/2026/type-elements-in-the-browser/">Type Elements, now in your browser</a><br><a href="/blog/2026/stability-commander/">Stability COMmander</a><br><a href="/typewriters/history/events/mingkwai-rediscovered-symposium/">MingKwai, Rediscovered</a><br><a href="/projects/hpwriter-project/">HPWriter</a><br></div>
+<div class="bar">From the collection</div><div class="bx c"><a href="/collections/typewriters/harris-visible-no-4-19149/"><img src="/assets/img/2026/typewriters/harris-visible-no-4-19149/small.jpg" width="168" alt="Harris Visible no. 4 typewriter"></a><br><a href="/collections/typewriters/harris-visible-no-4-19149/">Harris Visible no. 4</a><br><a href="/collections/typewriters/">See all 68</a></div>
+<div class="bar">Categories</div><div class="bx"><a href="/topics/typewriter-parts/">Typewriter Parts</a> (2)<br><a href="/topics/electronics/">Electronics</a> (1)<br><a href="/topics/other-projects/">Other Projects</a> (1)<br><a href="/topics/typewriters/">Typewriters</a> (1)<br><a href="/topics/ideas/">Ideas</a> (1)<br></div>
+<div class="bar">Archives</div><div class="bx"><a href="/archive/december-2026/">December 2026</a><br><a href="/archive/october-2026/">October 2026</a><br><a href="/archive/may-2026/">May 2026</a><br><a href="/archive/december-2025/">December 2025</a><br><a href="/archive/november-2025/">November 2025</a><br></div>
+<div class="bar">My other sites</div><div class="bx"><a href="https://type-elements.leonardchau.com/">Type Elements</a><br><a href="https://leonardchau.com/Digitype/">Digitype</a><br><a href="https://leonardchau.com/typewriters-patents/">Typewriters &amp; Patents</a><br><a href="https://github.com/dairyking98">GitHub</a></div>
+<div class="bx"><a class="xml" href="/feed.xml">XML</a> <a href="/feed.xml">RSS feed</a></div>
+</td></tr></table>
+<div id="ft">Last updated December 14, 2026</div>
+</body>
+</html>
