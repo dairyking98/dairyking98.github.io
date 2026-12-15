@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "Wavelength / Color Chart"
+section: /reference/
 permalink: /wavelength-color-chart/
 description: Interactive visible-light wavelength to color chart, built from real CIE 1931 color-matching data
 author_profile: false

@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "Thread Size Chart"
+section: /reference/
 permalink: /thread-size-chart/
 description: Interactive thread size chart for American (Unified) and Metric threads
 author_profile: false

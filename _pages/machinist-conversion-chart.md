@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "Machinist Conversion Chart"
+section: /reference/
 permalink: /machinist-conversion-chart/
 description: Interactive conversion chart for fractions, inches, millimeters, letter/number drills, and sheet/wire gauge
 author_profile: false

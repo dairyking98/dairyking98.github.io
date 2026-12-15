@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "Clearance Hole Chart"
+section: /reference/
 permalink: /clearance-hole-chart/
 description: Inch and metric screw clearance holes in close, normal, and loose fits, with a GD&T positional tolerance calculator
 author_profile: false

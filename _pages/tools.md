@@ -2,7 +2,7 @@
 layout: single
 title: "Tools"
 permalink: /tools/
-description: Free programs for typewriter people (Type Elements, Digitype, Typewriters & Patents) and shop charts for threads, clearance holes, drill sizes and conversions.
+description: Free programs for typewriter people - Type Elements, Digitype and Typewriters & Patents.
 ---
 
 Things I made because I needed them, free to use. The programs run in your browser; nothing is uploaded.
@@ -22,9 +22,4 @@ The typewriter's history through its patents: over 10,000 from the US, Germany a
 <a href="/typewriters-patents/">Search the library</a> · <a href="/projects/typewriters-patents/">How it was made</a></td></tr>
 </table>
 
-#### Shop charts
-
-- [Thread sizes](/thread-size-chart/), inch and metric, with tap and clearance drills
-- [Clearance holes](/clearance-hole-chart/), with a position tolerance calculator
-- [Fractions, decimals, mm, drill and gauge sizes](/machinist-conversion-chart/)
-- [Wavelength and color](/wavelength-color-chart/)
+Shop charts and other look-up tables are under [Reference](/reference/).

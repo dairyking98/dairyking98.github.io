@@ -4,5 +4,6 @@ main:
   - {title: "Fonts", url: /projects/type-elements/typefaces/}
   - {title: "Projects", url: /projects/}
   - {title: "Tools", url: /tools/}
+  - {title: "Reference", url: /reference/}
   - {title: "Resume", url: /resume/}
   - {title: "About", url: /about/}
