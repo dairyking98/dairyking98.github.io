@@ -47,7 +47,8 @@ Initiated Spring 2025 | Vice President, Spring 2025 – Spring 2026
 
 ## Experience
 
-**Mechanical Engineer I** | *Lam Research, Tualatin OR* | October 2026 – Present
+**Mechanical Engineer** | *Lam Research, Tualatin OR* | October 2026 – Present
+- Mechanical engineering for electrochemical deposition (ECD) equipment
 
 **Bioengineering Undergraduate Researcher** | *San Francisco State University* | Fall 2024 – August 2026
 - Provided mechanical and experimental hardware support for automated imaging platforms used in biological research
