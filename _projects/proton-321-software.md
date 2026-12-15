@@ -28,7 +28,7 @@ With the radio off but the switch left on AM, the board stays awake and listens:
 
 There are two ways to turn it off. **Turn off** switches the radio off but keeps the board awake, so the page, my server and the alarms can still reach it. **Shut down** leaves the radio alone and does what a tap to real AM does: a falling chime, the relay hands back to the radio's own AM, and the board cuts its own power. Nothing can reach it after that; it comes back on the next press of ON or a tap to FM and back, as the player again.
 
-With the board unpowered the radio works exactly as it did before. The relay rests open, so the audio wire is cut off from the audio board and the AM stage isn't quieted, the button circuits sit open, and nothing transmits. What stays connected is passive: about 100 kΩ of sensing resistors on the supply and the AM line, and the capacitor that wakes the board for about 2 seconds when the switch lands on AM.
+With the board switched off its relay is open and its transistors are off, so the radio works as stock: the audio wire is cut off from the audio board, the AM stage isn't quieted, the button circuits sit open, and nothing transmits. Only sense resistors stay connected, drawing about a tenth of a milliamp, and the board wakes for a couple of seconds when the radio is plugged in or moved to AM. In the simulation the open relay contact changes the AM sound by less than a thousandth of a dB.
 
 Two short chimes tell the modes apart, since nothing on the radio can show it: a rising one when the board starts, a falling one before it hands over to real AM. Both can be switched off.
 
