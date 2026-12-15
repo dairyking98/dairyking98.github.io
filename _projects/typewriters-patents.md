@@ -46,7 +46,8 @@ that zooms, pans and rotates.
 
 ## How it was made
 
-The patents came from Google Patents, DEPATISnet (the German patent office) and J-PlatPat (the Japanese one, where
+The US patents started from the Typewriter Database's list (from Dirk Schumann's "Patentbase" DVD); their text and
+drawings, and the German and Japanese patents, came from Google Patents, DEPATISnet (the German patent office) and J-PlatPat (the Japanese one, where
 all 566 typewriter documents had to be downloaded by hand). The machines came from Leonhard Dingwerth's *Kleines Lexikon
 historischer Schreibmaschinen* (1997) and collectors' sources. I did the work with Claude, an AI assistant: every patent
 got a reading card from its text, OCR or translation, the Japanese ones were read twice (OCR and an AI transcription,
