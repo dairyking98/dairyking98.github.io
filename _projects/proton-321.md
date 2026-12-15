@@ -57,13 +57,28 @@ I found mine in a thrift store. It looked cool, so I bought it and started readi
 
 {% include figure image_path="assets/img/2026/proton/wiring.png" alt="Wiring diagram, radio to board" caption="The nine wires. Red goes through the relay, green presses the radio's buttons. Click for full size." %}
 
-{% include figure image_path="assets/img/2026/proton/schematic-rev-i.png" alt="Schematic of rev I" caption="The whole schematic. Click for full size, or get the <a href='/assets/img/2026/proton/schematic-rev-i.pdf'>PDF</a>." %}
-
 {% include figure image_path="assets/img/2026/proton/rev-a-vs-rev-i.jpg" alt="Rev A next to rev I" caption="Rev A, the first try, next to rev I." %}
 
 {% include figure image_path="assets/img/2026/proton/flow-history.png" alt="Timeline from rev A to the order" caption="Two days, start to order." %}
 
 {% include figure image_path="assets/img/2026/proton/rev-i-angled-back.jpg" alt="Back of the rev I board" caption="The back, with the wire list and a signature for whoever opens the radio next." %}
+
+## Schematic
+
+The whole board in five parts, every connection drawn as a wire. Blue = wires to the radio, orange = ESP32 pins. Click any part for full size.
+
+{% include figure image_path="assets/img/2026/proton/wired-power.png" alt="Schematic part 1: power" caption="1. Power: an AM press starts the board, the ESP32 keeps it on." %}
+
+{% include figure image_path="assets/img/2026/proton/wired-sense.png" alt="Schematic part 2: sense" caption="2. Sense: is the radio on, is AM selected." %}
+
+{% include figure image_path="assets/img/2026/proton/wired-buttons.png" alt="Schematic part 3: ON and OFF presses" caption="3. Pressing the radio's own ON and OFF." %}
+
+{% include figure image_path="assets/img/2026/proton/wired-audio.png" alt="Schematic part 4: audio and relay" caption="4. Audio and relay: the stream goes in, the AM stage goes quiet." %}
+
+{% include figure image_path="assets/img/2026/proton/wired-esp32.png" alt="Schematic part 5: ESP32 and microphone" caption="5. ESP32-S3, microphone and audio board straps." %}
+
+{% include figure image_path="assets/img/2026/proton/schematic-rev-i.png" alt="KiCad schematic sheet of rev I" caption="The original KiCad sheet, which joins parts by net name instead of wires. <a href='/assets/img/2026/proton/schematic-rev-i.pdf'>PDF</a>." %}
+
 
 ## Tests on the real radio (December 13, 2026)
 
