@@ -66,7 +66,7 @@ custom faces below.
 </div>
 
 Want an element in one of these, or a typeface that isn't here? [Get in touch](/contact/). The elements themselves are
-made with [Type Elements](https://type-elements.leonardchau.com/app/), and some of these faces were digitized from old
+made with [Type Elements](/Type-Elements/app/), and some of these faces were digitized from old
 type samples with [Digitype](/projects/digitype/).
 
 <style>

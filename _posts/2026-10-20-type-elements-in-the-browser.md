@@ -12,12 +12,12 @@ topic: "Typewriter Parts"
 [Type Elements](/projects/type-elements/) makes replacement type elements for antique typewriters: Blickensderfer typewheels, IBM Selectric and Composer typeballs, Hammond shuttles and more, generated from any font and printed in resin. As of this week, the whole thing runs in a web browser:
 
 <div class="notice--success">
-  <strong><a href="https://type-elements.leonardchau.com/app/">type-elements.leonardchau.com/app</a></strong>: pick a machine and a font, arrange the layout, preview the element in 3D and download the STL.
+  <strong><a href="/Type-Elements/app/">type-elements.leonardchau.com/app</a></strong>: pick a machine and a font, arrange the layout, preview the element in 3D and download the STL.
 </div>
 
 <!--more-->
 
-![Type Elements: any font, cut into a working typeball, wheel or shuttle](https://type-elements.leonardchau.com/assets/og/type-elements-card.png)
+![Type Elements: any font, cut into a working typeball, wheel or shuttle](/Type-Elements/assets/og/type-elements-card.png)
 
 ## Why a web app
 
@@ -50,6 +50,6 @@ A few smaller things took longer than expected to get right. The progress bar le
 
 ## What's next
 
-The defaults are tuned for the printer I've been using. A Formlabs Form Studio 1 arrives in January, and I'll be printing and testing every machine on it and folding what I learn back into the defaults. Several things are still open, listed honestly on the [limitations page](https://type-elements.leonardchau.com/limitations/): the Hammond index legend doesn't show the math row yet, and the split shuttle has no math version until I can measure a real one.
+The defaults are tuned for the printer I've been using. A Formlabs Form Studio 1 arrives in January, and I'll be printing and testing every machine on it and folding what I learn back into the defaults. Several things are still open, listed honestly on the [limitations page](/Type-Elements/limitations/): the Hammond index legend doesn't show the math row yet, and the split shuttle has no math version until I can measure a real one.
 
 As always, it's free to use and the pipeline is [open source](https://github.com/dairyking98/Type-Elements). Print a wheel for your own machine, or for someone in your restoration club. If something breaks, or you have a machine that isn't covered, [open an issue](https://github.com/dairyking98/Type-Elements/issues) or get in touch.
