@@ -41,6 +41,15 @@ ul{margin:5px 0 9px;padding-left:24px}
 #ft{border-top:1px solid #8c7a45;text-align:center;font-size:10px;color:#666;padding:8px}
 
 #nav a.in{color:#b01c1c}
+#subnav{background:#efe6c8;border-bottom:1px solid #c8b67f;padding:2px 12px;font-size:92%}
+#subnav a,#subnav b{padding:0 8px;border-right:1px solid #c8b67f;color:#3a2410}
+#subnav :last-child{border:0}
+#subnav b{color:#b01c1c}
+#subnav .t{font-weight:bold;color:#6b5a2e;padding-right:4px}
+table.tools{border-collapse:collapse;width:100%;margin:8px 0 14px}
+table.tools td{border-top:1px dotted #c8b67f;padding:10px 8px;vertical-align:top}
+table.tools td.ti{width:170px}
+table.tools td.ti img{display:block;max-width:160px;height:auto;border:1px solid #8c7a45;background:#fff}
 h1{font-size:18px}h3{font-size:12px;margin:14px 0 2px}
 .date+h2,h2:first-child{font-size:18px}
 #m h2[id]{font:bold 13px/1.4 Verdana,"DejaVu Sans",Geneva,sans-serif;color:#222;margin:18px 0 2px}
@@ -71,6 +80,10 @@ iframe{max-width:100%;border:1px solid #999}
   h4{font-size:16px}
   #nav{padding:4px;background:#e6dbb8}
   #nav a,#nav b{display:inline-block;padding:8px 9px;line-height:1.2}
+  #subnav{padding:3px 4px}
+  #subnav a,#subnav b,#subnav .t{display:inline-block;padding:7px 8px;line-height:1.2}
+  table.tools td.ti{width:96px}
+  table.tools td.ti img{max-width:90px}
   .x{display:none}
   .w td{padding:8px 6px}
   #m ul li{margin-bottom:8px}}

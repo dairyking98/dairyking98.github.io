@@ -3,6 +3,6 @@ main:
   - {title: "Typewriters", url: /collections/typewriters/}
   - {title: "Fonts", url: /projects/type-elements/typefaces/}
   - {title: "Projects", url: /projects/}
-  - {title: "Charts", url: /tools/}
+  - {title: "Tools", url: /tools/}
   - {title: "Resume", url: /resume/}
   - {title: "About", url: /about/}
