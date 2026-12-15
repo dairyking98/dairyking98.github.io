@@ -12,7 +12,7 @@ category: electronics
 
 Diary posts: [PROTON 321: a hidden network player for a Proton 320 clock radio](/blog/2026/proton-321/)
 
-{% include figure image_path="assets/img/2026/proton/rev-i-angled.jpg" alt="PROTON 321 rev I with its parts" caption="Rev I with its parts. 3D render, not a photo. The ESP32 and audio board plug into the empty rows." %}
+{% include figure image_path="assets/img/2026/proton/proton-320-as-found.jpg" alt="Proton 320 clock radio with a Goodwill price sticker" caption="The radio as I found it, before the recap." %}
 
 ## The radio
 
@@ -45,6 +45,9 @@ I found mine in a thrift store. It looked cool, so I bought it and started readi
 - If the board dies, the radio is a normal Proton 320 again.
 
 ## The board
+
+{% include figure image_path="assets/img/2026/proton/rev-i-angled.jpg" alt="PROTON 321 rev I with its parts" caption="Rev I with its parts. 3D render, not a photo. The ESP32 and audio board plug into the empty rows." %}
+
 
 - 73 x 72 mm, two layers, ordinary through-hole parts, curved copper like old hand-taped boards.
 - An ESP32-S3 module, a small I2S audio board, a MEMS microphone, a 5 V converter and one relay.
