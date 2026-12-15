@@ -47,11 +47,13 @@ Initiated Spring 2025 | Vice President, Spring 2025 – Spring 2026
 
 ## Experience
 
-**Bioengineering Undergraduate Researcher** | *San Francisco State University* | Fall 2024 – Present
-- Provide mechanical and experimental hardware support for automated imaging platforms used in biological research
-- Design, fabricate, and modify custom mechanical components and fixtures through iterative design-build cycles
-- Serve as primary troubleshooting resource for mechanical, electromechanical, and automation failures
-- Collaborate directly with biologists to translate experimental needs into engineering solutions
+**Mechanical Engineer I** | *Lam Research, Tualatin OR* | October 2026 – Present
+
+**Bioengineering Undergraduate Researcher** | *San Francisco State University* | Fall 2024 – August 2026
+- Provided mechanical and experimental hardware support for automated imaging platforms used in biological research
+- Designed, fabricated, and modified custom mechanical components and fixtures through iterative design-build cycles
+- Served as primary troubleshooting resource for mechanical, electromechanical, and automation failures
+- Collaborated directly with biologists to translate experimental needs into engineering solutions
 
 **Center for Cellular Construction (NSF) Summer Course** | *San Francisco State University* | August 2025
 - Selected for NSF-funded intensive course on rapid development of robotic and automated microscopy systems
@@ -62,8 +64,8 @@ Initiated Spring 2025 | Vice President, Spring 2025 – Spring 2026
 - Designed and fabricated tensegrity structure prototypes using steel, elastic elements, Kevlar, and wood
 - Evaluated mechanical behavior through hands-on assembly and informal load testing
 
-**Engineering Machine Shop Assistant** | *San Francisco State University* | September 2024 – Present
-- Support 5–10 project teams and 30+ students per semester on mills, lathes, welding, 3D printers, laser cutters, and waterjet
+**Engineering Machine Shop Assistant** | *San Francisco State University* | September 2024 – August 2026
+- Supported 5–10 project teams and 30+ students per semester on mills, lathes, welding, 3D printers, laser cutters, and waterjet
 - Trained and mentored 5 junior assistants on equipment operation, DFM, tolerance analysis, and shop safety
 - Authored SOPs, equipment guides, and safety documentation
 
