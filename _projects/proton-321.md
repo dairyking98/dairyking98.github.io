@@ -18,7 +18,7 @@ Diary posts: [PROTON 321: a hidden network player for a Proton 320 clock radio](
 
 The Proton 320 came out in the early 1980s and was sold as a luxury clock radio. It cost about $100 when ordinary clock radios cost about $25. It is all black, heavy, with a built-in transformer, and has a blue-green fluorescent display, two alarms, an alarm that fades in, a display that dims in the dark, and separate bass and treble. A 4 inch speaker gives it more bass than you expect from a clock radio. It was made in Taiwan.
 
-I wanted one when they were new and never bought one, because they were so expensive. Now I have one.
+I found mine in a thrift store. It looked cool, so I bought it and started reading about it. It wasn't playing well, and the cause turned out to be old capacitors, so I recapped it. Once that was done I had an idea: put my own radio station on it, without cutting into it, while keeping the analog parts and everything the radio already does.
 
 ## The recap (December 12, 2026)
 
