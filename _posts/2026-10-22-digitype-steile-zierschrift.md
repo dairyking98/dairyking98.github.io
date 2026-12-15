@@ -9,10 +9,11 @@ categories: Projects
 topic: "Typewriter Parts"
 ---
 
-Steile Zierschrift is a decorative typewriter face from Raro, the German type maker. As far as I know it only survives as
-printed samples: a few lines in old Raro type catalogues. I wanted it as a font, so I could cut it into
-[type elements](/projects/type-elements/) and type with it again. This is how that went, and why the idea I started with
-is not the one that made the font.
+Digitype started with an idea I called the seed: shrink each letter down to its skeleton, then grow it back clean. What
+actually made a good font was much plainer: find every clean impression of a letter, line them up, and average them.
+
+This is how I digitized Steile Zierschrift, a decorative Raro typewriter face, from old type catalogue scans, how
+averaging got the best letterforms out of them, and why the seed came out worse than a clean average of good input.
 
 <!--more-->
 
@@ -80,14 +81,10 @@ I use the Average font. The Seed font stays as a comparison.
 ## Filling in what the scans don't have
 
 76 characters isn't a typewriter keyboard. The catalogues never show `#`, `@`, `&` and most punctuation. Digitype can take
-a clean picture of a character in place of scans, so the first version filled those from another digitization of the
+a clean picture of a character in place of scans, so I filled those from another digitization of the
 same face, cut to the scanned letters' size and stroke.
 
-*Update, December 2:* version 4 has 213 characters, enough for a US typewriter keyboard plus German and most accented
-Latin letters. The scanned Average font is the standard: none of its glyphs were changed. The new characters are built
-from its own parts wherever possible (its scanned accents and dots, its strokes at its stroke width). A handful of
-symbols are redrawn from other digitizations and re-stroked to match. It's on my
-[list of typefaces for type elements](/projects/type-elements/typefaces/#steile-zierschrift).
+It's on my [list of typefaces for type elements](/projects/type-elements/typefaces/#steile-zierschrift).
 
 ## Where this could go (maybe)
 

@@ -57,8 +57,7 @@ in [How it works](https://leonardchau.com/Digitype/how-it-works.html).
 ## In use: Steile Zierschrift
 
 **Steile Zierschrift**, a decorative Raro typewriter face, was made with it from 676 impressions of 76 characters in
-Raro type catalogue scans (81 of them of the letter *e*). The scanned Average font is the standard; version 4 adds
-characters built from its own parts, 213 in all. It is on the list of
+Raro type catalogue scans (81 of them of the letter *e*). It is on the list of
 [typefaces for type elements](/projects/type-elements/typefaces/#steile-zierschrift), and the fonts Digitype makes go
 straight into [Type Elements](/projects/type-elements/) to be cut into typewheels, typeballs and slugs.
 
