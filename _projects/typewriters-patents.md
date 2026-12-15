@@ -22,7 +22,7 @@ plain-English summary, linked to the machines, inventors, companies and mechanis
 
 ## What's in it
 
-| | |
+| What | How much |
 |---|---|
 | **Patents** | 10,518: 6,269 US, 3,932 German, 317 Japanese, each with a summary, and drawings for the US ones (16,516 sheets) |
 | **Machines** | 1,074 from 18 countries, with makers, years, prices and features |
