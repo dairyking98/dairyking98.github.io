@@ -12,6 +12,8 @@ category: electronics
 
 Diary posts: [PROTON 321: a hidden network player for a Proton 320 clock radio](/blog/2026/proton-321/), [From a service manual to a simulated radio](/blog/2026/proton-320-service-manual-to-simulation/)
 
+The ESP32 program, with diagrams and what comes out of the speaker: [PROTON 321: the software](/projects/proton-321/software/)
+
 {% include figure image_path="assets/img/2026/proton/proton-320-as-found.jpg" alt="Proton 320 clock radio with a Goodwill price sticker" caption="The radio as I found it, before the recap." %}
 
 ## The radio
