@@ -39,7 +39,7 @@ The sheets didn't stop me from pulling a wrong capacitor once. Since then I chec
 
 Some questions came up during the recap that a simulation could answer:
 
-- **Is R807 too small?** There were heat marks around this resistor, which feeds the clock all the time. Simulated, it burns 0.16 to 0.35 W depending on the transformer voltage, and it is a 1/4 W part. A 1 W resistor is next on the parts list. Other 320 owners report the same brown marks.
+- **Is R807 too small?** There were heat marks around this resistor, which feeds the clock all the time. Simulated, it burns 0.16 to 0.35 W depending on the transformer voltage, and it is a 1/4 W part. A 1 W resistor is on order. Other 320 owners report the same brown marks.
 - **Does C603 matter?** I had put a 4.7 µF where the manual says 10 µF. It only sets how fast the sound fades in at switch-on: 2.75 s instead of 3.4 s. It stays.
 - **What should the meter read?** Before testing for the board, we worked out the volts to expect at each test point.
 
