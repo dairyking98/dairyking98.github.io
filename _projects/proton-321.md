@@ -110,7 +110,7 @@ How loud the stream is against the radio's own stations, for each software level
 
 {% include figure image_path="assets/img/2026/proton/levels.png" alt="Chart of speaker power against volume knob position" caption="Solid: the stream at five software levels. Dashed: FM and AM, at levels I still have to measure." %}
 
-At the software's default level (33%) the stream is louder than FM and drives the amplifier into clipping from about a third of the knob. A lower default, around 15%, should match FM and keeps the whole knob usable. Turning the level down in software costs nothing audible: the audio board's noise stays about 90 dB below the music even then. The level can be set on the radio's web page, so I'll match it to FM by ear once it's built.
+At the software's default level (33%) the stream comes out louder than FM: about 3 dB above a loud FM station and 12 dB above a quiet one. Between 10 and 20% it matches FM, so the default should come down to about 15%. Distortion is not the problem: even at 33% the amplifier only clips near full volume. Turning the level down in software costs nothing audible: the audio board's noise stays about 90 dB below the music even then. The level can be set on the radio's web page, so I'll match it to FM by ear once it's built.
 
 ## Tests on the real radio (December 13, 2026)
 
