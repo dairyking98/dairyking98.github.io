@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Digitype - Typewriter Type Samples to Fonts - Leonard's Workshop</title>
-<meta name="description" content="Turn scans of typewriter type samples, dirty, skewed and at any resolution, into clean monospaced fonts. Label where each character is; Digitype averages every impression, traces it and rebuilds it...">
+<meta name="description" content="Turn scans of typewriter type samples, dirty, skewed and at any resolution, into clean monospaced fonts. Label where each character is; Digitype averages every impression of each character and trac...">
 <link rel="canonical" href="https://leonardchau.com/projects/digitype/">
 <meta property="og:title" content="Digitype - Typewriter Type Samples to Fonts">
-<meta property="og:description" content="Turn scans of typewriter type samples, dirty, skewed and at any resolution, into clean monospaced fonts. Label where each character is; Digitype averages every impression, traces it and rebuilds it...">
+<meta property="og:description" content="Turn scans of typewriter type samples, dirty, skewed and at any resolution, into clean monospaced fonts. Label where each character is; Digitype averages every impression of each character and trac...">
 <meta property="og:url" content="https://leonardchau.com/projects/digitype/">
 <meta property="og:image" content="https://leonardchau.com/assets/img/site/header.jpg">
 <link rel="alternate" type="application/atom+xml" title="Leonard's Workshop" href="/feed.xml">
-<link rel="stylesheet" href="/assets/css/main.css?v=1797311065">
+<link rel="stylesheet" href="/assets/css/main.css?v=1797311912">
 </head>
 <body>
 <div id="hd"><a href="/"><picture><source media="(max-width:640px)" srcset="/assets/img/site/header-phone.jpg"><img src="/assets/img/site/header.jpg" width="1100" height="118" alt="Leonard's Workshop: typewriters, parts for them, and whatever is on the bench"></picture></a></div>
@@ -30,29 +30,62 @@ strike drop out, traces the result and builds a monospaced font.</p>
 
 <p><img src="https://leonardchau.com/Digitype/assets/results.jpg" alt="Test type in the two generated fonts, and glyphs averaged, traced and regrown" /></p>
 
-<h2 id="how-it-works-a-sinking-island">How it works: a sinking island</h2>
+<h2 id="how-it-works">How it works</h2>
 
-<p>Lower each letter into water a little at a time. The shoreline at each level is the letter thinned by that much; where
-shore from two sides meets and goes under, it leaves a trail. The trail, plus the depth at which each point of it went
-under, is the letter’s <em>seed</em>, and a disc of that radius at every trail point gives the letter back exactly.</p>
+<ol>
+  <li><strong>Label.</strong> Draw a box around a line of type and type what it says. Digitype splits the line into fixed-pitch cells,
+fits the baseline (following lines that drift or wave), and cuts out every impression of every character, with its
+dots and accents.</li>
+  <li><strong>Average.</strong> All the impressions of a character are scaled to one size, lined up to a fraction of a pixel, and
+averaged. Ink spread, weak strikes and dirt are different in every impression and fade; the letter is the same in
+every one and stays. With three or more samples, one that doesn’t match the rest is left out.</li>
+  <li><strong>Trace.</strong> The outline is drawn where at least half the samples have ink. That is the glyph.</li>
+  <li><strong>Font.</strong> Every glyph goes into a monospaced font, one cell per character, placed as it was typed.</li>
+</ol>
 
-<p>The seed is where the cleanup happens. Specks and edge fuzz leave short, shallow trails that get pruned; ink blobs are
-bumps in an otherwise steady stroke depth. From the seeds the whole alphabet can be standardized (one stem width, true
-verticals, a shared baseline and x-height) and grown back, faithfully or lighter, bolder or monoline. The full write-up
-is in <a href="https://leonardchau.com/Digitype/how-it-works.html">How it works</a>.</p>
+<p>Characters the scans never show can come from a clean picture instead (cleaned up, drawn, or from another source),
+sized to match the face.</p>
 
-<h2 id="in-use">In use</h2>
+<p><img src="https://leonardchau.com/Digitype/assets/label.jpg" alt="Labelling in Digitype: a box around a line of type, and what it says" /></p>
 
-<p><strong>Steile Zierschrift</strong>, a decorative Raro typewriter face, was made with it, starting from scans of Raro type
-catalogues and extended to over 200 characters. It is on the list of
-<a href="/projects/type-elements/typefaces/#steile-zierschrift">typefaces for type elements</a>, and the fonts Digitype makes go straight into
-<a href="/projects/type-elements/">Type Elements</a> to be cut into typewheels, typeballs and slugs.</p>
+<h2 id="the-seed-the-idea-it-started-from">The seed: the idea it started from</h2>
+
+<p>Digitype began as a different idea. Lower each letter into water a little at a time; where the shore from two sides
+meets and goes under, it leaves a trail, and the depth where each point went under is the stroke’s half-width. That
+trail is the letter’s <em>seed</em>. Prune the trails that specks and fuzz leave, grow the letter back, and you get a clean
+letter that could also be made bolder, lighter or more even.</p>
+
+<p><img src="https://leonardchau.com/Digitype/assets/island-k.png" alt="The sinking island: a k, its trail and the seed grown back" /></p>
+
+<p>Digitype still writes a Seed font next to the Average one. On real scans the average won: with enough clean
+impressions it had already done the cleaning, and the seed only added round stroke ends, soft corners and lumps where
+strokes meet. The full story is in
+<a href="/blog/2026/digitype-steile-zierschrift/">Digitizing Steile Zierschrift: the average beat the seed</a>, and every step is
+in <a href="https://leonardchau.com/Digitype/how-it-works.html">How it works</a>.</p>
+
+<p><img src="/assets/img/2026/digitype/steile-average-vs-seed.webp" alt="The same text in the Average and Seed fonts of Steile Zierschrift" /></p>
+
+<h2 id="in-use-steile-zierschrift">In use: Steile Zierschrift</h2>
+
+<p><strong>Steile Zierschrift</strong>, a decorative Raro typewriter face, was made with it from 676 impressions of 76 characters in
+Raro type catalogue scans (81 of them of the letter <em>e</em>). It is on the list of
+<a href="/projects/type-elements/typefaces/#steile-zierschrift">typefaces for type elements</a>, and the fonts Digitype makes go
+straight into <a href="/projects/type-elements/">Type Elements</a> to be cut into typewheels, typeballs and slugs.</p>
+
+<h2 id="whats-next-maybe">What’s next (maybe)</h2>
+
+<ul>
+  <li>More faces. The quality comes mostly from the input: clean scans, many repeats, capitals as well as lowercase.</li>
+  <li>A confidence map per glyph, since a letter averaged from 81 samples and one from a single sample aren’t equally sure.</li>
+  <li>Other things printed many times from one shape: rubber stamps, letterpress and wood type, embossing.</li>
+  <li>The seed as a tool for changing a clean letter (weight, one stroke width) rather than for cleaning a dirty one.</li>
+</ul>
 
 
 </td><td id="s"><div class="bar">About</div><div class="bx">I'm Leonard, a mechanical engineer. I collect typewriters and make parts for them. <a href="/about/">More</a></div>
-<div class="bar">Recent entries</div><div class="bx"><a href="/blog/2026/proton-320-service-manual-to-simulation/">From a service manual to a simulated radio</a><br><a href="/blog/2026/hobbing-selectric-pulleys-and-hubs/">Hobbing Selectric pulleys and hubs</a><br><a href="/blog/2026/proton-321/">PROTON 321</a><br><a href="/blog/2026/type-elements-in-the-browser/">Type Elements, now in your browser</a><br><a href="/blog/2026/stability-commander/">Stability COMmander</a><br><a href="/typewriters/history/events/mingkwai-rediscovered-symposium/">MingKwai, Rediscovered</a><br><a href="/projects/hpwriter-project/">HPWriter</a><br></div>
+<div class="bar">Recent entries</div><div class="bx"><a href="/blog/2026/proton-320-service-manual-to-simulation/">From a service manual to a simulated radio</a><br><a href="/blog/2026/hobbing-selectric-pulleys-and-hubs/">Hobbing Selectric pulleys and hubs</a><br><a href="/blog/2026/proton-321/">PROTON 321</a><br><a href="/blog/2026/digitype-steile-zierschrift/">Digitizing Steile Zierschrift</a><br><a href="/blog/2026/type-elements-in-the-browser/">Type Elements, now in your browser</a><br><a href="/blog/2026/stability-commander/">Stability COMmander</a><br><a href="/typewriters/history/events/mingkwai-rediscovered-symposium/">MingKwai, Rediscovered</a><br><a href="/projects/hpwriter-project/">HPWriter</a><br></div>
 <div class="bar">From the collection</div><div class="bx c"><a href="/collections/typewriters/harris-visible-no-4-19149/"><img src="/assets/img/2026/typewriters/harris-visible-no-4-19149/small.jpg" width="168" alt="Harris Visible no. 4 typewriter"></a><br><a href="/collections/typewriters/harris-visible-no-4-19149/">Harris Visible no. 4</a><br><a href="/collections/typewriters/">See all 68</a></div>
-<div class="bar">Categories</div><div class="bx"><a href="/topics/electronics/">Electronics</a> (2)<br><a href="/topics/typewriter-parts/">Typewriter Parts</a> (2)<br><a href="/topics/other-projects/">Other Projects</a> (1)<br><a href="/topics/typewriters/">Typewriters</a> (1)<br><a href="/topics/ideas/">Ideas</a> (1)<br></div>
+<div class="bar">Categories</div><div class="bx"><a href="/topics/electronics/">Electronics</a> (2)<br><a href="/topics/typewriter-parts/">Typewriter Parts</a> (3)<br><a href="/topics/other-projects/">Other Projects</a> (1)<br><a href="/topics/typewriters/">Typewriters</a> (1)<br><a href="/topics/ideas/">Ideas</a> (1)<br></div>
 <div class="bar">Archives</div><div class="bx"><a href="/archive/december-2026/">December 2026</a><br><a href="/archive/october-2026/">October 2026</a><br><a href="/archive/may-2026/">May 2026</a><br><a href="/archive/december-2025/">December 2025</a><br><a href="/archive/november-2025/">November 2025</a><br></div>
 <div class="bar">My other sites</div><div class="bx"><a href="https://type-elements.leonardchau.com/">Type Elements</a><br><a href="https://leonardchau.com/Digitype/">Digitype</a><br><a href="https://leonardchau.com/typewriters-patents/">Typewriters &amp; Patents</a><br><a href="https://github.com/dairyking98">GitHub</a></div>
 <div class="bx"><a class="xml" href="/feed.xml">XML</a> <a href="/feed.xml">RSS feed</a></div>

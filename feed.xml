@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://leonardchau.com/feed.xml" rel="self" type="application/atom+xml" /><link href="https://leonardchau.com/" rel="alternate" type="text/html" /><updated>2026-12-14T21:04:25-08:00</updated><id>https://leonardchau.com/feed.xml</id><title type="html">Leonard’s Workshop</title><subtitle>Old typewriters, new parts for them, and whatever else is on the bench.</subtitle><author><name>Leonard</name></author><entry><title type="html">From a service manual to a simulated radio</title><link href="https://leonardchau.com/blog/2026/proton-320-service-manual-to-simulation/" rel="alternate" type="text/html" title="From a service manual to a simulated radio" /><published>2026-12-14T12:00:00-08:00</published><updated>2026-12-14T12:00:00-08:00</updated><id>https://leonardchau.com/blog/2026/proton-320-service-manual-to-simulation</id><content type="html" xml:base="https://leonardchau.com/blog/2026/proton-320-service-manual-to-simulation/"><![CDATA[<p>The <a href="/projects/proton-321/">PROTON 321</a> went from an idea to an order in two days. Most of that time went into paperwork and simulation, not soldering. This is how that part worked. I did it with Claude, an AI assistant. It did the reading, the drawing and the simulating, and I did the measuring and the deciding.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://leonardchau.com/feed.xml" rel="self" type="application/atom+xml" /><link href="https://leonardchau.com/" rel="alternate" type="text/html" /><updated>2026-12-14T21:18:32-08:00</updated><id>https://leonardchau.com/feed.xml</id><title type="html">Leonard’s Workshop</title><subtitle>Old typewriters, new parts for them, and whatever else is on the bench.</subtitle><author><name>Leonard</name></author><entry><title type="html">From a service manual to a simulated radio</title><link href="https://leonardchau.com/blog/2026/proton-320-service-manual-to-simulation/" rel="alternate" type="text/html" title="From a service manual to a simulated radio" /><published>2026-12-14T12:00:00-08:00</published><updated>2026-12-14T12:00:00-08:00</updated><id>https://leonardchau.com/blog/2026/proton-320-service-manual-to-simulation</id><content type="html" xml:base="https://leonardchau.com/blog/2026/proton-320-service-manual-to-simulation/"><![CDATA[<p>The <a href="/projects/proton-321/">PROTON 321</a> went from an idea to an order in two days. Most of that time went into paperwork and simulation, not soldering. This is how that part worked. I did it with Claude, an AI assistant. It did the reading, the drawing and the simulating, and I did the measuring and the deciding.</p>
 
 <!--more-->
 
@@ -372,7 +372,106 @@
   <li><strong>Sound levels:</strong> at the software’s default level the stream would be louder than FM. The default should come down to about 10 to 15%.</li>
 </ul>
 
-<p>More on how the simulations work: <a href="/blog/2026/proton-320-service-manual-to-simulation/">From a service manual to a simulated radio</a>. Charts and details are on the <a href="/projects/proton-321/">project page</a>.</p>]]></content><author><name>Leonard</name></author><summary type="html"><![CDATA[A recapped Proton 320 clock radio, and a circuit board designed to hide inside it. Boards ordered, not built yet.]]></summary></entry><entry><title type="html">Type Elements, now in your browser</title><link href="https://leonardchau.com/blog/2026/type-elements-in-the-browser/" rel="alternate" type="text/html" title="Type Elements, now in your browser" /><published>2026-10-20T00:00:00-07:00</published><updated>2026-10-20T00:00:00-07:00</updated><id>https://leonardchau.com/blog/2026/type-elements-in-the-browser</id><content type="html" xml:base="https://leonardchau.com/blog/2026/type-elements-in-the-browser/"><![CDATA[<p><a href="/projects/type-elements/">Type Elements</a> makes replacement type elements for antique typewriters: Blickensderfer typewheels, IBM Selectric and Composer typeballs, Hammond shuttles and more, generated from any font and printed in resin. As of this week, the whole thing runs in a web browser:</p>
+<p>More on how the simulations work: <a href="/blog/2026/proton-320-service-manual-to-simulation/">From a service manual to a simulated radio</a>. Charts and details are on the <a href="/projects/proton-321/">project page</a>.</p>]]></content><author><name>Leonard</name></author><summary type="html"><![CDATA[A recapped Proton 320 clock radio, and a circuit board designed to hide inside it. Boards ordered, not built yet.]]></summary></entry><entry><title type="html">Digitizing Steile Zierschrift: the average beat the seed</title><link href="https://leonardchau.com/blog/2026/digitype-steile-zierschrift/" rel="alternate" type="text/html" title="Digitizing Steile Zierschrift: the average beat the seed" /><published>2026-10-22T22:00:00-07:00</published><updated>2026-10-22T22:00:00-07:00</updated><id>https://leonardchau.com/blog/2026/digitype-steile-zierschrift</id><content type="html" xml:base="https://leonardchau.com/blog/2026/digitype-steile-zierschrift/"><![CDATA[<p>Digitype started with an idea I called the seed: shrink each letter down to its skeleton, then grow it back clean. What
+actually made a good font was much plainer: find every clean impression of a letter, line them up, and average them.</p>
+
+<p>This is how I digitized Steile Zierschrift, a decorative Raro typewriter face, from old type catalogue scans, how
+averaging got the best letterforms out of them, and why the seed came out worse than a clean average of good input.</p>
+
+<!--more-->
+
+<p><img src="/assets/img/typefaces/steile-zierschrift-sample.webp" alt="Steile Zierschrift, the Average font Digitype made from the catalogue scans" /></p>
+
+<h2 id="the-seed-idea">The seed idea</h2>
+
+<p>A typewriter impression is never clean. The ink spreads, the ribbon is uneven, the paper has fibre, the scan adds its own
+noise. My first thought was to get past all of that by finding the letter’s skeleton.</p>
+
+<p>Picture the letter as an island and lower it into water a little at a time. Where the shore from two sides meets and goes
+under, it leaves a trail, and the depth where each point went under is the stroke’s half-width there. That trail plus its
+depth is the letter’s <em>seed</em>. Specks and fuzzy edges leave short, shallow trails that can be cut off. Then you grow the
+letter back from the seed: faithfully, or lighter, bolder, more even. The seed was also going to let me standardize the
+whole alphabet, one stem width, true verticals, one baseline.</p>
+
+<p><img src="https://leonardchau.com/Digitype/assets/island-k.png" alt="The sinking island: a k, its trail and the seed grown back" /></p>
+
+<p>On October 21 I wrote the first prototype (“Type Seed”) and tested it on letters from ordinary fonts, dirtied on purpose
+to look like bad scans. It worked well enough on those to be exciting.</p>
+
+<h2 id="then-i-needed-real-scans-and-labels">Then I needed real scans, and labels</h2>
+
+<p>To use real scans, the program has to know which ink is which letter. That turned into most of the work, and the project
+got its name, Digitype. You draw a box around a line of type and type what it says. Digitype splits the line into
+fixed-pitch cells, finds the baseline, cuts out every impression of every character, and works out where the dots and
+accents belong.</p>
+
+<p><img src="https://leonardchau.com/Digitype/assets/label.jpg" alt="Labelling in Digitype: a box around a line of type, and what it says" /></p>
+
+<p>Once you have many impressions of the same letter, there is a second, much plainer way to get a clean one: line them all
+up and average them. Ink spread, a weak strike, a speck of dirt are different in every impression, so they fade. The
+letter is the same in every impression, so it stays. Trace where at least half the samples have ink, and that outline is
+the glyph.</p>
+
+<p>So every time I pressed Regenerate, Digitype wrote two fonts: <strong>Average</strong> (the averaged ink, traced) and <strong>Seed</strong> (the
+same average, sunk to a seed and grown back).</p>
+
+<p><img src="https://leonardchau.com/Digitype/assets/results.jpg" alt="Results: each glyph averaged, traced, and regrown from its seed, with the test text set in both fonts" /></p>
+
+<h2 id="steile-zierschrift">Steile Zierschrift</h2>
+
+<p>For Steile Zierschrift I labelled lines from the Raro catalogue scans until I had 676 impressions of 76 characters. The
+common lowercase letters came out of running text, so they have a lot: 81 samples of <em>e</em>, about 50 each of <em>i</em> and <em>r</em>.
+Many capitals appear once.</p>
+
+<p>Here is the same text in both fonts:</p>
+
+<p><img src="/assets/img/2026/digitype/steile-average-vs-seed.webp" alt="The same text set in the Average font and the Seed font" /></p>
+
+<p>By the numbers they’re close. The regrown seed covers the same ink as the average with an overlap (IoU) of about 0.92
+for the typical letter. But look at the shapes. The seed rounds every stroke end, softens the corners, puts small lumps
+where strokes meet (the <em>R</em>, the <em>a</em>), and evens out the swelling and tapering that make this face decorative in the
+first place. The average keeps all of that, because it never tried to understand the letter. It just kept what the
+impressions agreed on.</p>
+
+<p>That was the lesson. The seed was meant to clean up dirty input, but averaging had already done the cleaning, and done it
+better. A good average has nothing left for the seed to fix, so the seed can only add its own mistakes. Most of the
+quality came from the input: clean catalogue printing, many repeats, careful labels. I labelled several other faces from the same pile of
+scans, and none of them turned out as well, whichever method I used. I think the scans are most of the reason. Steile
+Zierschrift is the only one I’m happy with so far.</p>
+
+<p>I use the Average font. The Seed font stays as a comparison.</p>
+
+<h2 id="filling-in-what-the-scans-dont-have">Filling in what the scans don’t have</h2>
+
+<p>76 characters isn’t a typewriter keyboard. The catalogues never show <code class="language-plaintext highlighter-rouge">#</code>, <code class="language-plaintext highlighter-rouge">@</code>, <code class="language-plaintext highlighter-rouge">&amp;</code> and most punctuation. Digitype can take
+a clean picture of a character in place of scans, so I filled those from another digitization of the
+same face, cut to the scanned letters’ size and stroke.</p>
+
+<p>It’s on my <a href="/projects/type-elements/typefaces/#steile-zierschrift">list of typefaces for type elements</a>.</p>
+
+<h2 id="where-this-could-go-maybe">Where this could go (maybe)</h2>
+
+<p>The method is simple: collect many impressions of the same shape, line them up well, average, trace. I think it could
+work for more than this one face, though I haven’t tested any of this yet.</p>
+
+<ul>
+  <li><strong>Other typewriter faces.</strong> The obvious next step. I suspect the input matters more than anything I change in the code:
+more clean scans, and more lines with capitals in them.</li>
+  <li><strong>Showing where the average is weak.</strong> A letter from 81 samples and a letter from one sample come out of the same
+process but aren’t equally trustworthy. Maybe the font should come with a confidence map, so I know which glyphs to
+check by eye first.</li>
+  <li><strong>Other repeated impressions.</strong> Rubber stamps, letterpress and wood type, embossed lettering, old printed forms,
+anything where one shape was printed many times and every print is imperfect in its own way.</li>
+  <li><strong>A smaller job for the seed.</strong> It lost as a cleaner, but it might still be useful for <em>changing</em> a clean letter: a
+bolder or lighter weight, or one stroke width across the alphabet. That would only work if it learns to keep flat ends
+and sharp corners, and I’m not sure it’s worth it.</li>
+  <li><strong>Fewer samples.</strong> How few clean impressions are enough? With 3 or more, Digitype can already throw out a bad one. I’d
+like to know where the curve flattens.</li>
+</ul>
+
+<p>If you have clean scans of an old typewriter face and want to try it, Digitype runs in the browser:
+<a href="https://leonardchau.com/Digitype/app/">leonardchau.com/Digitype/app</a>. More on the project page:
+<a href="/projects/digitype/">Digitype</a>.</p>]]></content><author><name>Leonard</name></author><category term="Projects" /><category term="typewriters" /><category term="typefaces" /><category term="fonts" /><category term="digitype" /><category term="python" /><category term="image-processing" /><summary type="html"><![CDATA[Steile Zierschrift, a decorative Raro typewriter face, digitized from catalogue scans with Digitype. I started out to rebuild each letter from a skeleton (the seed). A plain average of every clean impression came out better.]]></summary></entry><entry><title type="html">Type Elements, now in your browser</title><link href="https://leonardchau.com/blog/2026/type-elements-in-the-browser/" rel="alternate" type="text/html" title="Type Elements, now in your browser" /><published>2026-10-20T00:00:00-07:00</published><updated>2026-10-20T00:00:00-07:00</updated><id>https://leonardchau.com/blog/2026/type-elements-in-the-browser</id><content type="html" xml:base="https://leonardchau.com/blog/2026/type-elements-in-the-browser/"><![CDATA[<p><a href="/projects/type-elements/">Type Elements</a> makes replacement type elements for antique typewriters: Blickensderfer typewheels, IBM Selectric and Composer typeballs, Hammond shuttles and more, generated from any font and printed in resin. As of this week, the whole thing runs in a web browser:</p>
 
 <div class="notice--success">
   <strong><a href="https://type-elements.leonardchau.com/app/">type-elements.leonardchau.com/app</a></strong>: pick a machine and a font, arrange the layout, preview the element in 3D and download the STL.
