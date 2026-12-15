@@ -108,7 +108,7 @@ The two that don't pass are a decision, not a fault. Real AM (AM2) isn't remembe
 
 ### Power cuts
 
-The clock keeps its time through a short power cut on what is left in the radio's big smoothing capacitor, C812, unless the 9 V backup battery is fitted. An awake board drains that capacitor much faster. With the radio off on AM, the clock forgets after about half a second instead of about 3 seconds. With the radio switched on, a stock 320 only manages a quarter of a second anyway. So the PROTON 321 really wants the 9 V battery fitted, and with it the time and alarms survive any cut. Making the board use less power during a cut only stretches it to about 0.8 s.
+The clock keeps its time through a short power cut on what is left in the radio's big smoothing capacitor, C812, unless the 9 V backup battery is fitted. An awake board drains that capacitor much faster. With the radio off on AM, the clock forgets after about half a second instead of about 3 seconds. With the radio switched on, a stock 320 only manages a quarter of a second anyway. The fix would be the 9 V backup battery, which keeps the time and alarms through any cut. I don't mind setting the clock again after a power cut, so mine goes without. After a cut, the radio comes back off, just like a stock 320, and the board comes back by itself, ready for "hey Proton".
 
 ### Sound levels
 
