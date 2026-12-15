@@ -1,0 +1,71 @@
+---
+layout: single
+title: PROTON 321
+description: A Proton 320 clock radio, recapped, with a hidden board that adds a Wi-Fi player on the AM button. Board ordered, not built yet.
+header:
+  teaser: /assets/img/2026/proton/proton-321-rev-i.jpg
+importance: 2
+category: electronics
+---
+
+**Status: on the bench.** The radio is recapped and its connection points are checked. Five boards are ordered and on their way. Nothing has been built, so nothing on this page is proven yet.
+
+Diary posts: [PROTON 321: a hidden network player for a Proton 320 clock radio](/blog/2026/proton-321/)
+
+{% include figure image_path="assets/img/2026/proton/proton-321-rev-i.jpg" alt="PROTON 321 rev I circuit board, front" caption="Rev I, front. Computer drawing, not a photo." %}
+
+## The radio
+
+The Proton 320 came out in the early 1980s and was sold as a luxury clock radio. It cost about $100 when ordinary clock radios cost about $25. It is all black, heavy, with a built-in transformer, and has a blue-green fluorescent display, two alarms, an alarm that fades in, a display that dims in the dark, and separate bass and treble. A 4 inch speaker gives it more bass than you expect from a clock radio. It was made in Taiwan.
+
+I wanted one when they were new and never bought one, because they were so expensive. Now I have one.
+
+## The recap (December 12, 2026)
+
+- All 30 electrolytic capacitors replaced in four stages, with the radio switched on after each stage.
+- Every old part measured on an LCR meter as it came out: 6 dead or bad, 6 worn, 18 still fine.
+- The left side of the display had been dim. It was even after the first stage, where the clock supply capacitor measured 21 µF instead of 47. I can't prove that was the cause.
+- New dial lamp.
+- Still to do: clean the switches, replace the crumbling foam behind the buttons, and swap R807 for a 1 watt part. R807 feeds the clock all the time and had browned the board around it. Other 320 owners report the same marks.
+
+## What the board does
+
+- **FM:** unchanged. The board is switched off completely.
+- **AM, first press:** a Wi-Fi music player (internet radio, or a music server at home). Later, a voice assistant that answers to "hey Proton".
+- **AM, second press:** the real AM radio, also with the board switched off.
+- It can switch the radio on and off by imitating short presses of the radio's own ON and OFF buttons. So the radio's own buttons keep working as before.
+- It sets itself up from its own Wi-Fi hotspot and needs no account, app or server, so somebody else could build one.
+
+## Rules I set
+
+- No changes to the housing.
+- Solder only to pads that are already on the radio's board. Nothing gets cut or lifted.
+- If the board dies, the radio is a normal Proton 320 again.
+
+## The board
+
+- 73 x 72 mm, two layers, ordinary through-hole parts, curved copper like old hand-taped boards.
+- An ESP32-S3 module, a small I2S audio board, a MEMS microphone, a 5 V converter and one relay.
+- Nine wires to the radio: power and ground, the 14 V supply, the band switch, the AM stage (to quiet it while the player runs), the audio input, and the ON and OFF buttons.
+- Nine versions (A to I) in two days. Rev H was nearly ordered, until we found that the radio's own OFF button could not switch the radio off after a voice command had switched it on. Rev I fixes that.
+- Designed with Claude, an AI assistant, which did the board drawing and the simulations.
+
+{% include figure image_path="assets/img/2026/proton/proton-321-rev-i-back.jpg" alt="PROTON 321 rev I circuit board, back" caption="Rev I, back. Computer drawing, not a photo." %}
+
+## Tests on the real radio (December 13, 2026)
+
+Before ordering, I measured each of the nine connection points with the radio running:
+
+- Supply and 14 V rail where the simulation expected them.
+- The band switch line shows AM and drops away on FM.
+- The AM stage and the audio point read as expected.
+- A 20 Ω resistor across the OFF line switched the radio off, and it stayed off. A resistor across the ON line switched it back on, and it stayed on. The radio's own OFF button still worked afterwards.
+
+All nine points passed, so I ordered five boards from JLCPCB.
+
+## Not done yet
+
+- No board built. The ESP32 and the audio board arrive later this month.
+- The player software runs only in an emulator so far. "Hey Proton" is not written.
+- Not known yet: whether Wi-Fi adds noise to the sound, and whether the alarms and sleep timer still behave.
+- AM is weak on this radio. So far I have only tried it in my garage, which is full of chargers and LED lamps.

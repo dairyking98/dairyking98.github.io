@@ -8,7 +8,7 @@ description: "What is on the bench, what is finished, and what is only an idea."
 #### On the bench
 
 - [Selectric pulley and hub](/blog/2026/hobbing-selectric-pulleys-and-hubs/) for a modern T5 belt. Designed, not made yet.
-- [PROTON 321](/blog/2026/proton-321/). The radio is recapped, the board is only a drawing.
+- [PROTON 321](/projects/proton-321/), a hidden Wi-Fi player for a Proton 320 clock radio. Recapped and tested, boards ordered.
 - A clock made of turning cylinders. One test segment modelled.
 
 #### Finished
