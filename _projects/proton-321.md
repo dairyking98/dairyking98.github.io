@@ -106,6 +106,10 @@ Eleven alarm situations, each run with a fast and a slow-starting ESP32. 54 of 5
 
 The two that don't pass are a decision, not a fault. Real AM (AM2) isn't remembered once the radio is off. So if I go to sleep on real AM, the alarm wakes me with the network radio. I haven't decided yet whether that is what I want.
 
+### Power cuts
+
+The clock keeps its time through a short power cut on what is left in the radio's big smoothing capacitor, C812, unless the 9 V backup battery is fitted. An awake board drains that capacitor much faster. With the radio off on AM, the clock forgets after about half a second instead of about 3 seconds. With the radio switched on, a stock 320 only manages a quarter of a second anyway. So the PROTON 321 really wants the 9 V battery fitted, and with it the time and alarms survive any cut. Making the board use less power during a cut only stretches it to about 0.8 s.
+
 ### Sound levels
 
 How loud the stream is against the radio's own stations, for each software level and volume knob position:
