@@ -90,6 +90,8 @@ The board's own software runs inside a circuit simulation of the board and the r
 
 {% include figure image_path="assets/img/2026/proton/cosim-day.png" alt="Chart of one simulated day" caption="One simulated day. Click for full size." %}
 
+**Watch the day play out:** <a href="/assets/proton/simulated-day.html">the simulated day as an animation</a>. A drawn radio shows its buttons being pressed, the band button and the board's lights, with the traces running underneath. Drag the traces to jump around. It is made from the same simulation by one command, so it updates whenever the design does.
+
 ### Alarms
 
 Eleven alarm situations, each run with a fast and a slow-starting ESP32. 54 of 56 checks pass:
