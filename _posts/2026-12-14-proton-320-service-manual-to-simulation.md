@@ -60,11 +60,20 @@ In that last test the simulated day goes like this: plug in, switch on, an ESP32
 
 The first runs did fail, and every failure was the test, not the board. The board's 5 V really is 4.66 V after its diode, and I had demanded 4.7. A slow-starting ESP32 was still starting when I checked for music. Each time, the voltages showed the board was fine, and the test got fixed instead.
 
+## Alarms and loudness
+
+Two more questions went into the same simulation.
+
+**Alarms.** The clock chip's alarm reaches the radio's ON circuit through its own diode, D714, so it switches the radio on without the ON button. That went into the model, along with snooze and the sleep timer. Eleven situations, each with a fast and a slow-starting ESP32: 54 of 56 checks pass. The useful ones: with no Wi-Fi, the relay opens after the chime and real AM wakes me instead of silence. An alarm after a voice "turn off" still plays. The radio's own OFF button ends a ringing alarm. The two that don't pass are a design choice, not a fault: real AM isn't remembered once the radio is off, so going to sleep on real AM means waking up to the network radio. I haven't decided about that one.
+
+**Loudness.** The amplifier is a TDA2006 with a gain of 48, set by two resistors you can read off the schematic, behind a 50k volume knob. The audio board puts out 2.1 V at full scale. Put together, at the software's default level of 33% the stream is louder than FM and clips from about a third of the knob. So the default should come down to about 15%. I don't know the radio's own FM and AM levels yet, so those lines in the chart are a range, not a measurement.
+
+{% include figure image_path="assets/img/2026/proton/levels.png" alt="Chart of speaker power against volume knob position" caption="Speaker power against the volume knob. Solid: the stream at five software levels. Dashed: FM and AM, assumed" %}
+
 ## What the simulations can't tell me
 
-- **They only know what we typed in.** Some of the radio's values came from the manual or were guesses. The clock chip's behaviour was a guess until the real radio confirmed it.
-- **Sound isn't checked:** how loud the stream is compared with FM, and whether Wi-Fi adds a whine.
-- **Alarms and the sleep timer** aren't in the simulated day.
+- **They only know what we typed in.** Some of the radio's values came from the manual or were guesses. The clock chip's behaviour was a guess until the real radio confirmed it, and how its alarm output behaves is still read from the schematic.
+- **The radio's real FM and AM levels**, and whether Wi-Fi adds a whine. Those need the built board and my ears.
 
 ## Checking against the real radio
 

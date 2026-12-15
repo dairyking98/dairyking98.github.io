@@ -65,7 +65,11 @@ I found mine in a thrift store. It looked cool, so I bought it and started readi
 
 ## Schematic
 
-The whole board in five parts, every connection drawn as a wire. Blue = wires to the radio, orange = ESP32 pins. Click any part for full size.
+The KiCad sheet now has every connection drawn as a wire. Only the ESP32, the radio plug and the microphone plug connect by name, as usual for modules. KiCad confirms that it matches the ordered board exactly: same parts, same connections.
+
+{% include figure image_path="assets/img/2026/proton/schematic-rev-i.png" alt="KiCad schematic of rev I, wired" caption="The KiCad sheet. Click for full size, or get the <a href='/assets/img/2026/proton/schematic-rev-i.pdf'>PDF</a>." %}
+
+The same circuit in five easier pieces. Blue = wires to the radio, orange = ESP32 pins.
 
 {% include figure image_path="assets/img/2026/proton/wired-power.png" alt="Schematic part 1: power" caption="1. Power: an AM press starts the board, the ESP32 keeps it on." %}
 
@@ -77,14 +81,36 @@ The whole board in five parts, every connection drawn as a wire. Blue = wires to
 
 {% include figure image_path="assets/img/2026/proton/wired-esp32.png" alt="Schematic part 5: ESP32 and microphone" caption="5. ESP32-S3, microphone and audio board straps." %}
 
-{% include figure image_path="assets/img/2026/proton/schematic-rev-i.png" alt="KiCad schematic sheet of rev I" caption="The original KiCad sheet, which joins parts by net name instead of wires. <a href='/assets/img/2026/proton/schematic-rev-i.pdf'>PDF</a>." %}
-
 
 ## Simulation with the real software
 
-The board's own software runs inside a circuit simulation of the board and the radio, deciding every 10 ms from the simulated voltages. One simulated day of use (switching on and off by hand and by voice, FM, AM, real AM, an ESP32 restart, a power cut), 60 runs with random part values: all 60 pass all 14 checks. How the circuit got from the service manual into the simulator: [From a service manual to a simulated radio](/blog/2026/proton-320-service-manual-to-simulation/).
+The board's own software runs inside a circuit simulation of the board and the radio, deciding every 10 ms from the simulated voltages. One simulated day of use (switching on and off by hand and by voice, FM, AM, real AM, an ESP32 restart, a power cut), 60 runs with random part values: all 60 pass all 14 checks. Then alarms and sound levels, below. How the circuit got from the service manual into the simulator: [From a service manual to a simulated radio](/blog/2026/proton-320-service-manual-to-simulation/).
 
 {% include figure image_path="assets/img/2026/proton/cosim-day.png" alt="Chart of one simulated day" caption="One simulated day. Click for full size." %}
+
+### Alarms
+
+Eleven alarm situations, each run with a fast and a slow-starting ESP32. 54 of 56 checks pass:
+
+- A radio alarm on AM1 switches the radio on and the network plays, with real AM held quiet.
+- If the Wi-Fi or the station is down, the relay opens after the chime and **real AM wakes me** instead of silence.
+- An alarm after "hey Proton, turn off" the night before still plays. It is not left silent.
+- On FM, an alarm plays FM and the board stays off.
+- An alarm also wakes the board when it was asleep.
+- Snooze stops it, and it comes back and plays again.
+- The radio's own OFF button, or "turn off" by voice, ends a ringing alarm, and it stays off.
+- A buzzer alarm is left alone: no presses, no relay.
+- When the sleep timer runs out, the radio goes off and the board goes quiet but stays ready.
+
+The two that don't pass are a decision, not a fault. Real AM (AM2) isn't remembered once the radio is off. So if I go to sleep on real AM, the alarm wakes me with the network radio. I haven't decided yet whether that is what I want.
+
+### Sound levels
+
+How loud the stream is against the radio's own stations, for each software level and volume knob position:
+
+{% include figure image_path="assets/img/2026/proton/levels.png" alt="Chart of speaker power against volume knob position" caption="Solid: the stream at five software levels. Dashed: FM and AM, at levels I still have to measure." %}
+
+At the software's default level (33%) the stream is louder than FM and drives the amplifier into clipping from about a third of the knob. A lower default, around 15%, should match FM and keeps the whole knob usable. Turning the level down in software costs nothing audible: the audio board's noise stays about 90 dB below the music even then. The level can be set on the radio's web page, so I'll match it to FM by ear once it's built.
 
 ## Tests on the real radio (December 13, 2026)
 
@@ -101,5 +127,5 @@ All nine points passed, so I ordered five boards from JLCPCB.
 
 - No board built. The ESP32 and the audio board arrive later this month.
 - The player software runs only in an emulator so far, and its decision part inside the circuit simulation. "Hey Proton" is not written.
-- Not known yet: whether Wi-Fi adds noise to the sound, and whether the alarms and sleep timer still behave.
+- Not known yet: whether Wi-Fi adds noise to the sound. Alarms, sleep and sound levels are simulated, not tried.
 - AM is weak on this radio. So far I have only tried it in my garage, which is full of chargers and LED lamps.
