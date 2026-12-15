@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://leonardchau.com/projects/proton-321/software/">
 <meta property="og:image" content="https://leonardchau.com/assets/img/site/header.jpg">
 <link rel="alternate" type="application/atom+xml" title="Leonard's Workshop" href="/feed.xml">
-<link rel="stylesheet" href="/assets/css/main.css?v=1797311041">
+<link rel="stylesheet" href="/assets/css/main.css?v=1797311065">
 </head>
 <body>
 <div id="hd"><a href="/"><picture><source media="(max-width:640px)" srcset="/assets/img/site/header-phone.jpg"><img src="/assets/img/site/header.jpg" width="1100" height="118" alt="Leonard's Workshop: typewriters, parts for them, and whatever is on the bench"></picture></a></div>
@@ -36,6 +36,10 @@
 <div class="fig"><a href="/assets/img/2026/proton/software-band-rules.png"><img src="/assets/img/2026/proton/software-band-rules.png" alt="State diagram of the band button" /></a><br />Only AM1 keeps the board powered. Grey states have the board off.</div>
 
 <p>With the radio off but the switch left on AM, the board stays awake and listens: for the web page, for my home server, and later for “hey Proton”. If I move the switch to FM while the radio is off, the board notices (a resistor lifts the AM wire a little) and turns itself off.</p>
+
+<p>There are two ways to turn it off. <strong>Turn off</strong> switches the radio off but keeps the board awake, so the page, my server and the alarms can still reach it. <strong>Shut down</strong> leaves the radio alone and does what a tap to real AM does: a falling chime, the relay hands back to the radio’s own AM, and the board cuts its own power. Nothing can reach it after that; it comes back on the next press of ON or a tap to FM and back, as the player again.</p>
+
+<p>With the board switched off its relay is open and its transistors are off, so the radio works as stock: the audio wire is cut off from the audio board, the AM stage isn’t quieted, the button circuits sit open, and nothing transmits. Only sense resistors stay connected, drawing about a tenth of a milliamp, and the board wakes for a couple of seconds when the radio is plugged in or moved to AM. In the simulation the open relay contact changes the AM sound by less than a thousandth of a dB.</p>
 
 <p>Two short chimes tell the modes apart, since nothing on the radio can show it: a rising one when the board starts, a falling one before it hands over to real AM. Both can be switched off.</p>
 
