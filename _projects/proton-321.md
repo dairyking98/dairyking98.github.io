@@ -10,7 +10,7 @@ category: electronics
 
 **Status: on the bench.** The radio is recapped and its connection points are checked. Five boards are ordered and on their way. Nothing has been built, so nothing on this page is proven yet.
 
-Diary posts: [PROTON 321: a hidden network player for a Proton 320 clock radio](/blog/2026/proton-321/)
+Diary posts: [PROTON 321: a hidden network player for a Proton 320 clock radio](/blog/2026/proton-321/), [From a service manual to a simulated radio](/blog/2026/proton-320-service-manual-to-simulation/)
 
 {% include figure image_path="assets/img/2026/proton/proton-320-as-found.jpg" alt="Proton 320 clock radio with a Goodwill price sticker" caption="The radio as I found it, before the recap." %}
 
@@ -80,6 +80,12 @@ The whole board in five parts, every connection drawn as a wire. Blue = wires to
 {% include figure image_path="assets/img/2026/proton/schematic-rev-i.png" alt="KiCad schematic sheet of rev I" caption="The original KiCad sheet, which joins parts by net name instead of wires. <a href='/assets/img/2026/proton/schematic-rev-i.pdf'>PDF</a>." %}
 
 
+## Simulation with the real software
+
+The board's own software runs inside a circuit simulation of the board and the radio, deciding every 10 ms from the simulated voltages. One simulated day of use (switching on and off by hand and by voice, FM, AM, real AM, an ESP32 restart, a power cut), 60 runs with random part values: all 60 pass all 14 checks. How the circuit got from the service manual into the simulator: [From a service manual to a simulated radio](/blog/2026/proton-320-service-manual-to-simulation/).
+
+{% include figure image_path="assets/img/2026/proton/cosim-day.png" alt="Chart of one simulated day" caption="One simulated day. Click for full size." %}
+
 ## Tests on the real radio (December 13, 2026)
 
 Before ordering, I measured each of the nine connection points with the radio running:
@@ -94,6 +100,6 @@ All nine points passed, so I ordered five boards from JLCPCB.
 ## Not done yet
 
 - No board built. The ESP32 and the audio board arrive later this month.
-- The player software runs only in an emulator so far. "Hey Proton" is not written.
+- The player software runs only in an emulator so far, and its decision part inside the circuit simulation. "Hey Proton" is not written.
 - Not known yet: whether Wi-Fi adds noise to the sound, and whether the alarms and sleep timer still behave.
 - AM is weak on this radio. So far I have only tried it in my garage, which is full of chargers and LED lamps.
