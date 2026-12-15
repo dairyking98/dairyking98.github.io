@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PROTON 321: a hidden network player for a Proton 320 clock radio - Leonard's Workshop</title>
-<meta name="description" content="A recapped Proton 320 clock radio, and a circuit board designed to hide inside it. Not built yet.">
+<meta name="description" content="A recapped Proton 320 clock radio, and a circuit board designed to hide inside it. Boards ordered, not built yet.">
 <link rel="canonical" href="https://leonardchau.com/blog/2026/proton-321/">
 <meta property="og:title" content="PROTON 321: a hidden network player for a Proton 320 clock radio">
-<meta property="og:description" content="A recapped Proton 320 clock radio, and a circuit board designed to hide inside it. Not built yet.">
+<meta property="og:description" content="A recapped Proton 320 clock radio, and a circuit board designed to hide inside it. Boards ordered, not built yet.">
 <meta property="og:url" content="https://leonardchau.com/blog/2026/proton-321/">
-<meta property="og:image" content="https://leonardchau.com/assets/img/2026/proton/proton-321-rev-i.jpg">
+<meta property="og:image" content="https://leonardchau.com/assets/img/2026/proton/proton-320-as-found.jpg">
 <link rel="alternate" type="application/atom+xml" title="Leonard's Workshop" href="/feed.xml">
-<link rel="stylesheet" href="/assets/css/main.css?v=1797237934">
+<link rel="stylesheet" href="/assets/css/main.css?v=1797309706">
 </head>
 <body>
 <div id="hd"><a href="/"><picture><source media="(max-width:640px)" srcset="/assets/img/site/header-phone.jpg"><img src="/assets/img/site/header.jpg" width="1100" height="118" alt="Leonard's Workshop: typewriters, parts for them, and whatever is on the bench"></picture></a></div>
@@ -21,8 +21,8 @@
 </div>
 <div class="date">December 13, 2026</div>
 <h2>PROTON 321: a hidden network player for a Proton 320 clock radio</h2>
-<div class="r"><a href="/assets/img/2026/proton/proton-321-rev-i.jpg"><img src="/assets/img/2026/proton/proton-321-rev-i.jpg" width="400" alt="The bare board. Computer drawing, not a photo"></a><br>The bare board. Computer drawing, not a photo</div>
-<p>I have a Proton 320 clock radio that I like a lot. This week I replaced its old capacitors, and then I got carried away and started on a circuit board to hide inside it. The recap is finished. The board only exists as a design so far.</p>
+<div class="r"><a href="/assets/img/2026/proton/proton-320-as-found.jpg"><img src="/assets/img/2026/proton/proton-320-as-found.jpg" width="400" alt="The radio as I found it, Goodwill sticker and all"></a><br>The radio as I found it, Goodwill sticker and all</div>
+<p>I found a Proton 320 clock radio in a thrift store. It looked cool, so I took it home and started reading about it. It wasn’t playing well, and the cause turned out to be old capacitors. This week I replaced them. Then I had an idea: put my own radio station on it, without cutting into it, and keep the analog parts and everything the radio already does. So I started on a circuit board to hide inside it. The recap is finished. The board only exists as a design so far.</p>
 
 <h2 id="first-the-recap">First, the recap</h2>
 
@@ -51,9 +51,19 @@
 
 <p>It is a 73 x 72 mm board with ordinary through-hole parts, an ESP32-S3, a small audio board and a microphone. Nine wires go to the radio.</p>
 
+<div class="fig"><a href="/assets/img/2026/proton/rev-i-angled.jpg"><img src="/assets/img/2026/proton/rev-i-angled.jpg" alt="PROTON 321 rev I with its parts" /></a><br />Rev I with its parts. 3D render, not a photo.</div>
+
+<div class="fig"><a href="/assets/img/2026/proton/wiring.png"><img src="/assets/img/2026/proton/wiring.png" alt="Wiring diagram: nine wires between the Proton 320 and the PROTON 321 board" /></a><br />The nine wires. Red goes through the relay, green presses the radio's buttons. Click for full size.</div>
+
+<p>What the band button does once it is in:</p>
+
+<div class="fig"><a href="/assets/img/2026/proton/flow-band-button.png"><img src="/assets/img/2026/proton/flow-band-button.png" alt="Flowchart of the band button: FM, AM1 smart radio, AM2 real AM" /></a><br />Dashed boxes are the voice part, which is not written yet.</div>
+
 <h2 id="from-rev-a-to-rev-i">From rev A to rev I</h2>
 
 <p>I worked on this with Claude, an AI assistant, which did the board drawing and the simulations. That is how it got through nine versions in two days.</p>
+
+<div class="fig"><a href="/assets/img/2026/proton/rev-a-vs-rev-i.jpg"><img src="/assets/img/2026/proton/rev-a-vs-rev-i.jpg" alt="Rev A and rev I side by side" /></a><br />Rev A, the first try, next to rev I. 3D renders.</div>
 
 <ul>
   <li><strong>A:</strong> the first layout, with seven wires.</li>
@@ -66,6 +76,10 @@
 </ul>
 
 <p>Rev I got a name too. One more than 320.</p>
+
+<div class="fig"><a href="/assets/img/2026/proton/flow-history.png"><img src="/assets/img/2026/proton/flow-history.png" alt="Timeline from rev A to the order" /></a><br />Two days, start to order.</div>
+
+<div class="fig"><a href="/assets/img/2026/proton/rev-i-angled-back.jpg"><img src="/assets/img/2026/proton/rev-i-angled-back.jpg" alt="Back of the rev I board" /></a><br />The back: curved copper, the wire list, and a signature for whoever opens the radio next.</div>
 
 <h2 id="where-it-stands">Where it stands</h2>
 
@@ -83,13 +97,33 @@
 
 <p>Next I will measure a few voltages in the radio, try its ON and OFF lines with a resistor, and close the case around a piece of cardboard the size of the board. If that all works out, I order the board.</p>
 
+<h2 id="update-later-the-same-day">Update, later the same day</h2>
+
+<p>All nine connection points checked out on the real radio. The supply voltages were where the simulation said they would be. A resistor across the OFF line switched the radio off, and one across the ON line switched it back on, and both times it stayed that way. The radio’s own OFF button still worked afterwards. I skipped the cardboard test, because I’m sure it fits.</p>
+
+<p>So I ordered five boards. The ESP32 and the audio board arrive later this month. The full details, the complete wired schematic and what is still untested are on the <a href="/projects/proton-321/">project page</a>.</p>
+
+<h2 id="update-december-14">Update, December 14</h2>
+
+<p>No hardware yet, but more checking while the boards are on their way:</p>
+
+<ul>
+  <li><strong>The schematic has wires now.</strong> The first KiCad sheet joined everything by name, which is hard to follow. It is redrawn with every connection as a wire, and KiCad confirms it still matches the ordered board exactly.</li>
+  <li><strong>The board’s real software ran against the simulated radio.</strong> Every 10 ms, it reads the simulated voltages and decides what to do. A whole day of use, 60 times with random part values: all passed.</li>
+  <li><strong>Alarms:</strong> eleven alarm situations, including snooze, the sleep timer, a dead Wi-Fi (real AM wakes me instead) and an alarm after a voice “turn off”. All behave, except one thing I still have to decide: if I go to sleep on real AM, the alarm wakes me with the network radio.</li>
+  <li><strong>Power cuts:</strong> an awake board drains the radio’s smoothing capacitor faster than the clock alone, so a mains blip of half a second can reset the clock. The 9 V backup battery would prevent that, but I don’t mind setting the clock again.</li>
+  <li><strong>Sound levels:</strong> at the software’s default level the stream would be louder than FM. The default should come down to about 10 to 15%.</li>
+</ul>
+
+<p>More on how the simulations work: <a href="/blog/2026/proton-320-service-manual-to-simulation/">From a service manual to a simulated radio</a>. Charts and details are on the <a href="/projects/proton-321/">project page</a>.</p>
+
 <div class="by">Posted by Leonard in <a href="/topics/electronics/">Electronics</a> | <a href="/blog/2026/proton-321/">Permalink</a> | <a href="mailto:contact@leonardchau.com?subject=PROTON%20321%3A%20a%20hidden%20network%20player%20for%20a%20Proton%20320%20clock%20radio">Email me about this</a></div>
 
 
 </td><td id="s"><div class="bar">About</div><div class="bx">I'm Leonard, a mechanical engineer. I collect typewriters and make parts for them. <a href="/about/">More</a></div>
-<div class="bar">Recent entries</div><div class="bx"><a href="/blog/2026/hobbing-selectric-pulleys-and-hubs/">Hobbing Selectric pulleys and hubs</a><br><a href="/blog/2026/proton-321/">PROTON 321</a><br><a href="/blog/2026/type-elements-in-the-browser/">Type Elements, now in your browser</a><br><a href="/blog/2026/stability-commander/">Stability COMmander</a><br><a href="/typewriters/history/events/mingkwai-rediscovered-symposium/">MingKwai, Rediscovered</a><br><a href="/projects/hpwriter-project/">HPWriter</a><br></div>
+<div class="bar">Recent entries</div><div class="bx"><a href="/blog/2026/proton-320-service-manual-to-simulation/">From a service manual to a simulated radio</a><br><a href="/blog/2026/hobbing-selectric-pulleys-and-hubs/">Hobbing Selectric pulleys and hubs</a><br><a href="/blog/2026/proton-321/">PROTON 321</a><br><a href="/blog/2026/type-elements-in-the-browser/">Type Elements, now in your browser</a><br><a href="/blog/2026/stability-commander/">Stability COMmander</a><br><a href="/typewriters/history/events/mingkwai-rediscovered-symposium/">MingKwai, Rediscovered</a><br><a href="/projects/hpwriter-project/">HPWriter</a><br></div>
 <div class="bar">From the collection</div><div class="bx c"><a href="/collections/typewriters/harris-visible-no-4-19149/"><img src="/assets/img/2026/typewriters/harris-visible-no-4-19149/small.jpg" width="168" alt="Harris Visible no. 4 typewriter"></a><br><a href="/collections/typewriters/harris-visible-no-4-19149/">Harris Visible no. 4</a><br><a href="/collections/typewriters/">See all 68</a></div>
-<div class="bar">Categories</div><div class="bx"><a href="/topics/typewriter-parts/">Typewriter Parts</a> (2)<br><a href="/topics/electronics/">Electronics</a> (1)<br><a href="/topics/other-projects/">Other Projects</a> (1)<br><a href="/topics/typewriters/">Typewriters</a> (1)<br><a href="/topics/ideas/">Ideas</a> (1)<br></div>
+<div class="bar">Categories</div><div class="bx"><a href="/topics/electronics/">Electronics</a> (2)<br><a href="/topics/typewriter-parts/">Typewriter Parts</a> (2)<br><a href="/topics/other-projects/">Other Projects</a> (1)<br><a href="/topics/typewriters/">Typewriters</a> (1)<br><a href="/topics/ideas/">Ideas</a> (1)<br></div>
 <div class="bar">Archives</div><div class="bx"><a href="/archive/december-2026/">December 2026</a><br><a href="/archive/october-2026/">October 2026</a><br><a href="/archive/may-2026/">May 2026</a><br><a href="/archive/december-2025/">December 2025</a><br><a href="/archive/november-2025/">November 2025</a><br></div>
 <div class="bar">My other sites</div><div class="bx"><a href="https://type-elements.leonardchau.com/">Type Elements</a><br><a href="https://leonardchau.com/Digitype/">Digitype</a><br><a href="https://leonardchau.com/typewriters-patents/">Typewriters &amp; Patents</a><br><a href="https://github.com/dairyking98">GitHub</a></div>
 <div class="bx"><a class="xml" href="/feed.xml">XML</a> <a href="/feed.xml">RSS feed</a></div>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROTON 321: the software - Leonard's Workshop</title>
+<meta name="description" content="The ESP32-S3 program inside PROTON 321. Band rules, sound path, Wi-Fi setup, and what actually comes out of the speaker.">
+<link rel="canonical" href="https://leonardchau.com/projects/proton-321/software/">
+<meta property="og:title" content="PROTON 321: the software">
+<meta property="og:description" content="The ESP32-S3 program inside PROTON 321. Band rules, sound path, Wi-Fi setup, and what actually comes out of the speaker.">
+<meta property="og:url" content="https://leonardchau.com/projects/proton-321/software/">
+<meta property="og:image" content="https://leonardchau.com/assets/img/site/header.jpg">
+<link rel="alternate" type="application/atom+xml" title="Leonard's Workshop" href="/feed.xml">
+<link rel="stylesheet" href="/assets/css/main.css?v=1797309706">
+</head>
+<body>
+<div id="hd"><a href="/"><picture><source media="(max-width:640px)" srcset="/assets/img/site/header-phone.jpg"><img src="/assets/img/site/header.jpg" width="1100" height="118" alt="Leonard's Workshop: typewriters, parts for them, and whatever is on the bench"></picture></a></div>
+<div id="nav"><a href="/">Home</a><a href="/collections/typewriters/">Typewriters</a><a href="/projects/type-elements/typefaces/">Fonts</a><a href="/projects/" class="in">Projects</a><a href="/tools/">Charts</a><a href="/resume/">Resume</a><a href="/about/">About</a></div>
+<table id="lay"><tr><td id="m">
+<h2>PROTON 321: the software</h2>
+<p><strong>Status: written and tested on a PC, not yet on the real chip.</strong> The ESP32 arrives later this month. Back to the main page: <a href="/projects/proton-321/">PROTON 321</a>.</p>
+
+<p>The board in <a href="/projects/proton-321/">PROTON 321</a> is run by an ESP32-S3. Its program decides everything from two wires: the radio’s 14 V supply (is the radio on?) and the AM stage’s supply (is the switch on AM?). It presses the radio’s own ON and OFF buttons when it needs to, and a relay decides whether the speaker gets the radio’s AM or the board’s music. Claude, the AI assistant I’m building this with, wrote the code. I set the rules for how it should behave.</p>
+
+<div class="fig"><a href="/assets/img/2026/proton/software-wiring.png"><img src="/assets/img/2026/proton/software-wiring.png" alt="Diagram of the radio, the add-on board and the network" /></a><br />What the program sees and touches. Red arrows are the board acting on the radio: pressing its buttons and replacing its sound. Everything else is listening.</div>
+
+<h2 id="the-band-button">The band button</h2>
+
+<ul>
+  <li>Coming to AM always gives the network player (AM1).</li>
+  <li>A quick tap to FM and back (under a second) gives the real AM radio (AM2). The same tap again goes back to the player.</li>
+  <li>On FM and on real AM the board switches itself off completely, so the radio is stock.</li>
+  <li>AM2 is never remembered. After FM, a power cut or a restart it is the player again.</li>
+</ul>
+
+<div class="fig"><a href="/assets/img/2026/proton/software-band-rules.png"><img src="/assets/img/2026/proton/software-band-rules.png" alt="State diagram of the band button" /></a><br />Only AM1 keeps the board powered. Grey states have the board off.</div>
+
+<p>With the radio off but the switch left on AM, the board stays awake and listens: for the web page, for my home server, and later for “hey Proton”. If I move the switch to FM while the radio is off, the board notices (a resistor lifts the AM wire a little) and turns itself off.</p>
+
+<p>Two short chimes tell the modes apart, since nothing on the radio can show it: a rising one when the board starts, a falling one before it hands over to real AM. Both can be switched off.</p>
+
+<h2 id="inside">Inside</h2>
+
+<p>One loop runs every 10 ms: read the two wires, decide, then set the relay, the button presses and the board’s own power. The decision part is plain C with no ESP32 calls, so exactly the same file runs on the board, in the PC tests, and inside the circuit simulation of the radio.</p>
+
+<p>The music side is three tasks passing sound along two buffers in the ESP32’s extra memory: one fetches the stream, one decodes it, one feeds the audio board. It plays MP3, AAC, FLAC and Ogg/Opus, follows station playlists and redirects, and waits for 1.5 seconds of sound before the relay switches over. Short Wi-Fi hiccups are covered with silence for up to 4 seconds; after that the relay hands back to real AM rather than flapping.</p>
+
+<div class="fig"><a href="/assets/img/2026/proton/software-sound-path.png"><img src="/assets/img/2026/proton/software-sound-path.png" alt="Diagram of the sound path from the internet to the audio board" /></a><br />Fetch, decode, play. The buffers hold about 30 s of a normal stream and 4 s of decoded sound.</div>
+
+<h2 id="setting-it-up">Setting it up</h2>
+
+<p>No app, no account. If the radio has no Wi-Fi saved, or can’t find it for a minute, it opens its own hotspot, “Proton-Setup”, with a page to pick the network, the station and the level. The page has a password once you set one. Wi-Fi is only on in AM1, so on FM and real AM there’s nothing transmitting near the tuner.</p>
+
+<div class="fig"><a href="/assets/img/2026/proton/software-wifi.png"><img src="/assets/img/2026/proton/software-wifi.png" alt="Diagram of the Wi-Fi states" /></a><br />Home network first, its own hotspot as the fallback.</div>
+
+<h2 id="what-comes-out-a-flac-stream-start-to-speaker">What comes out: a FLAC stream, start to speaker</h2>
+
+<p>I asked what actually reaches the speaker when it plays a FLAC file from my music server. The digital part was checked by putting test tones through a copy of the program’s own sample handling; the analog part comes from the circuit simulation of the radio.</p>
+
+<ol>
+  <li><strong>Decode.</strong> FLAC comes in at 16 or 24 bits, stereo. The program keeps the top 16 bits. For a radio this is plenty: 16 bits is CD quality.</li>
+  <li><strong>Stereo to mono.</strong> The radio has one speaker, so left and right are averaged. Sound in the middle stays as loud, sound on one side only drops 6 dB, and anything recorded out of phase between the channels cancels (rare in practice).</li>
+  <li><strong>Level.</strong> The software level (default 15%) is applied, and the result goes to the audio board as 32-bit samples at the stream’s own sample rate. Nothing is resampled.</li>
+  <li><strong>Audio board.</strong> A PCM5102 DAC, 2.1 V at full scale, so about 0.3 V at 15%.</li>
+  <li><strong>The radio.</strong> Through the relay into the volume knob, the bass and treble network and the original amplifier.</li>
+</ol>
+
+<div class="fig"><a href="/assets/img/2026/proton/software-audio-chain.png"><img src="/assets/img/2026/proton/software-audio-chain.png" alt="Two charts: the radio&#39;s frequency response, and a quiet test tone through the program" /></a><br />Left: the radio's own response from the audio board to the speaker wires (simulation, volume at half). Right: a very quiet tone through the program, with the old and the new way of applying the level.</div>
+
+<p>What I learned from it:</p>
+
+<ul>
+  <li><strong>The software is no longer the weakest link.</strong> The first version applied the level and then rounded back to 16 bits, which left its own noise 76 dB below the loudest the music could be. Writing 32-bit samples instead brings that to 92 dB, about as quiet as the audio board itself. Either way it’s far below what a clock radio speaker in a room can show, but the fix cost a few lines.</li>
+  <li><strong>The radio shapes the sound more than anything digital.</strong> With the knobs at the middle, the volume control’s loudness tap lifts the bass by about 4 dB around 80 to 100 Hz, and the top end falls off: about 5 dB down at 10 kHz and 8 dB at 20 kHz. Treble at full brings the highs back to roughly flat. Whether the 4 inch speaker can follow that bass is not in the simulation.</li>
+  <li><strong>High resolution buys nothing here.</strong> A 96 kHz file plays at 96 kHz, but the radio is already 8 dB down at 20 kHz, and the bigger file leaves less time in the buffers to ride out Wi-Fi gaps.</li>
+  <li><strong>Level against FM.</strong> At 15% a full-scale test tone at half volume comes out about as loud as a loud FM station in the simulation. Listening to sample FM recordings, 15% sounded a bit louder than FM, and I’m keeping it; I’ll match it by ear on the real radio.</li>
+  <li><strong>One song, then AM.</strong> The player treats a FLAC file like a station: when the song ends, the relay hands back to real AM. Playing my music server properly (a queue or playlists) is still to come.</li>
+</ul>
+
+<h2 id="how-its-tested">How it’s tested</h2>
+
+<ul>
+  <li><strong>On the PC:</strong> every band-button situation, all tap patterns, the chimes, and thousands of random sessions with switch bounce, power cuts and restarts. All pass.</li>
+  <li><strong>In an ESP32 emulator:</strong> the whole program with real internet stations, the web page and the box interface. Not in the emulator: Wi-Fi, the audio board, the sense wires.</li>
+  <li><strong>Inside the circuit simulation:</strong> the real decision code runs every 10 ms against a simulation of the board and the radio through a simulated day of use, 60 runs with random part values. All 60 pass.</li>
+  <li><strong>On real hardware:</strong> not yet. A separate test program checks each part (sound, microphone, sense wires, Wi-Fi, the power latch) on the bare modules first.</li>
+</ul>
+
+<h2 id="not-done-yet">Not done yet</h2>
+
+<ul>
+  <li>Updates over Wi-Fi with a fallback copy, so the radio never has to be opened again. Until that works the board stays out of the radio.</li>
+  <li>“Hey Proton”.</li>
+  <li>Alarms run from my home server, with a copy kept on the radio.</li>
+  <li>Checks on the real radio: the button presses, the band sensing, the sound level.</li>
+</ul>
+
+
+</td><td id="s"><div class="bar">About</div><div class="bx">I'm Leonard, a mechanical engineer. I collect typewriters and make parts for them. <a href="/about/">More</a></div>
+<div class="bar">Recent entries</div><div class="bx"><a href="/blog/2026/proton-320-service-manual-to-simulation/">From a service manual to a simulated radio</a><br><a href="/blog/2026/hobbing-selectric-pulleys-and-hubs/">Hobbing Selectric pulleys and hubs</a><br><a href="/blog/2026/proton-321/">PROTON 321</a><br><a href="/blog/2026/type-elements-in-the-browser/">Type Elements, now in your browser</a><br><a href="/blog/2026/stability-commander/">Stability COMmander</a><br><a href="/typewriters/history/events/mingkwai-rediscovered-symposium/">MingKwai, Rediscovered</a><br><a href="/projects/hpwriter-project/">HPWriter</a><br></div>
+<div class="bar">From the collection</div><div class="bx c"><a href="/collections/typewriters/harris-visible-no-4-19149/"><img src="/assets/img/2026/typewriters/harris-visible-no-4-19149/small.jpg" width="168" alt="Harris Visible no. 4 typewriter"></a><br><a href="/collections/typewriters/harris-visible-no-4-19149/">Harris Visible no. 4</a><br><a href="/collections/typewriters/">See all 68</a></div>
+<div class="bar">Categories</div><div class="bx"><a href="/topics/electronics/">Electronics</a> (2)<br><a href="/topics/typewriter-parts/">Typewriter Parts</a> (2)<br><a href="/topics/other-projects/">Other Projects</a> (1)<br><a href="/topics/typewriters/">Typewriters</a> (1)<br><a href="/topics/ideas/">Ideas</a> (1)<br></div>
+<div class="bar">Archives</div><div class="bx"><a href="/archive/december-2026/">December 2026</a><br><a href="/archive/october-2026/">October 2026</a><br><a href="/archive/may-2026/">May 2026</a><br><a href="/archive/december-2025/">December 2025</a><br><a href="/archive/november-2025/">November 2025</a><br></div>
+<div class="bar">My other sites</div><div class="bx"><a href="https://type-elements.leonardchau.com/">Type Elements</a><br><a href="https://leonardchau.com/Digitype/">Digitype</a><br><a href="https://leonardchau.com/typewriters-patents/">Typewriters &amp; Patents</a><br><a href="https://github.com/dairyking98">GitHub</a></div>
+<div class="bx"><a class="xml" href="/feed.xml">XML</a> <a href="/feed.xml">RSS feed</a></div>
+</td></tr></table>
+<div id="ft">Last updated December 14, 2026</div>
+</body>
+</html>

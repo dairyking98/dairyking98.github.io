@@ -4,35 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hobbing Selectric pulleys and hubs - Leonard's Workshop</title>
-<meta name="description" content="Cutting pulley and hub teeth for a modern T5 belt in an IBM Selectric, by rolling a virtual belt around the part.">
+<meta name="description" content="Cutting pulley and hub teeth for a modern T5 belt in an IBM Selectric, by rolling a virtual belt around the part. Then scanning the old and new belts to see how close the real thing is to the book.">
 <link rel="canonical" href="https://leonardchau.com/blog/2026/hobbing-selectric-pulleys-and-hubs/">
 <meta property="og:title" content="Hobbing Selectric pulleys and hubs">
-<meta property="og:description" content="Cutting pulley and hub teeth for a modern T5 belt in an IBM Selectric, by rolling a virtual belt around the part.">
+<meta property="og:description" content="Cutting pulley and hub teeth for a modern T5 belt in an IBM Selectric, by rolling a virtual belt around the part. Then scanning the old and new belts to see how close the real thing is to the book.">
 <meta property="og:url" content="https://leonardchau.com/blog/2026/hobbing-selectric-pulleys-and-hubs/">
 <meta property="og:image" content="https://leonardchau.com/assets/img/site/header.jpg">
 <link rel="alternate" type="application/atom+xml" title="Leonard's Workshop" href="/feed.xml">
-<link rel="stylesheet" href="/assets/css/main.css?v=1797237934">
+<link rel="stylesheet" href="/assets/css/main.css?v=1797309706">
 </head>
 <body>
 <div id="hd"><a href="/"><picture><source media="(max-width:640px)" srcset="/assets/img/site/header-phone.jpg"><img src="/assets/img/site/header.jpg" width="1100" height="118" alt="Leonard's Workshop: typewriters, parts for them, and whatever is on the bench"></picture></a></div>
 <div id="nav"><a href="/">Home</a><a href="/collections/typewriters/">Typewriters</a><a href="/projects/type-elements/typefaces/">Fonts</a><a href="/projects/">Projects</a><a href="/tools/">Charts</a><a href="/resume/">Resume</a><a href="/about/">About</a></div>
 <table id="lay"><tr><td id="m">
-<div class="pn"><a href="/blog/2026/proton-321/">&laquo; PROTON 321: a hidden network player for a Proton 320 clock radio</a> | <a href="/">Main</a>
+<div class="pn"><a href="/blog/2026/proton-321/">&laquo; PROTON 321: a hidden network player for a Proton 320 clock radio</a> | <a href="/">Main</a> | <a href="/blog/2026/proton-320-service-manual-to-simulation/">From a service manual to a simulated radio &raquo;</a>
 </div>
 <div class="date">December 13, 2026</div>
 <h2>Hobbing Selectric pulleys and hubs</h2>
 
 <p>The IBM Selectric has a small toothed belt inside with a 3/16” pitch. I’m replacing that belt with a standard T5 belt, which has a 5 mm pitch. A different pitch needs different teeth, so I’m also making a new 8-tooth pulley and a new 29-tooth hub to match.</p>
 
+<p><img src="/assets/img/2026/hobbing/hobbing.gif" alt="The virtual hob cutting a pulley" /></p>
+
+
+
 <h2 id="letting-the-belt-cut-the-teeth">Letting the belt cut the teeth</h2>
+
+<div class="r"><a href="/assets/img/2026/hobbing/rev-f-render.jpg"><img src="/assets/img/2026/hobbing/rev-f-render.jpg" width="220" alt="3D render of the Rev F pulley in brass" /></a><br />Rev F, the current pulley. 3D render, not a photo.</div>
 
 <p>In a machine shop, a gear tooth can be cut by hobbing: the cutter and the blank turn together, and the tooth shape comes out of that motion. I did the same thing in OpenSCAD, with no metal involved.</p>
 
 <p>The cutter is a straight rack shaped like the belt’s teeth. The code rolls it around a round blank in small steps and subtracts it each time. What’s left is a pulley tooth the belt can roll into and out of. I don’t have to draw the curve, only describe the belt.</p>
-
-<p><img src="/assets/img/2026/hobbing/hobbing.gif" alt="The virtual hob cutting a pulley" /></p>
-
-
 
 <h2 id="from-a-thousand-tiny-cuts-to-a-clean-curve">From a thousand tiny cuts to a clean curve</h2>
 
@@ -46,48 +48,182 @@
 
 <p><img src="/assets/img/2026/hobbing/groove.gif" alt="Old groove and wider groove" /></p>
 
+<p>That raised a better question: wider by how much? To answer it I needed the real belt, not the book.</p>
+
 <h2 id="measuring-the-real-belt">Measuring the real belt</h2>
 
-<p>Up to then I was trusting the textbook T5 shape. So I stood the belt on its edge on an Epson V600 flatbed scanner, put a steel ruler next to it, and scanned it at 1600 dpi. A script straightened out the loop and measured 18 of its 58 teeth.</p>
+<p>I stood the belt on its edge on an Epson V600 flatbed scanner, put a steel ruler next to it, and scanned it at 1600 dpi (one pixel is 0.016 mm). A script found the belt’s edge, straightened the loop out, and measured 18 of its 58 teeth one by one. The ruler checks the scale: it came out within 0.1%.</p>
+
+<div class="fig"><a href="/assets/img/2026/hobbing/t5-belt-straightened.jpg"><img src="/assets/img/2026/hobbing/t5-belt-straightened.jpg" alt="Two strips of the scanned T5 belt, straightened out" /></a><br />The new belt after the script straightened the loop. The faint dashed line inside the belt is the cord.</div>
+
+<p>Here is each tooth against the published T5 shape:</p>
+
+<div class="fig"><a href="/assets/img/2026/hobbing/belt-vs-standard-per-tooth.png"><img src="/assets/img/2026/hobbing/belt-vs-standard-per-tooth.png" alt="Four small charts: tooth height, tip width, base width and flank angle of 18 teeth against the T5 standard" /></a><br />Every one of the 18 teeth is shorter than the standard. The tip width is right on. The standard base width is worked out from the tip width and the 40° angle.</div>
 
 <table>
   <thead>
     <tr>
       <th> </th>
       <th>T5 standard</th>
-      <th>My belt</th>
+      <th>My belt (median of 18)</th>
+      <th>Range</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>Tooth height</td>
       <td>1.20 mm</td>
-      <td>about 1.16 mm</td>
+      <td>1.17 mm</td>
+      <td>1.15 to 1.20</td>
     </tr>
     <tr>
       <td>Tooth tip width</td>
       <td>1.80 mm</td>
-      <td>1.80 mm</td>
+      <td>1.81 mm</td>
+      <td>1.71 to 1.84</td>
     </tr>
     <tr>
-      <td>Tooth angle</td>
+      <td>Tooth base width</td>
+      <td>2.67 mm</td>
+      <td>2.58 mm</td>
+      <td>2.47 to 2.63</td>
+    </tr>
+    <tr>
+      <td>Flank angle</td>
       <td>40°</td>
-      <td>about 37°</td>
+      <td>37°</td>
+      <td>35 to 42</td>
+    </tr>
+    <tr>
+      <td>Cord line, outside the tooth root</td>
+      <td>about 0.43 mm</td>
+      <td>about 0.44 mm</td>
+      <td> </td>
     </tr>
   </tbody>
 </table>
 
-<p>The real teeth are slightly slimmer than the book says. The scan also shows the line where the cord runs inside the belt, which is what sets the true pitch diameter.</p>
+<p>So the real teeth are a little shorter and a little slimmer at the base than the book says. That’s good news for clearance: a groove sized for the textbook tooth already has a bit of room around this one.</p>
 
-<p><img src="/assets/img/2026/hobbing/tooth.gif" alt="My belt against the T5 standard" /></p>
+<h2 id="the-original-ibm-parts">The original IBM parts</h2>
+
+<p>While the scanner was out I scanned the original belt and pulley too, just to see what IBM did. The belt is old, cracked, and its tooth tips are frayed, so take the belt numbers within about 0.05 mm.</p>
+
+<div class="fig"><a href="/assets/img/2026/hobbing/ibm-belt-scan.jpg"><img src="/assets/img/2026/hobbing/ibm-belt-scan.jpg" alt="Scan of the original IBM Selectric belt lying flat" /></a><br />The original belt, 58 teeth.</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>IBM belt</th>
+      <th>Should be (3/16” pitch)</th>
+      <th>Measured</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Pitch</td>
+      <td>4.763 mm</td>
+      <td>4.745 mm</td>
+    </tr>
+    <tr>
+      <td>Length of 58 teeth</td>
+      <td>276.2 mm</td>
+      <td>275.2 mm</td>
+    </tr>
+    <tr>
+      <td>Tooth height</td>
+      <td> </td>
+      <td>1.30 mm</td>
+    </tr>
+    <tr>
+      <td>Tooth tip width</td>
+      <td> </td>
+      <td>1.69 mm</td>
+    </tr>
+    <tr>
+      <td>Flank angle</td>
+      <td> </td>
+      <td>33°</td>
+    </tr>
+    <tr>
+      <td>Total thickness</td>
+      <td> </td>
+      <td>2.38 mm</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The pitch comes out 0.4% short, about a millimetre over the whole belt. Either the old belt has shrunk a little or the measurement is a hair off; I can’t tell which from a scan. Its teeth are taller and narrower than a T5 tooth, with steeper sides:</p>
+
+<div class="fig"><a href="/assets/img/2026/hobbing/belt-teeth-compared.png"><img src="/assets/img/2026/hobbing/belt-teeth-compared.png" alt="Three tooth outlines overlaid: IBM belt, my T5 belt and the T5 standard" /></a><br />All three tooth shapes on top of each other. The IBM tooth is the tallest. Its flat top is partly the frayed rubber.</div>
+
+<div class="r"><a href="/assets/img/2026/hobbing/ibm-pulley-scan.jpg"><img src="/assets/img/2026/hobbing/ibm-pulley-scan.jpg" width="220" alt="Scan of the original IBM pulley standing on end, showing its 8 teeth" /></a><br />The IBM pulley, tooth end down on the scanner glass.</div>
+
+<p>I scanned the pulley standing on end at 3200 dpi.</p>
+
+<p>Here is each belt in its own pulley, at the same scale:</p>
+
+<div class="fig"><a href="/assets/img/2026/hobbing/ibm-vs-rev-f-groove.png"><img src="/assets/img/2026/hobbing/ibm-vs-rev-f-groove.png" alt="Two cross sections: IBM belt in the IBM pulley, and my belt in the Rev F pulley" /></a><br />Left from the scans, right from the CAD model and the scanned belt. IBM's groove hugs the tooth, and its wall over the bore is only 0.36 mm.</div>
+
+<p>Two things stood out. IBM’s belt tooth is as tall as the groove is deep (1.30 mm in a 1.26 mm groove), so it touches the bottom. And there’s only about 0.12 mm of space on each side of the tooth. That’s tighter than I expected.</p>
+
+<h2 id="how-loose-is-right">How loose is right?</h2>
+
+<p>I check every pulley design two ways against the scanned belt. First, with the tooth sitting still in the middle of the groove: how much room is on each side? Second, with the tooth rolling in and out as the belt wraps around: how far can it shift before it hits? The second check treats the tooth as solid, so it’s strict. Even IBM’s own belt and pulley rub in it. Real rubber gives a little.</p>
+
+<p>For a reference I drew a catalog T5 pulley from Misumi’s published groove dimensions, a 10-tooth one, the closest catalog size to my 8 teeth. Then I put my belt through the same two checks.</p>
+
+<div class="fig"><a href="/assets/img/2026/hobbing/fit-by-revision.png"><img src="/assets/img/2026/hobbing/fit-by-revision.png" alt="Bar chart of play each side for the IBM original, Revs C to F and a catalog 10-tooth T5 pulley" /></a><br />All of these use the scanned belts. Rev C is the bumpy print. Rev E went too far, looser than a catalog pulley. Rev F brings it back close to catalog.</div>
+
+<p>Rev E was meant to be the final one. Next to the catalog pulley it was clearly too loose, so I never had it made. Rev F narrows the grooves from 2.2 to 2.0 mm and rounds the tooth tips a little more. It ends up a few hundredths of a millimetre looser than catalog, which I’m fine with.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Rev</th>
+      <th>What changed</th>
+      <th>Groove width / depth</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A</td>
+      <td>First model, in Fusion</td>
+      <td>1.8 / 1.2 mm</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>Rebuilt in SolidCraft</td>
+      <td>1.8 / 1.2 mm</td>
+    </tr>
+    <tr>
+      <td>C</td>
+      <td>Lengths taken from the original pulley</td>
+      <td>1.8 / 1.2 mm</td>
+    </tr>
+    <tr>
+      <td>D</td>
+      <td>Wider grooves after the bumpy print</td>
+      <td>2.2 / 1.2 mm</td>
+    </tr>
+    <tr>
+      <td>E</td>
+      <td>Deeper grooves and rounder corners, for machining</td>
+      <td>2.2 / 1.3 mm</td>
+    </tr>
+    <tr>
+      <td><strong>F</strong></td>
+      <td><strong>Grooves narrowed to catalog fit, rounder tooth tips</strong></td>
+      <td><strong>2.0 / 1.3 mm</strong></td>
+    </tr>
+  </tbody>
+</table>
 
 <h2 id="where-it-stands">Where it stands</h2>
 
-<p><strong>Pulley:</strong> the current design, Rev F, is meant to be machined in brass. Its grooves are 1.3 mm deep, and the inside corners are round enough for a 1.2 mm end mill. By calculation the belt fits about as loosely as it would on a catalog T5 pulley. <strong>Rev F has not been made or tested.</strong> The bumpy print was an older version.</p>
+<p><strong>Pulley:</strong> Rev F is meant to be machined in brass. Its grooves are 1.3 mm deep, so the belt tooth can’t bottom out even if the part comes out 0.05 mm off. The inside corners are round enough for a 1.2 mm end mill. The wall over the bore is 0.59 mm, where IBM’s is 0.36. <strong>Rev F has not been made or tested.</strong> All the fit numbers above are calculated, not felt.</p>
 
 <p><strong>Hub:</strong> the 29-tooth hub is designed, along with the jigs and drivers that press it on and off. My earlier printed hubs slid on by hand, which is too loose, so I made the bore smaller. <strong>The new bore has not been printed or tested yet.</strong></p>
-
-<p>I also scanned the original belt and pulley. IBM’s fit is snugger than mine: about 0.12 mm of space on each side of a belt tooth, against about 0.27 mm in my design. Its wall between the grooves and the bore is only about 0.36 mm thick.</p>
 
 <p>Next: get the parts made, roll the belt on the brass pulley, and press on a hub.</p>
 
@@ -95,9 +231,9 @@
 
 
 </td><td id="s"><div class="bar">About</div><div class="bx">I'm Leonard, a mechanical engineer. I collect typewriters and make parts for them. <a href="/about/">More</a></div>
-<div class="bar">Recent entries</div><div class="bx"><a href="/blog/2026/hobbing-selectric-pulleys-and-hubs/">Hobbing Selectric pulleys and hubs</a><br><a href="/blog/2026/proton-321/">PROTON 321</a><br><a href="/blog/2026/type-elements-in-the-browser/">Type Elements, now in your browser</a><br><a href="/blog/2026/stability-commander/">Stability COMmander</a><br><a href="/typewriters/history/events/mingkwai-rediscovered-symposium/">MingKwai, Rediscovered</a><br><a href="/projects/hpwriter-project/">HPWriter</a><br></div>
+<div class="bar">Recent entries</div><div class="bx"><a href="/blog/2026/proton-320-service-manual-to-simulation/">From a service manual to a simulated radio</a><br><a href="/blog/2026/hobbing-selectric-pulleys-and-hubs/">Hobbing Selectric pulleys and hubs</a><br><a href="/blog/2026/proton-321/">PROTON 321</a><br><a href="/blog/2026/type-elements-in-the-browser/">Type Elements, now in your browser</a><br><a href="/blog/2026/stability-commander/">Stability COMmander</a><br><a href="/typewriters/history/events/mingkwai-rediscovered-symposium/">MingKwai, Rediscovered</a><br><a href="/projects/hpwriter-project/">HPWriter</a><br></div>
 <div class="bar">From the collection</div><div class="bx c"><a href="/collections/typewriters/harris-visible-no-4-19149/"><img src="/assets/img/2026/typewriters/harris-visible-no-4-19149/small.jpg" width="168" alt="Harris Visible no. 4 typewriter"></a><br><a href="/collections/typewriters/harris-visible-no-4-19149/">Harris Visible no. 4</a><br><a href="/collections/typewriters/">See all 68</a></div>
-<div class="bar">Categories</div><div class="bx"><a href="/topics/typewriter-parts/">Typewriter Parts</a> (2)<br><a href="/topics/electronics/">Electronics</a> (1)<br><a href="/topics/other-projects/">Other Projects</a> (1)<br><a href="/topics/typewriters/">Typewriters</a> (1)<br><a href="/topics/ideas/">Ideas</a> (1)<br></div>
+<div class="bar">Categories</div><div class="bx"><a href="/topics/electronics/">Electronics</a> (2)<br><a href="/topics/typewriter-parts/">Typewriter Parts</a> (2)<br><a href="/topics/other-projects/">Other Projects</a> (1)<br><a href="/topics/typewriters/">Typewriters</a> (1)<br><a href="/topics/ideas/">Ideas</a> (1)<br></div>
 <div class="bar">Archives</div><div class="bx"><a href="/archive/december-2026/">December 2026</a><br><a href="/archive/october-2026/">October 2026</a><br><a href="/archive/may-2026/">May 2026</a><br><a href="/archive/december-2025/">December 2025</a><br><a href="/archive/november-2025/">November 2025</a><br></div>
 <div class="bar">My other sites</div><div class="bx"><a href="https://type-elements.leonardchau.com/">Type Elements</a><br><a href="https://leonardchau.com/Digitype/">Digitype</a><br><a href="https://leonardchau.com/typewriters-patents/">Typewriters &amp; Patents</a><br><a href="https://github.com/dairyking98">GitHub</a></div>
 <div class="bx"><a class="xml" href="/feed.xml">XML</a> <a href="/feed.xml">RSS feed</a></div>

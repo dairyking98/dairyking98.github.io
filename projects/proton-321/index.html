@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROTON 321 - Leonard's Workshop</title>
+<meta name="description" content="A Proton 320 clock radio, recapped, with a hidden board that adds a Wi-Fi player on the AM button. Board ordered, not built yet.">
+<link rel="canonical" href="https://leonardchau.com/projects/proton-321/">
+<meta property="og:title" content="PROTON 321">
+<meta property="og:description" content="A Proton 320 clock radio, recapped, with a hidden board that adds a Wi-Fi player on the AM button. Board ordered, not built yet.">
+<meta property="og:url" content="https://leonardchau.com/projects/proton-321/">
+<meta property="og:image" content="https://leonardchau.com/assets/img/site/header.jpg">
+<link rel="alternate" type="application/atom+xml" title="Leonard's Workshop" href="/feed.xml">
+<link rel="stylesheet" href="/assets/css/main.css?v=1797309706">
+</head>
+<body>
+<div id="hd"><a href="/"><picture><source media="(max-width:640px)" srcset="/assets/img/site/header-phone.jpg"><img src="/assets/img/site/header.jpg" width="1100" height="118" alt="Leonard's Workshop: typewriters, parts for them, and whatever is on the bench"></picture></a></div>
+<div id="nav"><a href="/">Home</a><a href="/collections/typewriters/">Typewriters</a><a href="/projects/type-elements/typefaces/">Fonts</a><a href="/projects/" class="in">Projects</a><a href="/tools/">Charts</a><a href="/resume/">Resume</a><a href="/about/">About</a></div>
+<table id="lay"><tr><td id="m">
+<h2>PROTON 321</h2>
+<p><strong>Status: on the bench.</strong> The radio is recapped and its connection points are checked. Five boards are ordered and on their way. Nothing has been built, so nothing on this page is proven yet.</p>
+
+<p>Diary posts: <a href="/blog/2026/proton-321/">PROTON 321: a hidden network player for a Proton 320 clock radio</a>, <a href="/blog/2026/proton-320-service-manual-to-simulation/">From a service manual to a simulated radio</a></p>
+
+<p>The ESP32 program, with diagrams and what comes out of the speaker: <a href="/projects/proton-321/software/">PROTON 321: the software</a></p>
+
+<div class="fig"><a href="/assets/img/2026/proton/proton-320-as-found.jpg"><img src="/assets/img/2026/proton/proton-320-as-found.jpg" alt="Proton 320 clock radio with a Goodwill price sticker" /></a><br />The radio as I found it, before the recap.</div>
+
+<h2 id="the-radio">The radio</h2>
+
+<p>The Proton 320 came out in the early 1980s and was sold as a luxury clock radio. It cost about $100 when ordinary clock radios cost about $25. It is all black, heavy, with a built-in transformer, and has a blue-green fluorescent display, two alarms, an alarm that fades in, a display that dims in the dark, and separate bass and treble. A 4 inch speaker gives it more bass than you expect from a clock radio. It was made in Taiwan.</p>
+
+<p>I found mine in a thrift store. It looked cool, so I bought it and started reading about it. It wasn’t playing well, and the cause turned out to be old capacitors, so I recapped it. Once that was done I had an idea: put my own radio station on it, without cutting into it, while keeping the analog parts and everything the radio already does.</p>
+
+<h2 id="the-recap-december-12-2026">The recap (December 12, 2026)</h2>
+
+<ul>
+  <li>All 30 electrolytic capacitors replaced in four stages, with the radio switched on after each stage.</li>
+  <li>Every old part measured on an LCR meter as it came out: 6 dead or bad, 6 worn, 18 still fine.</li>
+  <li>The left side of the display had been dim. It was even after the first stage, where the clock supply capacitor measured 21 µF instead of 47. I can’t prove that was the cause.</li>
+  <li>New dial lamp.</li>
+  <li>Still to do: clean the switches, replace the crumbling foam behind the buttons, and swap R807 for a 1 watt part. R807 feeds the clock all the time and had browned the board around it. Other 320 owners report the same marks.</li>
+</ul>
+
+<h2 id="what-the-board-does">What the board does</h2>
+
+<ul>
+  <li><strong>FM:</strong> unchanged. The board is switched off completely.</li>
+  <li><strong>AM, first press:</strong> a Wi-Fi music player (internet radio, or a music server at home). Later, a voice assistant that answers to “hey Proton”.</li>
+  <li><strong>AM, second press:</strong> the real AM radio, also with the board switched off.</li>
+  <li>It can switch the radio on and off by imitating short presses of the radio’s own ON and OFF buttons. So the radio’s own buttons keep working as before.</li>
+  <li>It sets itself up from its own Wi-Fi hotspot and needs no account, app or server, so somebody else could build one.</li>
+</ul>
+
+<div class="fig"><a href="/assets/img/2026/proton/flow-band-button.png"><img src="/assets/img/2026/proton/flow-band-button.png" alt="Flowchart of the band button" /></a><br />What the band button does. Dashed boxes are the voice part, not written yet.</div>
+
+<h2 id="rules-i-set">Rules I set</h2>
+
+<ul>
+  <li>No changes to the housing.</li>
+  <li>Solder only to pads that are already on the radio’s board. Nothing gets cut or lifted.</li>
+  <li>If the board dies, the radio is a normal Proton 320 again.</li>
+</ul>
+
+<h2 id="the-board">The board</h2>
+
+<div class="fig"><a href="/assets/img/2026/proton/rev-i-angled.jpg"><img src="/assets/img/2026/proton/rev-i-angled.jpg" alt="PROTON 321 rev I with its parts" /></a><br />Rev I with its parts. 3D render, not a photo. The ESP32 and audio board plug into the empty rows.</div>
+
+<ul>
+  <li>73 x 72 mm, two layers, ordinary through-hole parts, curved copper like old hand-taped boards.</li>
+  <li>An ESP32-S3 module, a small I2S audio board, a MEMS microphone, a 5 V converter and one relay.</li>
+  <li>Nine wires to the radio: power and ground, the 14 V supply, the band switch, the AM stage (to quiet it while the player runs), the audio input, and the ON and OFF buttons.</li>
+  <li>Nine versions (A to I) in two days. Rev H was nearly ordered, until we found that the radio’s own OFF button could not switch the radio off after a voice command had switched it on. Rev I fixes that.</li>
+  <li>Designed with Claude, an AI assistant, which did the board drawing and the simulations.</li>
+</ul>
+
+<div class="fig"><a href="/assets/img/2026/proton/wiring.png"><img src="/assets/img/2026/proton/wiring.png" alt="Wiring diagram, radio to board" /></a><br />The nine wires. Red goes through the relay, green presses the radio's buttons. Click for full size.</div>
+
+<div class="fig"><a href="/assets/img/2026/proton/rev-a-vs-rev-i.jpg"><img src="/assets/img/2026/proton/rev-a-vs-rev-i.jpg" alt="Rev A next to rev I" /></a><br />Rev A, the first try, next to rev I.</div>
+
+<div class="fig"><a href="/assets/img/2026/proton/flow-history.png"><img src="/assets/img/2026/proton/flow-history.png" alt="Timeline from rev A to the order" /></a><br />Two days, start to order.</div>
+
+<div class="fig"><a href="/assets/img/2026/proton/rev-i-angled-back.jpg"><img src="/assets/img/2026/proton/rev-i-angled-back.jpg" alt="Back of the rev I board" /></a><br />The back, with the wire list and a signature for whoever opens the radio next.</div>
+
+<h2 id="schematic">Schematic</h2>
+
+<p>The KiCad sheet now has every connection drawn as a wire. Only the ESP32, the radio plug and the microphone plug connect by name, as usual for modules. KiCad confirms that it matches the ordered board exactly: same parts, same connections.</p>
+
+<div class="fig"><a href="/assets/img/2026/proton/schematic-rev-i.png"><img src="/assets/img/2026/proton/schematic-rev-i.png" alt="KiCad schematic of rev I, wired" /></a><br />The KiCad sheet. Click for full size, or get the <a href="/assets/img/2026/proton/schematic-rev-i.pdf">PDF</a>.</div>
+
+<p>The same circuit in five easier pieces. Blue = wires to the radio, orange = ESP32 pins.</p>
+
+<div class="fig"><a href="/assets/img/2026/proton/wired-power.png"><img src="/assets/img/2026/proton/wired-power.png" alt="Schematic part 1: power" /></a><br />1. Power: an AM press starts the board, the ESP32 keeps it on.</div>
+
+<div class="fig"><a href="/assets/img/2026/proton/wired-sense.png"><img src="/assets/img/2026/proton/wired-sense.png" alt="Schematic part 2: sense" /></a><br />2. Sense: is the radio on, is AM selected.</div>
+
+<div class="fig"><a href="/assets/img/2026/proton/wired-buttons.png"><img src="/assets/img/2026/proton/wired-buttons.png" alt="Schematic part 3: ON and OFF presses" /></a><br />3. Pressing the radio's own ON and OFF.</div>
+
+<div class="fig"><a href="/assets/img/2026/proton/wired-audio.png"><img src="/assets/img/2026/proton/wired-audio.png" alt="Schematic part 4: audio and relay" /></a><br />4. Audio and relay: the stream goes in, the AM stage goes quiet.</div>
+
+<div class="fig"><a href="/assets/img/2026/proton/wired-esp32.png"><img src="/assets/img/2026/proton/wired-esp32.png" alt="Schematic part 5: ESP32 and microphone" /></a><br />5. ESP32-S3, microphone and audio board straps.</div>
+
+<h2 id="simulation-with-the-real-software">Simulation with the real software</h2>
+
+<p>The board’s own software runs inside a circuit simulation of the board and the radio, deciding every 10 ms from the simulated voltages. One simulated day of use (switching on and off by hand and by voice, FM, AM, real AM, an ESP32 restart, a power cut), 60 runs with random part values: all 60 pass all 14 checks. Then alarms and sound levels, below. How the circuit got from the service manual into the simulator: <a href="/blog/2026/proton-320-service-manual-to-simulation/">From a service manual to a simulated radio</a>.</p>
+
+<div class="fig"><a href="/assets/img/2026/proton/cosim-day.png"><img src="/assets/img/2026/proton/cosim-day.png" alt="Chart of one simulated day" /></a><br />One simulated day. Click for full size.</div>
+
+<p><strong>Watch the day play out:</strong> <a href="/assets/proton/simulated-day.html">the simulated day as an animation</a>. A drawn radio shows its buttons being pressed, the band button and the board’s lights, with the traces running underneath. Drag the traces to jump around. It is made from the same simulation by one command, so it updates whenever the design does.</p>
+
+<h3 id="alarms">Alarms</h3>
+
+<p>Eleven alarm situations, each run with a fast and a slow-starting ESP32. 54 of 56 checks pass:</p>
+
+<ul>
+  <li>A radio alarm on AM1 switches the radio on and the network plays, with real AM held quiet.</li>
+  <li>If the Wi-Fi or the station is down, the relay opens after the chime and <strong>real AM wakes me</strong> instead of silence.</li>
+  <li>An alarm after “hey Proton, turn off” the night before still plays. It is not left silent.</li>
+  <li>On FM, an alarm plays FM and the board stays off.</li>
+  <li>An alarm also wakes the board when it was asleep.</li>
+  <li>Snooze stops it, and it comes back and plays again.</li>
+  <li>The radio’s own OFF button, or “turn off” by voice, ends a ringing alarm, and it stays off.</li>
+  <li>A buzzer alarm is left alone: no presses, no relay.</li>
+  <li>When the sleep timer runs out, the radio goes off and the board goes quiet but stays ready.</li>
+</ul>
+
+<p>The two that don’t pass are a decision, not a fault. Real AM (AM2) isn’t remembered once the radio is off. So if I go to sleep on real AM, the alarm wakes me with the network radio. I haven’t decided yet whether that is what I want.</p>
+
+<h3 id="power-cuts">Power cuts</h3>
+
+<p>The clock keeps its time through a short power cut on what is left in the radio’s big smoothing capacitor, C812, unless the 9 V backup battery is fitted. An awake board drains that capacitor much faster. With the radio off on AM, the clock forgets after about half a second instead of about 3 seconds. With the radio switched on, a stock 320 only manages a quarter of a second anyway. The fix would be the 9 V backup battery, which keeps the time and alarms through any cut. I don’t mind setting the clock again after a power cut, so mine goes without. After a cut, the radio comes back off, just like a stock 320, and the board comes back by itself, ready for “hey Proton”.</p>
+
+<h3 id="sound-levels">Sound levels</h3>
+
+<p>How loud the stream is against the radio’s own stations, for each software level and volume knob position:</p>
+
+<div class="fig"><a href="/assets/img/2026/proton/levels.png"><img src="/assets/img/2026/proton/levels.png" alt="Chart of speaker power against volume knob position" /></a><br />Solid: the stream at five software levels. Dashed: FM and AM, at levels I still have to measure.</div>
+
+<p>At the software’s default level (33%) the stream comes out louder than FM: about 6 dB above a loud FM station and 15 dB above a quiet one. Around 6 to 17% it matches FM, so the default should come down to about 10 to 15%. At 33% the amplifier also starts to clip from about 80% of the volume knob, which a lower default avoids too. Turning the level down in software costs nothing audible: the audio board’s noise stays about 90 dB below the music even then. The level can be set on the radio’s web page, so I’ll match it to FM by ear once it’s built.</p>
+
+<h2 id="tests-on-the-real-radio-december-13-2026">Tests on the real radio (December 13, 2026)</h2>
+
+<p>Before ordering, I measured each of the nine connection points with the radio running:</p>
+
+<ul>
+  <li>Supply and 14 V rail where the simulation expected them.</li>
+  <li>The band switch line shows AM and drops away on FM.</li>
+  <li>The AM stage and the audio point read as expected.</li>
+  <li>A 20 Ω resistor across the OFF line switched the radio off, and it stayed off. A resistor across the ON line switched it back on, and it stayed on. The radio’s own OFF button still worked afterwards.</li>
+</ul>
+
+<p>All nine points passed, so I ordered five boards from JLCPCB.</p>
+
+<h2 id="not-done-yet">Not done yet</h2>
+
+<ul>
+  <li>No board built. The ESP32 and the audio board arrive later this month.</li>
+  <li>The player software runs only in an emulator so far, and its decision part inside the circuit simulation. “Hey Proton” is not written.</li>
+  <li>Not known yet: whether Wi-Fi adds noise to the sound. Alarms, sleep and sound levels are simulated, not tried.</li>
+  <li>AM is weak on this radio. So far I have only tried it in my garage, which is full of chargers and LED lamps.</li>
+</ul>
+
+
+</td><td id="s"><div class="bar">About</div><div class="bx">I'm Leonard, a mechanical engineer. I collect typewriters and make parts for them. <a href="/about/">More</a></div>
+<div class="bar">Recent entries</div><div class="bx"><a href="/blog/2026/proton-320-service-manual-to-simulation/">From a service manual to a simulated radio</a><br><a href="/blog/2026/hobbing-selectric-pulleys-and-hubs/">Hobbing Selectric pulleys and hubs</a><br><a href="/blog/2026/proton-321/">PROTON 321</a><br><a href="/blog/2026/type-elements-in-the-browser/">Type Elements, now in your browser</a><br><a href="/blog/2026/stability-commander/">Stability COMmander</a><br><a href="/typewriters/history/events/mingkwai-rediscovered-symposium/">MingKwai, Rediscovered</a><br><a href="/projects/hpwriter-project/">HPWriter</a><br></div>
+<div class="bar">From the collection</div><div class="bx c"><a href="/collections/typewriters/harris-visible-no-4-19149/"><img src="/assets/img/2026/typewriters/harris-visible-no-4-19149/small.jpg" width="168" alt="Harris Visible no. 4 typewriter"></a><br><a href="/collections/typewriters/harris-visible-no-4-19149/">Harris Visible no. 4</a><br><a href="/collections/typewriters/">See all 68</a></div>
+<div class="bar">Categories</div><div class="bx"><a href="/topics/electronics/">Electronics</a> (2)<br><a href="/topics/typewriter-parts/">Typewriter Parts</a> (2)<br><a href="/topics/other-projects/">Other Projects</a> (1)<br><a href="/topics/typewriters/">Typewriters</a> (1)<br><a href="/topics/ideas/">Ideas</a> (1)<br></div>
+<div class="bar">Archives</div><div class="bx"><a href="/archive/december-2026/">December 2026</a><br><a href="/archive/october-2026/">October 2026</a><br><a href="/archive/may-2026/">May 2026</a><br><a href="/archive/december-2025/">December 2025</a><br><a href="/archive/november-2025/">November 2025</a><br></div>
+<div class="bar">My other sites</div><div class="bx"><a href="https://type-elements.leonardchau.com/">Type Elements</a><br><a href="https://leonardchau.com/Digitype/">Digitype</a><br><a href="https://leonardchau.com/typewriters-patents/">Typewriters &amp; Patents</a><br><a href="https://github.com/dairyking98">GitHub</a></div>
+<div class="bx"><a class="xml" href="/feed.xml">XML</a> <a href="/feed.xml">RSS feed</a></div>
+</td></tr></table>
+<div id="ft">Last updated December 14, 2026</div>
+</body>
+</html>
