@@ -3,7 +3,7 @@ layout: single
 title: PROTON 321
 description: A Proton 320 clock radio, recapped, with a hidden board that adds a Wi-Fi player on the AM button. Board ordered, not built yet.
 header:
-  teaser: /assets/img/2026/proton/proton-321-rev-i.jpg
+  teaser: /assets/img/2026/proton/rev-i-angled.jpg
 importance: 2
 category: electronics
 ---
@@ -12,7 +12,7 @@ category: electronics
 
 Diary posts: [PROTON 321: a hidden network player for a Proton 320 clock radio](/blog/2026/proton-321/)
 
-{% include figure image_path="assets/img/2026/proton/proton-321-rev-i.jpg" alt="PROTON 321 rev I circuit board, front" caption="Rev I, front. Computer drawing, not a photo." %}
+{% include figure image_path="assets/img/2026/proton/rev-i-angled.jpg" alt="PROTON 321 rev I with its parts" caption="Rev I with its parts. 3D render, not a photo. The ESP32 and audio board plug into the empty rows." %}
 
 ## The radio
 
@@ -36,6 +36,8 @@ I wanted one when they were new and never bought one, because they were so expen
 - It can switch the radio on and off by imitating short presses of the radio's own ON and OFF buttons. So the radio's own buttons keep working as before.
 - It sets itself up from its own Wi-Fi hotspot and needs no account, app or server, so somebody else could build one.
 
+{% include figure image_path="assets/img/2026/proton/flow-band-button.png" alt="Flowchart of the band button" caption="What the band button does. Dashed boxes are the voice part, not written yet." %}
+
 ## Rules I set
 
 - No changes to the housing.
@@ -50,7 +52,15 @@ I wanted one when they were new and never bought one, because they were so expen
 - Nine versions (A to I) in two days. Rev H was nearly ordered, until we found that the radio's own OFF button could not switch the radio off after a voice command had switched it on. Rev I fixes that.
 - Designed with Claude, an AI assistant, which did the board drawing and the simulations.
 
-{% include figure image_path="assets/img/2026/proton/proton-321-rev-i-back.jpg" alt="PROTON 321 rev I circuit board, back" caption="Rev I, back. Computer drawing, not a photo." %}
+{% include figure image_path="assets/img/2026/proton/wiring.png" alt="Wiring diagram, radio to board" caption="The nine wires. Red goes through the relay, green presses the radio's buttons. Click for full size." %}
+
+{% include figure image_path="assets/img/2026/proton/schematic-rev-i.png" alt="Schematic of rev I" caption="The whole schematic. Click for full size, or get the <a href='/assets/img/2026/proton/schematic-rev-i.pdf'>PDF</a>." %}
+
+{% include figure image_path="assets/img/2026/proton/rev-a-vs-rev-i.jpg" alt="Rev A next to rev I" caption="Rev A, the first try, next to rev I." %}
+
+{% include figure image_path="assets/img/2026/proton/flow-history.png" alt="Timeline from rev A to the order" caption="Two days, start to order." %}
+
+{% include figure image_path="assets/img/2026/proton/rev-i-angled-back.jpg" alt="Back of the rev I board" caption="The back, with the wire list and a signature for whoever opens the radio next." %}
 
 ## Tests on the real radio (December 13, 2026)
 
