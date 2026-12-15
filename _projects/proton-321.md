@@ -92,6 +92,10 @@ The board's own software runs inside a circuit simulation of the board and the r
 
 **Watch the day play out:** <a href="/assets/proton/simulated-day.html">the simulated day as an animation</a>. A drawn radio shows its buttons being pressed, the band button and the board's lights, with the traces running underneath. Drag the traces to jump around. It is made from the same simulation by one command, so it updates whenever the design does.
 
+**And one I can play with.** On my home server there is also a live version of the same simulation, where I am the one pressing the buttons. Every one-finger control works: ON, OFF, SNOOZE, SLEEP, the band button, the four alarm buttons, the SET switch with UP and DOWN, all four knobs, pulling the plug and the 9 V battery. The board's real software makes its decisions as I go, and time can run 10 or 50 times faster to get to an alarm. The sound is simulated too: the browser works out the radio's own volume, tone and amplifier circuit for every sample, clipping included, and plays it. Real AM comes from a public shortwave receiver somewhere in the Americas tuned by the dial, and FM from real stations near it. It needs the server, so it is not on this site; this is what it looks like.
+
+{% include figure image_path="assets/img/2026/proton/live-radio.png" alt="The live simulated radio: drawn PROTON 321 with its buttons, knobs and top panel, and the add-on board's lights" caption="The live simulation, playing the network stream after a press of ON." %}
+
 ### Alarms
 
 Eleven alarm situations, each run with a fast and a slow-starting ESP32. 54 of 56 checks pass:
