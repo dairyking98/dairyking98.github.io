@@ -26,6 +26,10 @@ The board in [PROTON 321](/projects/proton-321/) is run by an ESP32-S3. Its prog
 
 With the radio off but the switch left on AM, the board stays awake and listens: for the web page, for my home server, and later for "hey Proton". If I move the switch to FM while the radio is off, the board notices (a resistor lifts the AM wire a little) and turns itself off.
 
+There are two ways to turn it off. **Turn off** switches the radio off but keeps the board awake, so the page, my server and the alarms can still reach it. **Shut down** leaves the radio alone and does what a tap to real AM does: a falling chime, the relay hands back to the radio's own AM, and the board cuts its own power. Nothing can reach it after that; it comes back on the next press of ON or a tap to FM and back, as the player again.
+
+With the board unpowered the radio works exactly as it did before. The relay rests open, so the audio wire is cut off from the audio board and the AM stage isn't quieted, the button circuits sit open, and nothing transmits. What stays connected is passive: about 100 kΩ of sensing resistors on the supply and the AM line, and the capacitor that wakes the board for about 2 seconds when the switch lands on AM.
+
 Two short chimes tell the modes apart, since nothing on the radio can show it: a rising one when the board starts, a falling one before it hands over to real AM. Both can be switched off.
 
 ## Inside

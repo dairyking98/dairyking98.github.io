@@ -36,6 +36,7 @@ I found mine in a thrift store. It looked cool, so I bought it and started readi
 - **AM, first press:** a Wi-Fi music player (internet radio, or a music server at home). Later, a voice assistant that answers to "hey Proton".
 - **AM, second press:** the real AM radio, also with the board switched off.
 - It can switch the radio on and off by imitating short presses of the radio's own ON and OFF buttons. So the radio's own buttons keep working as before.
+- A shutdown command hands back to real AM and switches the board off completely. Unpowered, the board leaves the radio as it was. It comes back on the next ON press or a tap to FM and back.
 - It sets itself up from its own Wi-Fi hotspot and needs no account, app or server, so somebody else could build one.
 
 {% include figure image_path="assets/img/2026/proton/flow-band-button.png" alt="Flowchart of the band button" caption="What the band button does. Dashed boxes are the voice part, not written yet." %}
