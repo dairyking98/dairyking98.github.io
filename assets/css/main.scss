@@ -540,11 +540,12 @@ $wavelength-bar-height: clamp(40px, 7vw, 60px);
 #rc-swatches button{min-height:54px;padding:4px 2px;border:1px solid #555;line-height:1.3}
 #rc-swatches b,#rc-swatches span{display:block}
 #rc-swatches button:disabled{opacity:.22}
+#rc-tool button:active:not(:disabled){filter:brightness(.75);transform:scale(.96)}
 #rc-swatches button[aria-pressed="true"]{outline:3px solid #b01c1c;outline-offset:1px}
 #rc-swatches .rc-none{grid-column:1/-1;min-height:40px;border-style:dashed}
 #rc-swatches .rc-none b,#rc-swatches .rc-none span{display:inline;margin:0 4px}
 #rc-standard{min-height:2.6em}
-#rc-input{font:inherit;width:9em;padding:6px 8px;border:1px solid #8c7a45;border-radius:0}
+#rc-input{font:inherit;flex:1 1 60px;min-width:0;max-width:14em;margin-left:auto;padding:6px 8px;border:1px solid #8c7a45;border-radius:0}
 #rc-keys{color:#666;font-size:10px}
 #m .rc-table td,#m .rc-table th{font-size:13px;padding:5px 12px}
 #m .rc-table td{text-align:right}
@@ -574,6 +575,33 @@ $wavelength-bar-height: clamp(40px, 7vw, 60px);
   #m .rc-table tbody th{min-width:0}
 }
 @media (hover:none){#rc-keys{display:none}}
+// Phones, this page only: slim header and one-line menu, so the whole tool fits one screen
+@media (max-width:640px),(max-height:500px) and (pointer:coarse){
+  body:has(#rc-tool){
+    #hd img{width:100%;height:46px;object-fit:cover;object-position:0 22%}
+    #nav{display:flex;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding:0 4px}
+    #nav a,#nav b{flex:none;padding:12px 9px;line-height:1.2}
+  }
+  #rc-swatches button{min-height:clamp(52px,calc((100svh - 490px)/3),88px)}
+  #rc-swatches .rc-none{min-height:40px}
+}
+// Phone held sideways: resistor on the left, colors on the right
+@media (max-height:500px) and (pointer:coarse) and (orientation:landscape){
+  body:has(#rc-tool){font-size:14px;
+    #hd,#s,#m>h2:first-child{display:none!important}
+    #nav a,#nav b{padding:8px 9px}
+    #m{padding:6px 14px 20px}
+  }
+  #rc-tool{max-width:none;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto) 1fr;column-gap:16px}
+  #rc-tool>*{grid-column:1;min-width:0}
+  #rc-tool #rc-swatches{grid-column:2;grid-row:1/span 6;align-content:start;margin-top:8px}
+  #rc-swatches button{min-height:clamp(48px,calc((100svh - 130px)/3),80px)}
+  .rc-row{margin:6px 0}
+  .rc-row button,#rc-input{min-height:40px;box-sizing:border-box}
+  #rc-input{font-size:16px}
+  #rc-bands i{height:34px}
+  #rc-body{margin:4px 0}
+}
 @media print{
   body:has(#rc-ref) #hd,body:has(#rc-ref) #nav,body:has(#rc-ref) #s,body:has(#rc-ref) #ft,body:has(#rc-ref) #rc-tool{display:none}
   #rc-ref *{print-color-adjust:exact;-webkit-print-color-adjust:exact}

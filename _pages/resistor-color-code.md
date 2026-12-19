@@ -9,18 +9,16 @@ description: Tap the bands on a 4, 5 or 6 band resistor and read its value, or t
 <div id="rc-tool" hidden>
 <div class="rc-row">
 <span>Bands</span><button type="button" id="rc-auto">Auto</button><button type="button" id="rc-n4" aria-label="4 bands">4</button><button type="button" id="rc-n5" aria-label="5 bands">5</button><button type="button" id="rc-n6" aria-label="6 bands">6</button>
-<a href="#table">Table</a>
+<input type="text" id="rc-input" aria-label="Or type a value" placeholder="or 4k7" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
 </div>
 <div id="rc-result" role="status"><div id="rc-value"></div><div id="rc-range"></div></div>
 <div id="rc-body"><div id="rc-bands"></div></div>
 <div id="rc-prompt"></div>
 <div id="rc-swatches"></div>
 <div class="rc-row">
-<button type="button" id="rc-clear">Clear</button><button type="button" id="rc-flip">Read from other end</button>
+<button type="button" id="rc-clear">Clear</button><button type="button" id="rc-flip">Read from other end</button><a href="#table">Table</a>
 </div>
 <div id="rc-standard"></div>
-<div class="rc-row"><label for="rc-input">Or type a value</label>
-<input type="text" id="rc-input" placeholder="4k7" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></div>
 <div id="rc-keys">Keys: <b>0</b> to <b>9</b> for black to white, <b>G</b> gold, <b>S</b> silver, <b>N</b> no band, <b>Backspace</b> undo, <b>Esc</b> clear, <b>/</b> type a value.</div>
 </div>
 
