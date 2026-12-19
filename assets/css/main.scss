@@ -499,3 +499,82 @@ $wavelength-bar-height: clamp(40px, 7vw, 60px);
   pre,code{font-size:13px}
   #m .fig{font-size:14px}
 }
+
+// /resistor-color-code/
+// Band colors: text on each is black or white, whichever reads better.
+.rc-black{background:#111!important;color:#fff}
+.rc-brown{background:#7a4320!important;color:#fff}
+.rc-red{background:#cc1f1a!important;color:#fff}
+.rc-orange{background:#f58a1f!important;color:#000}
+.rc-yellow{background:#f8dc1c!important;color:#000}
+.rc-green{background:#1f7a35!important;color:#fff}
+.rc-blue{background:#1c56b8!important;color:#fff}
+.rc-violet{background:#7c3aa8!important;color:#fff}
+.rc-grey{background:#8f8f8f!important;color:#000}
+.rc-white{background:#fff!important;color:#000}
+.rc-gold{background:#c9a43a!important;color:#000}
+.rc-silver{background:#cdd1d4!important;color:#000}
+.rc-none{background:#fff!important;color:#222}
+#rc-tool{max-width:520px;margin:8px 0 26px}
+#rc-tool[hidden],#rc-tool [hidden]{display:none}
+#rc-tool button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer;border-radius:0}
+#rc-tool button:disabled{cursor:default}
+#rc-tool button:focus-visible,#rc-input:focus-visible{outline:3px solid #003399;outline-offset:1px}
+.rc-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.rc-row a{margin-left:auto;padding:6px 0}
+.rc-row button,#rc-standard button{background:#f6f1e1;color:#3a2410;border:1px solid #8c7a45;padding:6px 10px}
+.rc-row button[aria-pressed="true"]{background:#b01c1c;color:#fff;border-color:#b01c1c;font-weight:bold}
+.rc-row button:disabled{opacity:.45}
+#rc-value{font:bold 30px/1.2 Georgia,"Times New Roman",serif}
+#rc-range{min-height:1.5em;color:#555}
+#rc-body{margin:8px 0;background:linear-gradient(#999,#999) center/100% 4px no-repeat;padding:0 22px}
+#rc-bands{display:flex;background:#e6d3a6;border:1px solid #8c7a45;padding:0 6px}
+#rc-bands.n5,#rc-bands.n6{background:#a9cfe0;border-color:#54808f}
+#rc-bands button{flex:1 1 0;min-width:0;padding:0 0 4px;border:0;border-top:4px solid transparent;border-bottom:4px solid transparent;background:none;color:#000;text-align:center}
+#rc-bands button[aria-pressed="true"]{border-color:#b01c1c;background:rgba(255,255,255,.55)}
+#rc-bands i{display:block;width:22px;height:52px;margin:0 auto 3px;outline:1px solid rgba(0,0,0,.45)}
+#rc-bands .rc-empty,#rc-bands .rc-none{background:none!important;outline:1px dashed #555}
+#rc-bands span{font-weight:bold;white-space:nowrap}
+#rc-prompt{font-weight:bold;min-height:1.5em;margin:6px 0}
+#rc-swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#rc-swatches button{min-height:54px;padding:4px 2px;border:1px solid #555;line-height:1.3}
+#rc-swatches b,#rc-swatches span{display:block}
+#rc-swatches button:disabled{opacity:.22}
+#rc-swatches button[aria-pressed="true"]{outline:3px solid #b01c1c;outline-offset:1px}
+#rc-swatches .rc-none{grid-column:1/-1;min-height:40px;border-style:dashed}
+#rc-swatches .rc-none b,#rc-swatches .rc-none span{display:inline;margin:0 4px}
+#rc-standard{min-height:2.6em}
+#rc-input{font:inherit;width:9em;padding:6px 8px;border:1px solid #8c7a45;border-radius:0}
+#rc-keys{color:#666;font-size:10px}
+#m .rc-table td,#m .rc-table th{font-size:13px;padding:5px 12px}
+#m .rc-table td{text-align:right}
+#m .rc-table tbody th{min-width:70px}
+#m .rc-e24 td{font-size:13px;padding:5px 12px;text-align:right}
+.rc-ex{display:inline-flex;gap:4px;background:#e6d3a6;border:1px solid #8c7a45;padding:0 6px}
+.rc-ex i{width:8px;height:22px}
+.rc-src{color:#666}
+#rc-ref .g th,.rc-examples td:last-child{white-space:nowrap}
+@media (max-width:640px){
+  #rc-tool{margin-top:4px}
+  #rc-value{font-size:32px}
+  .rc-row button{min-height:44px}
+  .rc-row a{padding:12px 4px}
+  #rc-input{font-size:16px;min-height:44px;box-sizing:border-box}
+  #rc-standard button{min-height:40px;margin:3px 0}
+  #rc-body{padding:0 10px}
+  #rc-bands i{height:44px}
+  #m .rc-table td,#m .rc-table th{font-size:14px;padding:6px 5px}
+  #m .rc-examples td:nth-child(2){display:none}
+}
+@media (max-width:374px){
+  #rc-tool .rc-row button{padding:6px 5px}
+  #rc-prompt{font-size:14px}
+  #m .rc-table td,#m .rc-table th{font-size:12px;padding:6px 3px}
+  #m .rc-table tbody th{min-width:0}
+}
+@media (hover:none){#rc-keys{display:none}}
+@media print{
+  body:has(#rc-ref) #hd,body:has(#rc-ref) #nav,body:has(#rc-ref) #s,body:has(#rc-ref) #ft,body:has(#rc-ref) #rc-tool{display:none}
+  #rc-ref *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #rc-ref table,#rc-ref ul{break-inside:avoid}
+}
