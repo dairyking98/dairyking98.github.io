@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resistor Color Code - Leonard's Workshop</title>
+<meta name="description" content="Tap the bands on a 4, 5 or 6 band resistor and read its value, or type a value and see its bands. Color code table included.">
+<link rel="canonical" href="https://leonardchau.com/resistor-color-code/">
+<meta property="og:title" content="Resistor Color Code">
+<meta property="og:description" content="Tap the bands on a 4, 5 or 6 band resistor and read its value, or type a value and see its bands. Color code table included.">
+<meta property="og:url" content="https://leonardchau.com/resistor-color-code/">
+<meta property="og:image" content="https://leonardchau.com/assets/img/site/header.jpg">
+<link rel="alternate" type="application/atom+xml" title="Leonard's Workshop" href="/feed.xml">
+<link rel="stylesheet" href="/assets/css/main.css?v=1797655678">
+</head>
+<body>
+<div id="hd"><a href="/"><picture><source media="(max-width:640px)" srcset="/assets/img/site/header-phone.jpg"><img src="/assets/img/site/header.jpg" width="1100" height="118" alt="Leonard's Workshop: typewriters, parts for them, and whatever is on the bench"></picture></a></div>
+<div id="nav"><a href="/">Home</a><a href="/collections/typewriters/">Typewriters</a><a href="/projects/type-elements/typefaces/">Fonts</a><a href="/projects/">Projects</a><a href="/tools/">Tools</a><a href="/reference/" class="in">Reference</a><a href="/resume/">Resume</a><a href="/about/">About</a></div>
+<table id="lay"><tr><td id="m">
+<h2>Resistor Color Code</h2>
+<div id="rc-tool" hidden="">
+<div class="rc-row">
+<span>Bands</span><button type="button" id="rc-auto">Auto</button><button type="button" id="rc-n4" aria-label="4 bands">4</button><button type="button" id="rc-n5" aria-label="5 bands">5</button><button type="button" id="rc-n6" aria-label="6 bands">6</button>
+<input type="text" id="rc-input" aria-label="Or type a value" placeholder="or 4k7" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" />
+</div>
+<div id="rc-result" role="status"><div id="rc-value"></div><div id="rc-range"></div></div>
+<div id="rc-body"><div id="rc-bands"></div></div>
+<div id="rc-prompt"></div>
+<div id="rc-swatches"></div>
+<div class="rc-row">
+<button type="button" id="rc-clear">Clear</button><button type="button" id="rc-flip">Read from other end</button><a href="#table">Table</a>
+</div>
+<div id="rc-standard"></div>
+<div id="rc-keys">Keys: <b>0</b> to <b>9</b> for black to white, <b>G</b> gold, <b>S</b> silver, <b>N</b> no band, <b>Backspace</b> undo, <b>Esc</b> clear, <b>/</b> type a value.</div>
+</div>
+
+<div id="rc-ref">
+<h2 id="table">Color table</h2>
+<table class="g rc-table">
+<thead><tr><th scope="col">Color</th><th scope="col">Digit</th><th scope="col">Multiplier</th><th scope="col">Tolerance</th><th scope="col">ppm/K</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="rc-black">Black</th><td>0</td><td>×1</td><td>–</td><td>250</td></tr>
+<tr><th scope="row" class="rc-brown">Brown</th><td>1</td><td>×10</td><td>±1%</td><td>100</td></tr>
+<tr><th scope="row" class="rc-red">Red</th><td>2</td><td>×100</td><td>±2%</td><td>50</td></tr>
+<tr><th scope="row" class="rc-orange">Orange</th><td>3</td><td>×1k</td><td>±0.05%</td><td>15</td></tr>
+<tr><th scope="row" class="rc-yellow">Yellow</th><td>4</td><td>×10k</td><td>±0.02%</td><td>25</td></tr>
+<tr><th scope="row" class="rc-green">Green</th><td>5</td><td>×100k</td><td>±0.5%</td><td>20</td></tr>
+<tr><th scope="row" class="rc-blue">Blue</th><td>6</td><td>×1M</td><td>±0.25%</td><td>10</td></tr>
+<tr><th scope="row" class="rc-violet">Violet</th><td>7</td><td>×10M</td><td>±0.1%</td><td>5</td></tr>
+<tr><th scope="row" class="rc-grey">Grey</th><td>8</td><td>×100M</td><td>±0.01%</td><td>1</td></tr>
+<tr><th scope="row" class="rc-white">White</th><td>9</td><td>×1G</td><td>–</td><td>–</td></tr>
+<tr><th scope="row" class="rc-gold">Gold</th><td>–</td><td>×0.1</td><td>±5%</td><td>–</td></tr>
+<tr><th scope="row" class="rc-silver">Silver</th><td>–</td><td>×0.01</td><td>±10%</td><td>–</td></tr>
+<tr><th scope="row" class="rc-none">No band</th><td>–</td><td>–</td><td>±20%</td><td>–</td></tr>
+</tbody>
+</table>
+
+<h2 id="reading">Which band is which</h2>
+<table class="g">
+<tr><th>4 bands</th><td>2 digits, multiplier, tolerance</td></tr>
+<tr><th>5 bands</th><td>3 digits, multiplier, tolerance</td></tr>
+<tr><th>6 bands</th><td>3 digits, multiplier, tolerance, temperature coefficient</td></tr>
+</table>
+<ul>
+<li>Start from the end where the bands sit closer together. The tolerance band is often wider or set apart.</li>
+<li>Gold and silver are never digits, so a gold or silver band at one end means start from the other end.</li>
+<li>Three bands: the tolerance band is missing, which means ±20%.</li>
+<li>One black band: a zero ohm link.</li>
+<li>Red, orange and brown are easy to mix up on old or overheated parts. If the value is not a standard one, look again or measure it.</li>
+</ul>
+
+<h2 id="examples">Examples</h2>
+<table class="g rc-examples">
+<tr><td><span class="rc-ex"><i class="rc-yellow"></i><i class="rc-violet"></i><i class="rc-red"></i><i class="rc-gold"></i></span></td><td>yellow, violet, red, gold</td><td>47 × 100, ±5%</td><td><b>4.7 kΩ</b></td></tr>
+<tr><td><span class="rc-ex"><i class="rc-yellow"></i><i class="rc-violet"></i><i class="rc-black"></i><i class="rc-brown"></i><i class="rc-brown"></i></span></td><td>yellow, violet, black, brown, brown</td><td>470 × 10, ±1%</td><td><b>4.7 kΩ</b></td></tr>
+<tr><td><span class="rc-ex"><i class="rc-orange"></i><i class="rc-black"></i><i class="rc-black"></i><i class="rc-red"></i><i class="rc-brown"></i><i class="rc-red"></i></span></td><td>orange, black, black, red, brown, red</td><td>300 × 100, ±1%, 50 ppm/K</td><td><b>30 kΩ</b></td></tr>
+</table>
+
+<h2 id="e24">Standard values</h2>
+<p>The E24 series, for 5% parts. Bold values are also in E12, for 10% parts. Multiply by any power of ten.</p>
+<table class="g rc-e24">
+<tr><td><b>10</b></td><td>11</td><td><b>12</b></td><td>13</td><td><b>15</b></td><td>16</td></tr>
+<tr><td><b>18</b></td><td>20</td><td><b>22</b></td><td>24</td><td><b>27</b></td><td>30</td></tr>
+<tr><td><b>33</b></td><td>36</td><td><b>39</b></td><td>43</td><td><b>47</b></td><td>51</td></tr>
+<tr><td><b>56</b></td><td>62</td><td><b>68</b></td><td>75</td><td><b>82</b></td><td>91</td></tr>
+</table>
+
+<p class="rc-src">Colors follow IEC 60062:2016. That edition changed the 0.05%, 0.02% and 0.01% tolerance colors, so older precision parts can differ (grey used to mean 0.05%). It also added pink as a ×0.001 multiplier, which is rare and left out here. Standard values follow IEC 60063.</p>
+</div>
+
+<script src="/assets/js/resistor-color-code.js?v=1797655678"></script>
+
+
+
+</td><td id="s"><div class="bar">About</div><div class="bx">I'm Leonard, a mechanical engineer. I collect typewriters and make parts for them. <a href="/about/">More</a></div>
+<div class="bar">Tools</div><div class="bx"><a href="/Type-Elements/">Type Elements</a><br><a href="https://leonardchau.com/Digitype/">Digitype</a><br><a href="https://leonardchau.com/typewriters-patents/">Typewriters &amp; Patents</a><br><a href="/tools/">All tools</a><br><a href="/reference/">Shop charts</a><br><a href="https://github.com/dairyking98">Code on GitHub</a></div>
+<div class="bar">Recent entries</div><div class="bx"><a href="/blog/2026/proton-320-service-manual-to-simulation/">From a service manual to a simulated radio</a><br><a href="/blog/2026/hobbing-selectric-pulleys-and-hubs/">Hobbing Selectric pulleys and hubs</a><br><a href="/blog/2026/proton-321/">PROTON 321</a><br><a href="/blog/2026/typewriters-patents/">10,518 typewriter patents, read and sorted</a><br><a href="/blog/2026/digitype-steile-zierschrift/">Digitizing Steile Zierschrift</a><br><a href="/blog/2026/type-elements-in-the-browser/">Type Elements, now in your browser</a><br><a href="/blog/2026/stability-commander/">Stability COMmander</a><br><a href="/typewriters/history/events/mingkwai-rediscovered-symposium/">MingKwai, Rediscovered</a><br></div>
+<div class="bar">From the collection</div><div class="bx c"><a href="/collections/typewriters/harris-visible-no-4-19149/"><img src="/assets/img/2026/typewriters/harris-visible-no-4-19149/small.jpg" width="168" alt="Harris Visible no. 4 typewriter"></a><br><a href="/collections/typewriters/harris-visible-no-4-19149/">Harris Visible no. 4</a><br><a href="/collections/typewriters/">See all 68</a></div>
+<div class="bar">Categories</div><div class="bx"><a href="/topics/electronics/">Electronics</a> (2)<br><a href="/topics/typewriter-parts/">Typewriter Parts</a> (3)<br><a href="/topics/typewriters/">Typewriters</a> (2)<br><a href="/topics/other-projects/">Other Projects</a> (1)<br><a href="/topics/ideas/">Ideas</a> (1)<br></div>
+<div class="bar">Archives</div><div class="bx"><a href="/archive/december-2026/">December 2026</a><br><a href="/archive/november-2026/">November 2026</a><br><a href="/archive/october-2026/">October 2026</a><br><a href="/archive/may-2026/">May 2026</a><br><a href="/archive/december-2025/">December 2025</a><br><a href="/archive/november-2025/">November 2025</a><br></div>
+<div class="bx"><a class="xml" href="/feed.xml">XML</a> <a href="/feed.xml">RSS feed</a></div>
+</td></tr></table>
+<div id="ft">Last updated December 18, 2026</div>
+</body>
+</html>
