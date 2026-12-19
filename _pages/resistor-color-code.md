@@ -8,7 +8,7 @@ description: Tap the bands on a 4, 5 or 6 band resistor and read its value, or t
 
 <div id="rc-tool" hidden>
 <div class="rc-row">
-<button type="button" id="rc-n4">4 bands</button><button type="button" id="rc-n5">5 bands</button><button type="button" id="rc-n6">6 bands</button>
+<span>Bands</span><button type="button" id="rc-auto">Auto</button><button type="button" id="rc-n4" aria-label="4 bands">4</button><button type="button" id="rc-n5" aria-label="5 bands">5</button><button type="button" id="rc-n6" aria-label="6 bands">6</button>
 <a href="#table">Table</a>
 </div>
 <div id="rc-result" role="status"><div id="rc-value"></div><div id="rc-range"></div></div>

@@ -155,8 +155,9 @@
 
   function $(id) { return document.getElementById(id); }
   var ORDINAL = ['1st', '2nd', '3rd'];
-  var state = { count: 4, bands: [], active: 0, fresh: false, note: '' };
-  // fresh: the resistor is complete, so the next color starts a new one
+  var state = { auto: true, count: 4, bands: [], active: 0, fresh: false, loaded: false, note: '' };
+  // auto: band count follows the colors. fresh: complete, so the next color starts a new one.
+  // loaded: the bands come from a value, not from taps
 
   var bandsEl = $('rc-bands'), swatchesEl = $('rc-swatches'), input = $('rc-input');
   var swatchButtons = {};
@@ -174,15 +175,31 @@
     state.fresh = true;
   }
 
+  // Band count if this color goes in the active band. A 4th band that is not gold, silver or
+  // missing nearly always means there is a 5th one; black and white there always do.
+  function countWith(id) {
+    if (state.count !== 4 || state.active !== 3 || id === 'none') return state.count;
+    if (!allowed(4, 3, id)) return 5;
+    return state.auto && !state.bands[3] && id !== 'gold' && id !== 'silver' ? 5 : 4;
+  }
+
   function clear() {
+    if (state.auto) state.count = 4;
+    state.loaded = false;
     state.bands = []; state.active = 0; state.fresh = false; state.note = '';
     input.value = '';
     render();
   }
 
   function pick(id) {
-    if (!allowed(state.count, state.active, id)) return;
-    if (state.fresh) state.bands = [];
+    var count = countWith(id);
+    if (!allowed(count, state.active, id)) return;
+    if (state.fresh) {
+      state.bands = [];
+      if (state.auto) count = 4;
+    }
+    state.count = count;
+    state.loaded = false;
     state.bands[state.active] = id;
     state.note = '';
     input.value = '';
@@ -194,6 +211,8 @@
     var i = state.count - 1;
     while (i > 0 && !state.bands[i]) i--;
     state.bands[i] = undefined;
+    if (state.auto && i < 4) state.count = 4;
+    state.loaded = false;
     state.active = i; state.fresh = false; state.note = '';
     input.value = '';
     render();
@@ -218,20 +237,29 @@
     if (r.count === 6) {
       state.bands[5] = old.ppm !== null ? COLORS.filter(function (c) { return c.ppm === old.ppm; })[0].id : 'brown';
     }
-    state.active = 0; state.fresh = true;
+    state.active = 0; state.fresh = true; state.loaded = true;
     return r;
   }
 
+  // Tapped colors stay put when the count changes; a typed value stays the same value.
   function setCount(count) {
-    if (count === state.count) return;
-    var now = read(state.count, state.bands), r = now.ohms && full() ? encode(now.ohms, count) : null;
-    if (r && r.exact && r.count === count) load(now.ohms, count);
-    else { state.bands = []; state.active = 0; state.fresh = false; }
-    state.count = count;
+    state.auto = false;
     state.note = '';
     input.value = '';
+    if (count === state.count) { render(); return; }
+    var now = read(state.count, state.bands), wasFull = full();
+    var kept = state.bands.slice(0, state.count === 6 ? 5 : state.count).filter(Boolean);
+    var keep = !state.loaded && kept.length <= count &&
+      kept.every(function (id, i) { return state.bands[i] === id && allowed(count, i, id); });
+    var r = !keep && wasFull ? encode(now.ohms, count) : null;
+    if (keep) { state.count = count; state.bands = kept; moveOn(); }
+    else if (r && r.exact && r.count === count) load(now.ohms, count);
+    else { state.bands = []; state.active = 0; state.fresh = false; }
+    state.count = count;
     render();
   }
+
+  function setAuto() { state.auto = true; clear(); }
 
   function flipped() {
     if (!full()) return null;
@@ -243,14 +271,14 @@
     var text = input.value.trim();
     state.note = '';
     if (!text) { render(); return; }
-    var ohms = parseOhms(text), before = state.count, r = null;
+    var ohms = parseOhms(text), before = state.auto ? 4 : state.count, r = null;
     if (ohms === 0) state.note = 'Zero ohms is a single black band.';
     else if (ohms === null) state.note = 'Try 4.7k, 4k7, 470 or 1M.';
     else {
       r = load(ohms, before);
       if (!r) state.note = 'Color bands only go from 0.1 Ω to 999 GΩ.';
       else if (!r.exact) state.note = formatOhms(ohms) + ' has too many digits, rounded.';
-      else if (r.count !== before) state.note = 'This value needs ' + r.count + ' bands.';
+      else if (r.count !== before && !state.auto) state.note = 'This value needs ' + r.count + ' bands.';
     }
     if (!r) { state.bands = []; state.active = 0; state.fresh = false; }
     render();
@@ -297,7 +325,8 @@
     buildBands();
     var v = read(state.count, state.bands);
 
-    [4, 5, 6].forEach(function (n) { $('rc-n' + n).setAttribute('aria-pressed', String(n === state.count)); });
+    [4, 5, 6].forEach(function (n) { $('rc-n' + n).setAttribute('aria-pressed', String(!state.auto && n === state.count)); });
+    $('rc-auto').setAttribute('aria-pressed', String(state.auto));
 
     for (var i = 0; i < state.count; i++) {
       var b = bandsEl.children[i], id = state.bands[i];
@@ -308,9 +337,9 @@
     }
 
     COLORS.forEach(function (c) {
-      var s = swatchButtons[c.id], ok = allowed(state.count, state.active, c.id);
+      var s = swatchButtons[c.id], n = countWith(c.id), ok = allowed(n, state.active, c.id);
       s.disabled = !ok;
-      s.lastChild.textContent = ok ? meaning(state.count, state.active, c.id) : '';
+      s.lastChild.textContent = ok ? meaning(n, state.active, c.id) : '';
       s.setAttribute('aria-pressed', String(!state.fresh && state.bands[state.active] === c.id));
     });
     swatchButtons.none.hidden = state.count !== 4;
@@ -327,6 +356,8 @@
     renderStandard(v);
 
     $('rc-prompt').textContent = state.note || (state.fresh ? 'Done. Next color starts a new one.'
+      : state.auto && state.count === 4 && state.active === 3 && !state.bands[3] ? '4th band: pick a color'
+      : state.auto && state.count === 5 && state.active === 4 && !state.bands[4] ? '5th band? Only 4 bands: tap 4'
       : bandTitle(state.active) + ': pick a color');
     $('rc-flip').disabled = !flipped();
     $('rc-clear').disabled = !state.bands.some(Boolean) && !input.value;
@@ -342,6 +373,7 @@
     swatchesEl.appendChild(b);
   });
   [4, 5, 6].forEach(function (n) { $('rc-n' + n).addEventListener('click', function () { setCount(n); }); });
+  $('rc-auto').addEventListener('click', setAuto);
   $('rc-clear').addEventListener('click', clear);
   $('rc-flip').addEventListener('click', function () {
     var b = flipped();
